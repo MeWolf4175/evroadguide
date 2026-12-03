@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History | EV Road Guide</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1118;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #101923;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .blue, h2 {
+            color: #009dff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        nav a:hover {
+            color: #009dff;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #102b40, #0b1118);
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .menu-button {
+            display: none;
+            background: #009dff;
+            color: #0b1118;
+            border: 0;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            background: #101923;
+            color: #b8c3cc;
+            padding: 25px;
+        }
+
+        /* Historical subheadings and citations */
+        main h3 {
+            color: #f5f5f5;
+            margin-top: 25px;
+        }
+
+        main a {
+            color: #009dff;
+            text-decoration: underline;
+        }
+
+        main a:hover {
+            color: #75caff;
+        }
+
+        sup a {
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #works-cited li {
+            margin-bottom: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        #works-cited li p {
+            color: #b8c3cc;
+            margin-top: 5px;
+        }
+
+        #works-cited li:target {
+            background: #102b40;
+            border-radius: 5px;
+            outline: 1px solid #009dff;
+        }
+
+        /* Historical photographs and photographer credits */
+        .history-photo {
+            max-width: 650px;
+            margin: 25px auto;
+            text-align: center;
+        }
+
+        .history-photo img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #243746;
+        }
+
+        .history-photo figcaption {
+            color: #b8c3cc;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .history-photo figcaption a {
+            color: #009dff;
+        }
+
+        @media (max-width: 700px) {
+            .menu-button {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            nav a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="blue">EV</span> Road Guide
+        </div>
+
+        <button class="menu-button"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="site-menu"
+                onclick="toggleMenu(this)">
+            Menu
+        </button>
+
+        <nav id="site-menu" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="history.html" aria-current="page">History</a>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>History of Electric Cars</h1>
+        <p>From Early Inventions to Modern Transportation</p>
+    </div>
+
+    <main>
+
+        <section>
+            <h2>The History of Electric Vehicles</h2>
+
+            <div class="content-box">
+                <p>
+                    Although electric cars have become increasingly popular in recent years, the technology behind electric vehicles has existed for nearly two centuries.
+                </p>
+
+                <p>
+                    Throughout history, electric vehicles have experienced periods of popularity, decline, and renewed interest as technology and transportation needs have changed.
+                </p>
+
+                <p>
+                    Understanding the history of electric vehicles helps explain why gasoline-powered cars became the dominant form of personal transportation and why electric cars are once again becoming an important alternative.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>1800s - The Invention of Electric Vehicles</h2>
+
+            <div class="content-box">
+                <p>
+                    The development of electric vehicles began during the 19th century. Rather than being the invention of a single individual, electric transportation resulted from discoveries made by several inventors and engineers.
+                </p>
+
+                <p>
+                    In the 1830s, Scottish inventor Robert Anderson developed an early electric carriage. However, early batteries were limited and made these vehicles impractical for everyday transportation.
+                </p>
+
+                <p>
+                    Improvements in rechargeable batteries and electric motors during the second half of the century made electric transportation more practical.
+                </p>
+
+                <p>
+                    Around 1890, William Morrison developed a successful electric automobile in Des Moines, Iowa. His vehicle could carry six passengers and travel approximately 14 miles per hour. These early inventions established the foundation for the electric vehicles that would become available during the following century. <sup><a href="#source1">[1]</a></sup>
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>1900-1919 - The First Golden Age</h2>
+
+            <div class="content-box">
+                <p>
+                    At the beginning of the 20th century, gasoline, steam, and electricity competed as power sources for automobiles.
+                </p>
+
+                <p>
+                    Electric cars offered several advantages. They were quieter than gasoline-powered cars and did not require drivers to operate a hand crank to start the engine.
+                </p>
+
+                <p>
+                    Electric vehicles became particularly attractive to city residents who primarily traveled short distances. However, the cost of purchasing a vehicle, maintaining its batteries, and accessing electricity limited ownership.
+                </p>
+
+                <p>
+                    New York City also operated electric taxis, demonstrating that electric transportation could serve commercial purposes.
+                </p>
+
+                <p>
+                    According to the U.S. Department of Energy, electric cars made up about one-third of the vehicles on American roads at the beginning of the 20th century. <sup><a href="#source1">[1]</a></sup> <sup><a href="#source2">[2]</a></sup>
+                </p>
+
+                <figure class="history-photo">
+                    <img src="detroit-electric.png"
+                         alt="A Detroit Electric automobile being charged in 1919"
+                         loading="lazy">
+
+                    <figcaption>
+                        <strong>Charging a Detroit Electric automobile in 1919.</strong>
+                        <br>
+                        Photograph: Cress-Dale Photo Co., Seattle, August 25, 1919.
+                        <br>
+                        Source: <a href="https://commons.wikimedia.org/wiki/File:Detroit_Electric_car_charging.png" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                        | U.S. Public Domain
+                        <br>
+                        Original collection: Library of Congress.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>1920-1959 - The Decline of Electric Vehicles</h2>
+
+            <div class="content-box">
+                <p>
+                    One of the major turning points in automobile history occurred in 1908, when Ford introduced the Model T.
+                </p>
+
+                <p>
+                    Ford introduced the moving assembly line in 1913, allowing automobiles to be manufactured in large quantities and making gasoline-powered vehicles more affordable for ordinary consumers. <sup><a href="#source3">[3]</a></sup>
+                </p>
+
+                <p>
+                    Improvements in gasoline vehicles also reduced the advantages previously offered by electric cars. The introduction of electric starters eliminated the need to manually crank gasoline engines.
+                </p>
+
+                <p>
+                    As road networks expanded, Americans began traveling longer distances. Gasoline vehicles generally offered greater driving range, and fuel stations made extended journeys easier.
+                </p>
+
+                <p>
+                    Many rural communities also lacked access to electricity during this period, making electric vehicle ownership less practical outside cities.
+                </p>
+
+                <p>
+                    These economic and technological developments caused electric passenger cars to largely disappear from the automobile market. <sup><a href="#source1">[1]</a></sup> <sup><a href="#source2">[2]</a></sup>
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>1960-1989 - Renewed Interest in Electric Vehicles</h2>
+
+            <div class="content-box">
+                <p>
+                    During the second half of the 20th century, concerns about air pollution, gasoline shortages, and dependence on petroleum encouraged renewed interest in alternative forms of transportation.
+                </p>
+
+                <h3>1971 - Electric Transportation on the Moon</h3>
+
+                <p>
+                    In 1971, NASA&#x27;s Apollo 15 mission introduced the Lunar Roving Vehicle. This battery-powered vehicle allowed astronauts to explore areas of the Moon that would have been difficult to reach on foot. It demonstrated the usefulness of electric transportation in an environment very different from Earth. <sup><a href="#source4">[4]</a></sup>
+                </p>
+
+                <figure class="history-photo">
+                    <img src="lunar-rover.jpg"
+                         alt="Apollo 15 Lunar Roving Vehicle on the surface of the Moon"
+                         loading="lazy">
+
+                    <figcaption>
+                        <strong>Apollo 15 Lunar Roving Vehicle, July 31, 1971.</strong>
+                        <br>
+                        Photograph: David Scott / NASA.
+                        <br>
+                        Source: <a href="https://commons.wikimedia.org/wiki/File:Apollo_15_Lunar_Rover_and_Irwin.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                        | U.S. Public Domain
+                        <br>
+                        NASA image ID: AS15-86-11603. Source file is an extract of the original NASA image.
+                    </figcaption>
+                </figure>
+
+                <h3>1973 - The Oil Crisis</h3>
+
+                <p>
+                    The 1973 oil crisis increased concerns about fuel availability and encouraged research into alternatives to gasoline-powered transportation.
+                </p>
+
+                <h3>1976 - Government Research and Development</h3>
+
+                <p>
+                    The United States Congress passed the Electric and Hybrid Vehicle Research, Development, and Demonstration Act in 1976.
+                </p>
+
+                <p>
+                    Despite renewed interest, limitations involving battery performance and driving range prevented many electric vehicles from becoming successful consumer automobiles. <sup><a href="#source1">[1]</a></sup>
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>1990-1999 - The Return of Electric Cars</h2>
+
+            <div class="content-box">
+                <p>
+                    During the 1990s, environmental regulations encouraged automobile manufacturers to develop vehicles that produced fewer emissions.
+                </p>
+
+                <p>
+                    California&#x27;s zero-emission vehicle requirements were particularly influential in encouraging manufacturers to explore electric transportation. <sup><a href="#source1">[1]</a></sup>
+                </p>
+
+                <h3>1996 - General Motors EV1</h3>
+
+                <p>
+                    In 1996, General Motors began offering the EV1 through a leasing program.
+                </p>
+
+                <p>
+                    The EV1 was designed specifically as an electric automobile rather than being converted from an existing gasoline-powered vehicle.
+                </p>
+
+                <p>
+                    Although the program was eventually discontinued, the EV1 remains an important milestone in the development of modern electric vehicles. A surviving example is preserved in the Smithsonian&#x27;s National Museum of American History. <sup><a href="#source5">[5]</a></sup>
+                </p>
+
+                <figure class="history-photo">
+                    <img src="gm-ev1.jpg"
+                         alt="1997 General Motors EV1 displayed at the Smithsonian"
+                         loading="lazy">
+
+                    <figcaption>
+                        <strong>1997 General Motors EV1.</strong>
+                        <br>
+                        Photograph: Christopher Ziemnowicz, September 6, 2015.
+                        <br>
+                        Source: <a href="https://commons.wikimedia.org/wiki/File:1997_General_Motors_EV1_at_Smithsonian_National_Museum_of_American_History_1of8.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                        | <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+                        <br>
+                        Image displayed without modification.
+                    </figcaption>
+                </figure>
+
+                <h3>1997 - Toyota Prius</h3>
+
+                <p>
+                    Toyota introduced the Prius in Japan in 1997. The vehicle combined a gasoline engine with an electric motor and battery system.
+                </p>
+
+                <p>
+                    Although the Prius was not a fully electric car, it helped introduce hybrid technology to the mainstream automobile market and demonstrated that electric motors could be incorporated into everyday passenger vehicles. <sup><a href="#source6">[6]</a></sup>
+                </p>
+
+                <figure class="history-photo">
+                    <img src="toyota-prius.jpg"
+                         alt="First-generation Toyota Prius hybrid automobile"
+                         loading="lazy">
+
+                    <figcaption>
+                        <strong>First-generation Toyota Prius, introduced in 1997.</strong>
+                        <br>
+                        Photograph: Mytho88, May 29, 2009.
+                        <br>
+                        Source: <a href="https://commons.wikimedia.org/wiki/File:1997_Toyota_Prius_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                        | <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+                        <br>
+                        Image displayed without modification.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>2000-2009 - A Technological Turning Point</h2>
+
+            <div class="content-box">
+                <p>
+                    During the early 21st century, improvements in battery technology created new opportunities for electric vehicle manufacturers.
+                </p>
+
+                <p>
+                    Lithium-ion batteries offered important advantages for vehicle development, including the ability to store substantial amounts of energy without relying on traditional heavy lead-acid batteries.
+                </p>
+
+                <h3>2008 - Tesla Roadster</h3>
+
+                <p>
+                    In March 2008, Tesla Motors announced the beginning of regular production of the Tesla Roadster.
+                </p>
+
+                <p>
+                    The Roadster demonstrated that an electric automobile could be designed as a high-performance sports car rather than simply a vehicle intended for short-distance transportation.
+                </p>
+
+                <p>
+                    Its introduction helped challenge existing perceptions about the performance and capabilities of electric vehicles. <sup><a href="#source7">[7]</a></sup>
+                </p>
+
+                <figure class="history-photo">
+                    <img src="tesla-roadster.jpg"
+                         alt="2008 Tesla Roadster electric sports car"
+                         loading="lazy">
+
+                    <figcaption>
+                        <strong>2008 Tesla Roadster.</strong>
+                        <br>
+                        Photograph: Rutger van der Maar, April 3, 2009.
+                        <br>
+                        Source: <a href="https://commons.wikimedia.org/wiki/File:2008_Tesla_Roadster_front.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                        | <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>
+                        <br>
+                        Image displayed without modification.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>2010-2019 - Electric Vehicles Enter the Mainstream</h2>
+
+            <div class="content-box">
+                <p>
+                    During the 2010s, electric vehicles began reaching a wider consumer market. Manufacturers introduced additional models intended for everyday transportation.
+                </p>
+
+                <h3>2010 - Nissan LEAF</h3>
+
+                <p>
+                    Nissan introduced the fully electric LEAF in 2010. The vehicle represented an important effort to make battery-powered transportation available to ordinary consumers rather than limiting it to specialized or luxury vehicles. <sup><a href="#source8">[8]</a></sup>
+                </p>
+
+                <figure class="history-photo">
+                    <img src="nissan-leaf.jpg"
+                         alt="2010 Nissan LEAF fully electric automobile"
+                         loading="lazy">
+
+                    <figcaption>
+                        <strong>2010 Nissan LEAF.</strong>
+                        <br>
+                        Photograph: Tom Raftery, August 12, 2010.
+                        <br>
+                        Source: <a href="https://commons.wikimedia.org/wiki/File:Nissan_Leaf.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                        | <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>
+                        <br>
+                        Image displayed without modification.
+                    </figcaption>
+                </figure>
+
+                <h3>2010 - Chevrolet Volt</h3>
+
+                <p>
+                    General Motors introduced the Chevrolet Volt, a plug-in hybrid that could operate using electricity while also carrying a gasoline engine to support longer journeys. <sup><a href="#source1">[1]</a></sup> <sup><a href="#source2">[2]</a></sup>
+                </p>
+
+                <h3>Charging Infrastructure</h3>
+
+                <p>
+                    As electric vehicle ownership expanded, access to charging became increasingly important. Residential charging equipment, workplace chargers, and public charging stations became part of the growing electric vehicle industry.
+                </p>
+
+                <p>
+                    The availability of more vehicle models and charging options helped make electric transportation a more realistic choice for consumers.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>2020-Present - The Global Expansion of Electric Vehicles</h2>
+
+            <div class="content-box">
+                <p>
+                    Electric vehicles are now produced in many different forms, including compact cars, sedans, sports cars, SUVs, and pickup trucks.
+                </p>
+
+                <p>
+                    Manufacturers continue to develop technologies that improve battery performance, charging capabilities, energy efficiency, and driving range.
+                </p>
+
+                <h3>Global Electric Vehicle Sales</h3>
+
+                <p>
+                    According to the International Energy Agency&#x27;s Global EV Outlook 2026, worldwide electric car sales exceeded 20 million vehicles in 2025. Battery-electric and plug-in hybrid cars together accounted for approximately 25 percent of global new car sales. <sup><a href="#source9">[9]</a></sup>
+                </p>
+
+                <p>
+                    China, Europe, and the United States have become major markets for electric transportation, although adoption rates vary between countries. <sup><a href="#source9">[9]</a></sup>
+                </p>
+
+                <h3>Remaining Challenges</h3>
+
+                <p>
+                    Despite their growing popularity, electric vehicles still face challenges involving:
+                </p>
+
+                <ul>
+                    <li>Vehicle purchase prices.</li>
+                    <li>Access to public charging stations.</li>
+                    <li>Charging times compared to gasoline refueling.</li>
+                    <li>Battery manufacturing and recycling.</li>
+                    <li>Access to home charging equipment.</li>
+                    <li>Electricity generation and distribution.</li>
+                </ul>
+
+                <p>
+                    Addressing these challenges will remain an important part of the continued development of electric transportation.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>The Future of Electric Transportation</h2>
+
+            <div class="content-box">
+                <p>
+                    The history of electric vehicles demonstrates how transportation technology can change in response to economic conditions, environmental concerns, consumer needs, and scientific discoveries.
+                </p>
+
+                <p>
+                    Future developments may include more affordable electric vehicles, improved battery technology, faster charging systems, and expanded public charging networks.
+                </p>
+
+                <p>
+                    While electric vehicles may not be the ideal solution for every driver, they represent an important alternative to traditional gasoline-powered transportation.
+                </p>
+            </div>
+        </section>
+
+        <section id="works-cited">
+            <h2>Works Cited</h2>
+
+            <div class="content-box">
+                <p>
+                    The following sources were used to research the history and development of electric vehicles. Select an article title to visit the original publication and learn more.
+                </p>
+
+                <ol>
+                    <li id="source1">
+                        U.S. Department of Energy.
+                        <a href="https://www.energy.gov/articles/history-electric-car" target="_blank" rel="noopener noreferrer">The History of the Electric Car</a>.
+                        <p>September 15, 2014. Overview of early electric automobiles, their decline, and their eventual return.</p>
+                    </li>
+
+                    <li id="source2">
+                        Smithsonian Institution, National Museum of American History.
+                        <a href="https://www.americanhistory.si.edu/explore/stories/electric-cars-100-years-ago-and-today" target="_blank" rel="noopener noreferrer">Electric Cars: 100 Years Ago and Today</a>.
+                        <p>November 29, 2011. Examines early electric automobiles and modern electric-drive vehicles.</p>
+                    </li>
+
+                    <li id="source3">
+                        Library of Congress.
+                        <a href="https://guides.loc.gov/this-month-in-business-history/October/Ford" target="_blank" rel="noopener noreferrer">Ford Implements the Moving Assembly Line</a>.
+                        <p>Explains automobile mass production and the decline in the price of the Model T.</p>
+                    </li>
+
+                    <li id="source4">
+                        National Aeronautics and Space Administration (NASA).
+                        <a href="https://www.nasa.gov/mission/apollo-15/" target="_blank" rel="noopener noreferrer">Apollo 15</a>.
+                        <p>Information about the Apollo 15 mission and the Lunar Roving Vehicle.</p>
+                    </li>
+
+                    <li id="source5">
+                        Smithsonian Institution.
+                        <a href="https://www.si.edu/exhibitions/ev1-electric-car%3Aevent-exhib-2789" target="_blank" rel="noopener noreferrer">EV1 Electric Car</a>.
+                        <p>Information about the 1997 General Motors EV1 exhibited at the museum.</p>
+                    </li>
+
+                    <li id="source6">
+                        Toyota Motor Corporation.
+                        <a href="https://www.toyota-global.com/company/history_of_toyota/75years/text/leaping_forward_as_a_global_corporation/chapter4/section8/item1.html" target="_blank" rel="noopener noreferrer">Development of Prius and Hybrid Strategy</a>.
+                        <p>Describes the development of the Toyota Prius and hybrid automobile technology.</p>
+                    </li>
+
+                    <li id="source7">
+                        Tesla Motors.
+                        <a href="https://ir.tesla.com/press-release/tesla-motors-begins-regular-production-2008-tesla-roadster" target="_blank" rel="noopener noreferrer">Tesla Motors Begins Regular Production of 2008 Tesla Roadster</a>.
+                        <p>March 2008. Original company announcement regarding production of the Tesla Roadster.</p>
+                    </li>
+
+                    <li id="source8">
+                        Nissan Motor Corporation.
+                        <a href="https://www.nissan-global.com/EN/STORIES/RELEASES/nissan-ev-history/" target="_blank" rel="noopener noreferrer">12 Nissan Cars That Showed the Way to an Electric Future</a>.
+                        <p>Examines Nissan’s electric vehicle development and the Nissan LEAF.</p>
+                    </li>
+
+                    <li id="source9">
+                        International Energy Agency.
+                        <a href="https://www.iea.org/reports/global-ev-outlook-2026/trends-in-electric-cars" target="_blank" rel="noopener noreferrer">Trends in Electric Cars</a>.
+                        <p>Global EV Outlook 2026. Statistics and analysis of worldwide electric vehicle adoption.</p>
+                    </li>
+
+                </ol>
+
+                <p><em>Sources accessed December 2, 2026.</em></p>
+            </div>
+        </section>
+
+        <section id="image-credits">
+            <h2>Image Credits and Copyright</h2>
+
+            <div class="content-box">
+                <p>
+                    The photographs displayed on this page are used under public domain or Creative Commons licensing.
+                </p>
+
+                <p>
+                    Credit is provided directly beneath each photograph, including the photographer or original creator, the source of the image, and the applicable license.
+                </p>
+
+                <p>
+                    Copyrighted photographs remain the property of their respective copyright holders. The inclusion of these photographs does not imply ownership by EV Road Guide or endorsement by their creators.
+                </p>
+
+                <p>For additional information about image licensing, visit <a href="https://creativecommons.org/" target="_blank" rel="noopener noreferrer">Creative Commons</a>.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>EV Road Guide</p>
+        <p>Exploring the Future of Electric Transportation</p>
+        <p>&copy; 2026 EV Road Guide</p>
+    </footer>
+
+    <script>
+        function toggleMenu(button) {
+            const menu = document.getElementById("site-menu");
+            const isOpen = menu.classList.toggle("open");
+            button.setAttribute("aria-expanded", isOpen);
+        }
+    </script>
+
+</body>
+</html>
