@@ -1,0 +1,1366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famous Electric Vehicle Owners | EV Road Guide</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1118;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #101923;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .blue, h2 {
+            color: #009dff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        nav a:hover,
+        nav a[aria-current="page"] {
+            color: #009dff;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #102b40, #0b1118);
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        /* Famous Electric Vehicle Owner Cards */
+
+        .celebrity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .celebrity-card {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .celebrity-card h3 {
+            color: #009dff;
+            font-size: 25px;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .occupation {
+            color: #b8c3cc;
+            font-size: 14px;
+            margin-top: 0;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #243746;
+        }
+
+        .vehicle-information {
+            background: #0b1118;
+            border: 1px solid #243746;
+            border-left: 4px solid #009dff;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .vehicle-information p {
+            margin: 5px 0;
+        }
+
+        .vehicle-name {
+            font-size: 19px;
+            font-weight: bold;
+            color: #009dff;
+        }
+
+        .ownership-date {
+            font-size: 14px;
+            color: #b8c3cc;
+        }
+
+        /* Source Buttons */
+
+        .resource-link {
+            display: inline-block;
+            background: #009dff;
+            color: #0b1118;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        .resource-link:hover {
+            background: #43b4ff;
+            color: #0b1118;
+        }
+
+        /* Information Notes */
+
+        .information-note {
+            color: #b8c3cc;
+            font-size: 14px;
+        }
+
+        /* Links and Citations */
+
+        main a:not(.resource-link) {
+            color: #009dff;
+            text-decoration: underline;
+        }
+
+        main a:not(.resource-link):hover {
+            color: #75caff;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #75caff;
+            outline-offset: 3px;
+        }
+
+        sup a {
+            font-weight: bold;
+        }
+
+        #works-cited li {
+            margin-bottom: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        #works-cited li p {
+            color: #b8c3cc;
+            margin-top: 5px;
+        }
+
+        #works-cited li:target {
+            background: #102b40;
+            border: 1px solid #009dff;
+            border-radius: 5px;
+        }
+
+        /* Educational Disclaimer */
+
+        .disclaimer {
+            background: #142431;
+            border: 1px solid #009dff;
+            border-left: 5px solid #009dff;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .disclaimer h2 {
+            margin-top: 0;
+        }
+
+        /* Mobile Navigation */
+
+        .menu-button {
+            display: none;
+            background: #009dff;
+            color: #0b1118;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            background: #101923;
+            color: #b8c3cc;
+            padding: 25px;
+        }
+
+        @media (max-width: 700px) {
+
+            .menu-button {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            nav a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .celebrity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-box,
+            .celebrity-card {
+                padding: 20px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Website Header -->
+
+    <header>
+
+        <div class="logo">
+            <span class="blue">EV</span> Road Guide
+        </div>
+
+        <button class="menu-button"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="site-menu"
+                onclick="toggleMenu(this)">
+            Menu
+        </button>
+
+        <nav id="site-menu" aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="history.html">History</a>
+
+            <a href="contract.html">Contract</a>
+
+            <a href="faq.html">FAQ</a>
+
+            <a href="donate.html">Donate</a>
+
+            <a href="buy.html">Buy</a>
+
+            <a href="install.html">Install</a>
+
+            <a href="dealers.html">Where to Buy</a>
+
+            <a href="charging.html">Charging Stations</a>
+
+            <a href="famous.html" aria-current="page">
+                Famous EV Owners
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Page Header -->
+
+    <div class="page-header">
+
+        <h1>Famous Electric Vehicle Owners</h1>
+
+        <p>
+            From Hollywood to the Racetrack
+        </p>
+
+    </div>
+
+
+    <main>
+
+        <!-- Introduction -->
+
+        <section>
+
+            <h2>Electric Vehicles and Popular Culture</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Electric vehicles have attracted interest
+                    from individuals across many different
+                    professions, including actors, television
+                    personalities, professional athletes,
+                    and automobile enthusiasts.
+                </p>
+
+                <p>
+                    Some famous individuals adopted electric
+                    vehicles before they became widely
+                    available to the general public.
+                    Others have explored modern electric
+                    vehicles because of their technology,
+                    performance, or transportation capabilities.
+                </p>
+
+                <p>
+                    Public figures can bring additional
+                    attention to electric vehicle technology
+                    through interviews, public appearances,
+                    automobile collections, and discussions
+                    about their personal experiences.
+                </p>
+
+                <p>
+                    This page explores documented examples
+                    of famous individuals who have owned
+                    or acquired electric vehicles and
+                    highlights the different types of
+                    electric vehicles associated with them.
+                </p>
+
+                <p>
+                    The examples include both historical
+                    and more recent vehicle ownership.
+                    They do not necessarily represent
+                    the vehicles currently owned by
+                    each individual.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Famous Electric Vehicle Owners -->
+
+        <section>
+
+            <h2>Meet the Famous EV Owners</h2>
+
+            <p>
+                The following individuals have been
+                associated with electric vehicle
+                ownership or acquisition through
+                published interviews, automotive
+                publications, manufacturer announcements,
+                and auction records.
+            </p>
+
+            <div class="celebrity-grid">
+
+
+                <!-- Tom Hanks -->
+
+                <article class="celebrity-card">
+
+                    <h3>Tom Hanks</h3>
+
+                    <p class="occupation">
+                        Actor and Filmmaker
+                    </p>
+
+                    <div class="vehicle-information">
+
+                        <p>Documented Electric Vehicles:</p>
+
+                        <p class="vehicle-name">
+                            Toyota RAV4 EV
+                        </p>
+
+                        <p class="vehicle-name">
+                            AC Propulsion eBox
+                        </p>
+
+                        <p class="ownership-date">
+                            Ownership documented in 2007
+                        </p>
+
+                    </div>
+
+                    <p>
+                        Tom Hanks is an American actor
+                        known for films such as Forrest Gump,
+                        Cast Away, and Saving Private Ryan.
+                    </p>
+
+                    <p>
+                        Hanks was an early adopter of modern
+                        electric vehicle technology.
+                        In 2007, he received an AC Propulsion
+                        eBox, an electric vehicle developed
+                        using the Scion xB platform.
+                    </p>
+
+                    <p>
+                        At the time, Hanks also discussed
+                        his ownership of a Toyota RAV4 EV.
+                        His experience demonstrates that
+                        some consumers were using electric
+                        vehicles before the introduction
+                        of many modern electric car models.
+                        <sup><a href="#source1">[1]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.motortrend.com/news/163-news070221-sicon-xb-hybrid-tom-hanks"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Read About Tom Hanks' Electric Cars
+
+                    </a>
+
+                </article>
+
+
+                <!-- Jay Leno -->
+
+                <article class="celebrity-card">
+
+                    <h3>Jay Leno</h3>
+
+                    <p class="occupation">
+                        Television Host, Comedian,
+                        and Automobile Collector
+                    </p>
+
+                    <div class="vehicle-information">
+
+                        <p>Documented Electric Vehicle:</p>
+
+                        <p class="vehicle-name">
+                            1909 Baker Electric
+                        </p>
+
+                        <p class="ownership-date">
+                            Ownership documented in 2021
+                        </p>
+
+                    </div>
+
+                    <p>
+                        Jay Leno is known for hosting
+                        The Tonight Show and for his
+                        extensive collection of automobiles
+                        and motorcycles.
+                    </p>
+
+                    <p>
+                        His automobile collection has
+                        included a 1909 Baker Electric,
+                        an early battery-powered automobile.
+                    </p>
+
+                    <p>
+                        In an interview with Auto Express,
+                        Leno discussed his interest in
+                        automobiles, including electric
+                        vehicle technology.
+                    </p>
+
+                    <p>
+                        His Baker Electric is an example
+                        of how electric automobiles have
+                        attracted the interest of automotive
+                        collectors and enthusiasts.
+                        <sup><a href="#source2">[2]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.autoexpress.co.uk/features/355005/jay-leno-and-his-cars-inside-famous-petrolheads-garage"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Explore Jay Leno's Car Collection
+
+                    </a>
+
+                </article>
+
+
+                <!-- George Clooney -->
+
+                <article class="celebrity-card">
+
+                    <h3>George Clooney</h3>
+
+                    <p class="occupation">
+                        Actor and Filmmaker
+                    </p>
+
+                    <div class="vehicle-information">
+
+                        <p>Formerly Owned Electric Vehicle:</p>
+
+                        <p class="vehicle-name">
+                            2008 Tesla Roadster
+                        </p>
+
+                        <p class="ownership-date">
+                            Previously owned; sold in 2012
+                        </p>
+
+                    </div>
+
+                    <p>
+                        George Clooney is an American
+                        actor and filmmaker known for
+                        films such as Ocean's Eleven,
+                        Gravity, and Syriana.
+                    </p>
+
+                    <p>
+                        Clooney previously owned an early
+                        production Tesla Roadster from
+                        the 2008 model year.
+                    </p>
+
+                    <p>
+                        According to the auction records
+                        published by Gooding &amp; Company,
+                        Clooney's Roadster was the eighth
+                        production vehicle built by Tesla.
+                    </p>
+
+                    <p>
+                        The vehicle was sold at the
+                        Pebble Beach Auctions in 2012
+                        for $99,000, with proceeds
+                        benefiting the Satellite Sentinel
+                        Project.
+                    </p>
+
+                    <p>
+                        This is an example of former
+                        electric vehicle ownership rather
+                        than a claim about Clooney's
+                        current vehicle collection.
+                        <sup><a href="#source3">[3]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.goodingco.com/lot/2008-tesla-roadster/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        View the Tesla Roadster Auction Record
+
+                    </a>
+
+                </article>
+
+
+                <!-- Arnold Schwarzenegger -->
+
+                <article class="celebrity-card">
+
+                    <h3>Arnold Schwarzenegger</h3>
+
+                    <p class="occupation">
+                        Actor and Former Governor of California
+                    </p>
+
+                    <div class="vehicle-information">
+
+                        <p>Documented Electric Vehicle:</p>
+
+                        <p class="vehicle-name">
+                            Electric Mercedes-Benz G-Class
+                        </p>
+
+                        <p class="ownership-date">
+                            Prototype delivered in 2017
+                        </p>
+
+                    </div>
+
+                    <p>
+                        Arnold Schwarzenegger is known
+                        for his bodybuilding career,
+                        acting career, and service
+                        as governor of California.
+                    </p>
+
+                    <p>
+                        In 2017, Schwarzenegger received
+                        a specially converted electric
+                        Mercedes-Benz G-Class developed
+                        by the Austrian engineering
+                        company Kreisel Electric.
+                    </p>
+
+                    <p>
+                        The original diesel engine
+                        was replaced with an electric
+                        propulsion system, and batteries
+                        were installed to provide
+                        electrical energy.
+                    </p>
+
+                    <p>
+                        This customized vehicle demonstrates
+                        how an existing conventional vehicle
+                        can be professionally converted
+                        to electric power.
+                    </p>
+
+                    <p>
+                        The vehicle was a prototype
+                        rather than a standard production
+                        electric Mercedes-Benz G-Class.
+                        <sup><a href="#source4">[4]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.motortrend.com/news/1701-arnold-schwarzenegger-picks-up-electric-g-wagen-in-austria"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Read About the Electric G-Class
+
+                    </a>
+
+                </article>
+
+
+                <!-- Ryan Reynolds -->
+
+                <article class="celebrity-card">
+
+                    <h3>Ryan Reynolds</h3>
+
+                    <p class="occupation">
+                        Actor and Producer
+                    </p>
+
+                    <div class="vehicle-information">
+
+                        <p>Documented Electric Vehicle:</p>
+
+                        <p class="vehicle-name">
+                            Nissan LEAF
+                        </p>
+
+                        <p class="ownership-date">
+                            Ownership documented in 2011
+                        </p>
+
+                    </div>
+
+                    <p>
+                        Ryan Reynolds is a Canadian
+                        actor known for films such as
+                        Deadpool, Free Guy, and
+                        The Proposal.
+                    </p>
+
+                    <p>
+                        In 2011, Green Car Reports
+                        identified Reynolds as an
+                        owner of a Nissan LEAF.
+                    </p>
+
+                    <p>
+                        Reynolds also participated
+                        in a promotional partnership
+                        with Nissan involving electric
+                        vehicles and its Innovation
+                        for Endurance program.
+                    </p>
+
+                    <p>
+                        His documented ownership provides
+                        an example of a celebrity using
+                        a mass-market electric vehicle
+                        rather than a customized or
+                        high-performance electric sports car.
+                        <sup><a href="#source5">[5]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.greencarreports.com/news/1061611_greenlighting-lantern-ryan-reynolds-to-promote-nissan-leaf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Read About Ryan Reynolds' Nissan LEAF
+
+                    </a>
+
+                </article>
+
+
+                <!-- James May -->
+
+                <article class="celebrity-card">
+
+                    <h3>James May</h3>
+
+                    <p class="occupation">
+                        Television Presenter and Automotive Journalist
+                    </p>
+
+                    <div class="vehicle-information">
+
+                        <p>Documented Electric Vehicles:</p>
+
+                        <p class="vehicle-name">
+                            Tesla Model 3
+                        </p>
+
+                        <p class="vehicle-name">
+                            Tesla Model S
+                        </p>
+
+                        <p class="ownership-date">
+                            Ownership discussed in 2024
+                        </p>
+
+                    </div>
+
+                    <p>
+                        James May is a British television
+                        presenter known for his work
+                        on Top Gear and The Grand Tour.
+                    </p>
+
+                    <p>
+                        May has extensive experience
+                        discussing and reviewing different
+                        types of automobiles, including
+                        electric vehicles.
+                    </p>
+
+                    <p>
+                        In a 2024 interview with EV Powered,
+                        May discussed owning a Tesla
+                        Model 3 and previously owning
+                        a Tesla Model S.
+                    </p>
+
+                    <p>
+                        He also described his previous
+                        experience with BMW i3 vehicles
+                        and other alternative-fuel
+                        transportation technologies.
+                    </p>
+
+                    <p>
+                        His experience provides an
+                        automotive enthusiast's perspective
+                        on electric vehicle ownership
+                        and charging technology.
+                        <sup><a href="#source6">[6]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://evpowered.co.uk/interview/james-may-car-enthusiasts-have-a-duty-to-join-the-ev-experiment/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Read James May's EV Interview
+
+                    </a>
+
+                </article>
+
+
+                <!-- Nico Rosberg -->
+
+                <article class="celebrity-card">
+
+                    <h3>Nico Rosberg</h3>
+
+                    <p class="occupation">
+                        Former Formula One Racing Driver
+                        and World Champion
+                    </p>
+
+                    <div class="vehicle-information">
+
+                        <p>Documented Electric Vehicle:</p>
+
+                        <p class="vehicle-name">
+                            Rimac Nevera
+                        </p>
+
+                        <p class="ownership-date">
+                            Vehicle delivered in 2022
+                        </p>
+
+                    </div>
+
+                    <p>
+                        Nico Rosberg is a former
+                        professional Formula One driver
+                        who won the Formula One World
+                        Drivers' Championship in 2016.
+                    </p>
+
+                    <p>
+                        In 2022, Rimac Automobili announced
+                        that Rosberg had received the
+                        first customer-owned example
+                        of its Nevera electric hypercar.
+                    </p>
+
+                    <p>
+                        The Rimac Nevera is a
+                        battery-electric performance vehicle
+                        developed by the Croatian
+                        automobile manufacturer.
+                    </p>
+
+                    <p>
+                        Rosberg's acquisition demonstrates
+                        the interest that high-performance
+                        electric vehicles have attracted
+                        from individuals with professional
+                        motorsport experience.
+                        <sup><a href="#source7">[7]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.rimac-automobili.com/media/press-releases/rimac-nevera-001-delivered-to-2016-formula-one-world-champion-and-sustainability-entrepreneur-nico-rosberg/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        View Rimac's Official Announcement
+
+                    </a>
+
+                </article>
+
+
+                <!-- Leilani Munter -->
+
+                <article class="celebrity-card">
+
+                    <h3>Leilani Münter</h3>
+
+                    <p class="occupation">
+                        Former Professional Racing Driver
+                        and Environmental Advocate
+                    </p>
+
+                    <div class="vehicle-information">
+
+                        <p>Documented Electric Vehicles:</p>
+
+                        <p class="vehicle-name">
+                            Tesla Model S
+                        </p>
+
+                        <p class="vehicle-name">
+                            Tesla Model 3
+                        </p>
+
+                        <p class="ownership-date">
+                            Ownership discussed in 2023
+                        </p>
+
+                    </div>
+
+                    <p>
+                        Leilani Münter is a former
+                        American professional racing
+                        driver who has also been involved
+                        in environmental advocacy.
+                    </p>
+
+                    <p>
+                        In a 2023 interview published
+                        by Fierce Media, Münter discussed
+                        her experience with electric
+                        vehicle ownership.
+                    </p>
+
+                    <p>
+                        The interview identified her
+                        as an owner of both a
+                        Tesla Model S and a Tesla Model 3.
+                    </p>
+
+                    <p>
+                        Münter also discussed using
+                        electricity generated by residential
+                        solar panels to charge her
+                        electric vehicles.
+                    </p>
+
+                    <p>
+                        Her experience provides an
+                        example of how electric vehicle
+                        ownership can be combined with
+                        residential renewable energy.
+                        <sup><a href="#source8">[8]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.fiercemedia.ca/blog/leilani-mnter-interview-a-race-car-drivers-journey-to-being-an-environmentalist-a-tesla-advocate-and-a-film-maker/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Read Leilani Münter's Interview
+
+                    </a>
+
+                </article>
+
+            </div>
+
+            <p class="information-note">
+
+                The vehicles listed above are based
+                on publicly documented ownership,
+                acquisition, interviews, and historical
+                reporting.
+
+                EV Road Guide does not maintain
+                information about the current private
+                vehicle collections of these individuals.
+
+            </p>
+
+        </section>
+
+
+        <!-- Works Cited -->
+
+        <section id="works-cited">
+
+            <h2>Works Cited</h2>
+
+            <div class="content-box">
+
+                <p>
+                    The following automotive publications,
+                    interviews, auction records, and
+                    manufacturer announcements were
+                    consulted when developing this page.
+                </p>
+
+                <p>
+                    Each source provides information
+                    supporting the vehicle ownership
+                    or acquisition discussed above.
+                </p>
+
+                <ol>
+
+
+                    <!-- Source 1 -->
+
+                    <li id="source1">
+
+                        MotorTrend.
+
+                        <a href="https://www.motortrend.com/news/163-news070221-sicon-xb-hybrid-tom-hanks"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "First eBox Delivered to Tom Hanks."
+
+                        </a>
+
+                        21 February 2007.
+
+                        <p>
+                            Documents the delivery of
+                            the AC Propulsion eBox to
+                            Tom Hanks and discusses his
+                            ownership of a Toyota RAV4 EV.
+                        </p>
+
+                    </li>
+
+
+                    <!-- Source 2 -->
+
+                    <li id="source2">
+
+                        Auto Express.
+
+                        <a href="https://www.autoexpress.co.uk/features/355005/jay-leno-and-his-cars-inside-famous-petrolheads-garage"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Jay Leno and His Cars:
+                            Inside the Famous Petrolhead's Garage."
+
+                        </a>
+
+                        2021.
+
+                        <p>
+                            Discusses Jay Leno's automobile
+                            collection, including his
+                            1909 Baker Electric.
+                        </p>
+
+                    </li>
+
+
+                    <!-- Source 3 -->
+
+                    <li id="source3">
+
+                        Gooding Christie's.
+
+                        <a href="https://www.goodingco.com/lot/2008-tesla-roadster/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "2008 Tesla Roadster."
+
+                        </a>
+
+                        Pebble Beach Auctions, 2012.
+
+                        <p>
+                            Official auction record documenting
+                            George Clooney's former ownership
+                            of the Tesla Roadster and
+                            its sale in 2012.
+                        </p>
+
+                    </li>
+
+
+                    <!-- Source 4 -->
+
+                    <li id="source4">
+
+                        MotorTrend.
+
+                        <a href="https://www.motortrend.com/news/1701-arnold-schwarzenegger-picks-up-electric-g-wagen-in-austria"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Arnold Schwarzenegger Picks Up
+                            Electric G-Wagen in Austria."
+
+                        </a>
+
+                        23 January 2017.
+
+                        <p>
+                            Documents the delivery of
+                            Schwarzenegger's customized
+                            electric Mercedes-Benz G-Class
+                            developed by Kreisel Electric.
+                        </p>
+
+                    </li>
+
+
+                    <!-- Source 5 -->
+
+                    <li id="source5">
+
+                        Gordon-Bloomfield, Nikki.
+                        Green Car Reports.
+
+                        <a href="https://www.greencarreports.com/news/1061611_greenlighting-lantern-ryan-reynolds-to-promote-nissan-leaf"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Greenlighting: Lantern Ryan
+                            Reynolds to Promote Nissan Leaf."
+
+                        </a>
+
+                        15 June 2011.
+
+                        <p>
+                            Identifies Ryan Reynolds as
+                            a Nissan LEAF owner and
+                            discusses his promotional
+                            partnership with Nissan.
+                        </p>
+
+                        <p>
+                            Additional confirmation is
+                            available through Nissan's
+                            <a href="https://www.prnewswire.com/news-releases/ryan-reynolds-partners-with-nissan-to-support-the-zero-emissions-nissan-leaf-and-the-innovation-for-endurance-program-123766104.html"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                official 2011 announcement.
+
+                            </a>
+                        </p>
+
+                    </li>
+
+
+                    <!-- Source 6 -->
+
+                    <li id="source6">
+
+                        EV Powered.
+
+                        <a href="https://evpowered.co.uk/interview/james-may-car-enthusiasts-have-a-duty-to-join-the-ev-experiment/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "James May: Car Enthusiasts
+                            Have a Duty to Join the EV Experiment."
+
+                        </a>
+
+                        20 November 2024.
+
+                        <p>
+                            Interview discussing James May's
+                            experiences with electric vehicles,
+                            including his Tesla Model 3,
+                            Tesla Model S, and BMW i3 vehicles.
+                        </p>
+
+                    </li>
+
+
+                    <!-- Source 7 -->
+
+                    <li id="source7">
+
+                        Rimac Automobili.
+
+                        <a href="https://www.rimac-automobili.com/media/press-releases/rimac-nevera-001-delivered-to-2016-formula-one-world-champion-and-sustainability-entrepreneur-nico-rosberg/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Rimac Nevera #001 Delivered to
+                            2016 Formula One World Champion
+                            and Sustainability Entrepreneur,
+                            Nico Rosberg."
+
+                        </a>
+
+                        2022.
+
+                        <p>
+                            Official manufacturer announcement
+                            confirming the delivery of the
+                            first customer-owned Rimac Nevera
+                            to Nico Rosberg.
+                        </p>
+
+                    </li>
+
+
+                    <!-- Source 8 -->
+
+                    <li id="source8">
+
+                        Fierce Media.
+
+                        <a href="https://www.fiercemedia.ca/blog/leilani-mnter-interview-a-race-car-drivers-journey-to-being-an-environmentalist-a-tesla-advocate-and-a-film-maker/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Leilani Münter Interview:
+                            A Race Car Driver's Journey
+                            to Being an Environmentalist,
+                            a Tesla Advocate and a Film Maker."
+
+                        </a>
+
+                        2023.
+
+                        <p>
+                            Discusses Leilani Münter's
+                            Tesla Model S and Model 3
+                            ownership and her experience
+                            using residential solar energy
+                            to charge electric vehicles.
+                        </p>
+
+                    </li>
+
+                </ol>
+
+                <p>
+
+                    <em>
+                        Sources accessed December 14, 2026.
+                        Vehicle ownership information is
+                        based on the dates and circumstances
+                        documented in the original publications.
+                    </em>
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Educational Disclaimer -->
+
+        <section class="disclaimer">
+
+            <h2>Educational Use Disclaimer</h2>
+
+            <p>
+                EV Road Guide was created as part of
+                a college web development project.
+                All information provided on this website
+                is intended for educational and
+                demonstration purposes only.
+            </p>
+
+            <p>
+                The individuals featured on this page
+                are included for educational and
+                informational purposes based on
+                publicly available publications,
+                interviews, manufacturer announcements,
+                and historical records.
+            </p>
+
+            <p>
+                EV Road Guide is not affiliated with,
+                sponsored by, endorsed by, or
+                associated with any of the individuals,
+                automobile manufacturers, organizations,
+                or publications featured on this page.
+            </p>
+
+            <p>
+                The inclusion of an individual does
+                not imply that the individual has
+                approved, reviewed, or endorsed
+                EV Road Guide or its content.
+            </p>
+
+            <p>
+                Vehicle ownership information represents
+                documented examples from specific
+                periods and does not necessarily
+                reflect current vehicle ownership.
+            </p>
+
+            <p>
+                Company names, vehicle names, and
+                trademarks belong to their respective
+                owners and are referenced solely for
+                identification and educational purposes.
+            </p>
+
+            <p>
+                External publications and websites
+                operate independently and retain
+                ownership of their respective content.
+            </p>
+
+            <p>
+                External hyperlinks are provided
+                for research and informational purposes.
+                They are not affiliate or commission-based
+                links.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Website Footer -->
+
+    <footer>
+
+        <p>EV Road Guide</p>
+
+        <p>Exploring the Future of Electric Transportation</p>
+
+        <p>
+            Created for educational and demonstration
+            purposes only.
+        </p>
+
+        <p>&copy; 2026 EV Road Guide</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Mobile Navigation Menu
+
+        function toggleMenu(button) {
+
+            const menu =
+                document.getElementById("site-menu");
+
+            const isOpen =
+                menu.classList.toggle("open");
+
+            button.setAttribute("aria-expanded", isOpen);
+        }
+
+    </script>
+
+</body>
+</html>
