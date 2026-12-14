@@ -1,0 +1,2306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Charger Installation | EV Road Guide</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1118;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #101923;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .blue, h2 {
+            color: #009dff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        nav a:hover,
+        nav a[aria-current="page"] {
+            color: #009dff;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #102b40, #0b1118);
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        /* Charging Equipment Cards */
+
+        .charging-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .charging-card {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .charging-card h3 {
+            color: #009dff;
+            margin-top: 0;
+        }
+
+        .charging-voltage {
+            font-size: 30px;
+            font-weight: bold;
+            color: #f5f5f5;
+        }
+
+        /* Comparison Tables */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            border: 1px solid #243746;
+            padding: 15px;
+            text-align: left;
+        }
+
+        th {
+            background: #102b40;
+            color: #009dff;
+        }
+
+        tr:nth-child(even) {
+            background: #101923;
+        }
+
+        /* Installation Steps */
+
+        .installation-steps {
+            list-style: none;
+            padding: 0;
+            counter-reset: installation-step;
+        }
+
+        .installation-steps li {
+            position: relative;
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 8px;
+            padding: 20px 20px 20px 75px;
+            margin-bottom: 15px;
+            counter-increment: installation-step;
+        }
+
+        .installation-steps li::before {
+            content: counter(installation-step);
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background: #009dff;
+            color: #0b1118;
+            border-radius: 50%;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .installation-steps h3 {
+            margin-top: 0;
+            color: #009dff;
+        }
+
+        /* Safety Notices */
+
+        .safety-notice {
+            background: #142431;
+            border: 1px solid #ffbf69;
+            border-left: 5px solid #ffbf69;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .safety-notice h3 {
+            color: #ffbf69;
+            margin-top: 0;
+        }
+
+        /* Charging Time and Cost Cards */
+
+        .estimate-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .estimate-card {
+            background: #0b1118;
+            border: 1px solid #243746;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .estimate-card h3 {
+            color: #009dff;
+            margin-top: 0;
+        }
+
+        .estimate-label {
+            color: #b8c3cc;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .estimate-value {
+            color: #009dff;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 0;
+        }
+
+        .calculation-note {
+            color: #b8c3cc;
+            font-size: 14px;
+        }
+
+        /* Installer Resource Cards */
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .resource-card h3 {
+            color: #009dff;
+            margin-top: 0;
+        }
+
+        .resource-link {
+            display: inline-block;
+            background: #009dff;
+            color: #0b1118;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: auto;
+        }
+
+        .resource-link:hover {
+            background: #43b4ff;
+            color: #0b1118;
+        }
+
+        /* Links and Citations */
+
+        main a:not(.resource-link) {
+            color: #009dff;
+            text-decoration: underline;
+        }
+
+        main a:not(.resource-link):hover {
+            color: #75caff;
+        }
+
+        sup a {
+            font-weight: bold;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #75caff;
+            outline-offset: 3px;
+        }
+
+        #works-cited li {
+            margin-bottom: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        #works-cited li p {
+            color: #b8c3cc;
+            margin-top: 5px;
+        }
+
+        #works-cited li:target {
+            background: #102b40;
+            border-radius: 5px;
+            outline: 1px solid #009dff;
+        }
+
+        /* Educational Disclaimer */
+
+        .disclaimer {
+            background: #142431;
+            border: 1px solid #009dff;
+            border-left: 5px solid #009dff;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .disclaimer h2 {
+            margin-top: 0;
+        }
+
+        /* Mobile Navigation */
+
+        .menu-button {
+            display: none;
+            background: #009dff;
+            color: #0b1118;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            background: #101923;
+            color: #b8c3cc;
+            padding: 25px;
+        }
+
+        @media (max-width: 700px) {
+
+            .menu-button {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            nav a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .charging-grid,
+            .resource-grid,
+            .estimate-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-box {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Website Header -->
+
+    <header>
+
+        <div class="logo">
+            <span class="blue">EV</span> Road Guide
+        </div>
+
+        <button class="menu-button"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="site-menu"
+                onclick="toggleMenu(this)">
+            Menu
+        </button>
+
+        <nav id="site-menu" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="history.html">History</a>
+            <a href="contract.html">Contract</a>
+            <a href="faq.html">FAQ</a>
+            <a href="donate.html">Donate</a>
+            <a href="buy.html">Buy</a>
+            <a href="install.html" aria-current="page">Install</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Page Header -->
+
+    <div class="page-header">
+
+        <h1>Home EV Charger Installation</h1>
+
+        <p>
+            Understanding Residential Electric Vehicle Charging
+        </p>
+
+    </div>
+
+
+    <main>
+
+        <!-- Introduction -->
+
+        <section>
+
+            <h2>Understanding Home Charging</h2>
+
+            <div class="content-box">
+
+                <p>
+                    One of the advantages of owning an electric
+                    vehicle is the ability to recharge the
+                    vehicle while it is parked at home.
+                    This can reduce the need to visit public
+                    charging stations for everyday driving.
+                </p>
+
+                <p>
+                    Home charging equipment is often referred
+                    to as Electric Vehicle Supply Equipment
+                    (EVSE). This equipment provides electrical
+                    energy to a compatible electric vehicle
+                    while incorporating charging controls
+                    and safety features.
+                </p>
+
+                <p>
+                    Residential charging equipment can be
+                    located in garages, driveways, and other
+                    suitable parking areas. Equipment installed
+                    outdoors must be rated for its environment.
+                </p>
+
+                <p>
+                    The appropriate home charging solution
+                    depends on the vehicle, daily driving
+                    requirements, available electrical capacity,
+                    parking arrangements, and installation costs.
+                    <sup><a href="#source1">[1]</a></sup>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Charging Levels -->
+
+        <section>
+
+            <h2>Types of Electric Vehicle Charging</h2>
+
+            <div class="charging-grid">
+
+                <article class="charging-card">
+
+                    <h3>Level 1 Charging</h3>
+
+                    <p class="charging-voltage">120 V</p>
+
+                    <p>
+                        Level 1 charging uses compatible
+                        equipment connected to a suitable
+                        household electrical circuit.
+                    </p>
+
+                    <ul>
+                        <li>Generally the slowest charging option.</li>
+                        <li>May meet modest daily driving needs.</li>
+                        <li>Commonly used for overnight charging.</li>
+                        <li>Requires a suitable electrical outlet.</li>
+                    </ul>
+
+                    <p>
+                        An electrician should evaluate whether
+                        the existing circuit is suitable for
+                        extended vehicle charging.
+                    </p>
+
+                </article>
+
+
+                <article class="charging-card">
+
+                    <h3>Level 2 Charging</h3>
+
+                    <p class="charging-voltage">240 V</p>
+
+                    <p>
+                        Level 2 charging provides greater
+                        charging power and is commonly
+                        installed at residential properties.
+                    </p>
+
+                    <ul>
+                        <li>Faster charging than Level 1.</li>
+                        <li>Suitable for many daily commuters.</li>
+                        <li>Available in different power ratings.</li>
+                        <li>Often requires electrical installation.</li>
+                    </ul>
+
+                    <p>
+                        The equipment must be appropriate
+                        for both the electrical system
+                        and the vehicle.
+                    </p>
+
+                </article>
+
+
+                <article class="charging-card">
+
+                    <h3>DC Fast Charging</h3>
+
+                    <p class="charging-voltage">High Power</p>
+
+                    <p>
+                        DC fast charging supplies direct-current
+                        electricity to compatible vehicle
+                        battery systems.
+                    </p>
+
+                    <ul>
+                        <li>Designed for faster recharging.</li>
+                        <li>Commonly found at public stations.</li>
+                        <li>Requires specialized infrastructure.</li>
+                        <li>Generally unsuitable for ordinary homes.</li>
+                    </ul>
+
+                    <p>
+                        Public fast charging can be useful
+                        during long-distance travel.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <p>
+                Charging speeds and equipment capabilities
+                vary between vehicles and charging stations.
+                <sup><a href="#source2">[2]</a></sup>
+            </p>
+
+        </section>
+
+
+        <!-- Charging Equipment Comparison -->
+
+        <section>
+
+            <h2>Hardwired vs. Plug-In Charging Equipment</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Residential Level 2 charging equipment
+                    may be permanently connected to the
+                    electrical system or designed to connect
+                    to an appropriate electrical receptacle.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Feature</th>
+                                <th scope="col">Hardwired</th>
+                                <th scope="col">Plug-In</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <th scope="row">Connection</th>
+                                <td>
+                                    Permanently connected
+                                    to the electrical system.
+                                </td>
+                                <td>
+                                    Connected to a compatible
+                                    electrical receptacle.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Installation</th>
+                                <td>
+                                    Requires professional
+                                    electrical installation.
+                                </td>
+                                <td>
+                                    May require installation
+                                    or evaluation of the receptacle
+                                    and circuit.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Portability</th>
+                                <td>
+                                    Generally remains installed.
+                                </td>
+                                <td>
+                                    Equipment may be removable
+                                    when permitted by the manufacturer.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Outdoor Use</th>
+                                <td>
+                                    Requires appropriately
+                                    rated equipment.
+                                </td>
+                                <td>
+                                    Requires a suitable
+                                    outdoor-rated installation.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Compatibility</th>
+                                <td>
+                                    Must match electrical
+                                    and vehicle requirements.
+                                </td>
+                                <td>
+                                    Must match receptacle,
+                                    circuit, and vehicle requirements.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    The appropriate installation method should
+                    be determined by a qualified electrical
+                    contractor in accordance with manufacturer
+                    instructions and applicable requirements.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Charging Compatibility -->
+
+        <section>
+
+            <h2>Choosing Compatible Charging Equipment</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Before purchasing charging equipment,
+                    consumers should confirm that it is
+                    compatible with their vehicle and
+                    suitable for their property's
+                    electrical system.
+                </p>
+
+                <h3>Vehicle Charging Connectors</h3>
+
+                <p>
+                    Two common connector systems used for
+                    residential AC charging in North America
+                    are SAE J1772 and the North American
+                    Charging Standard (NACS), standardized
+                    as SAE J3400.
+                </p>
+
+                <p>
+                    Connector compatibility depends on
+                    the vehicle's manufacturer, model,
+                    and production year.
+                </p>
+
+                <p>
+                    Some vehicles can use compatible charging
+                    equipment through a manufacturer-approved
+                    adapter. Consumers should verify adapter
+                    compatibility before purchasing or
+                    using one.
+                    <sup><a href="#source2">[2]</a></sup>
+                </p>
+
+                <h3>Charging Equipment Features</h3>
+
+                <p>
+                    Depending on the product, home charging
+                    equipment may offer the following features:
+                </p>
+
+                <ul>
+                    <li>Adjustable charging power.</li>
+                    <li>Scheduled charging sessions.</li>
+                    <li>Wi-Fi or mobile application connectivity.</li>
+                    <li>Electricity consumption monitoring.</li>
+                    <li>Charging session notifications.</li>
+                    <li>Outdoor weather-resistant construction.</li>
+                    <li>Compatible energy management features.</li>
+                </ul>
+
+                <p>
+                    Consumers should look for equipment with
+                    appropriate independent safety certification.
+                    ENERGY STAR provides resources for comparing
+                    energy-efficient charging equipment.
+                    <sup><a href="#source5">[5]</a></sup>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Installation Process -->
+
+        <section>
+
+            <h2>Professional Home Charger Installation Process</h2>
+
+            <p>
+                The following steps describe what homeowners
+                can generally expect when arranging a
+                professional EV charger installation.
+            </p>
+
+            <ol class="installation-steps">
+
+                <li>
+
+                    <h3>Determine Your Charging Requirements</h3>
+
+                    <p>
+                        Review your vehicle's charging
+                        capabilities, estimated daily mileage,
+                        parking arrangements, and available
+                        charging time.
+                    </p>
+
+                    <p>
+                        This information helps determine
+                        whether Level 1 or Level 2 charging
+                        is appropriate.
+                    </p>
+
+                </li>
+
+
+                <li>
+
+                    <h3>Contact a Qualified Electrical Contractor</h3>
+
+                    <p>
+                        Contact a licensed electrical contractor
+                        with experience installing electric
+                        vehicle charging equipment.
+                    </p>
+
+                    <p>
+                        Request information about licensing,
+                        insurance, relevant experience,
+                        and installation availability.
+                    </p>
+
+                </li>
+
+
+                <li>
+
+                    <h3>Arrange an Electrical Assessment</h3>
+
+                    <p>
+                        The electrical contractor should
+                        evaluate the property's electrical
+                        service, existing loads, equipment
+                        location, and other installation
+                        considerations.
+                    </p>
+
+                    <p>
+                        The assessment helps identify whether
+                        additional electrical work is necessary
+                        before installing the charging equipment.
+                    </p>
+
+                </li>
+
+
+                <li>
+
+                    <h3>Select Equipment and Obtain a Quote</h3>
+
+                    <p>
+                        Work with the contractor to select
+                        compatible charging equipment and
+                        obtain a written estimate describing
+                        the proposed work, materials,
+                        permits, and associated costs.
+                    </p>
+
+                    <p>
+                        Review the equipment warranty and
+                        any installation warranty before
+                        approving the work.
+                    </p>
+
+                </li>
+
+
+                <li>
+
+                    <h3>Arrange Permits and Approvals</h3>
+
+                    <p>
+                        Confirm whether electrical permits,
+                        property management approval, or
+                        other authorizations are required.
+                    </p>
+
+                    <p>
+                        Requirements may vary depending on
+                        the location and type of installation.
+                        The contractor should coordinate
+                        the necessary electrical permits
+                        with the appropriate local authority.
+                    </p>
+
+                </li>
+
+
+                <li>
+
+                    <h3>Professional Installation</h3>
+
+                    <p>
+                        The electrical contractor installs
+                        the approved charging equipment
+                        according to manufacturer specifications
+                        and applicable electrical requirements.
+                    </p>
+
+                    <p>
+                        Additional electrical work should
+                        be performed only by appropriately
+                        qualified professionals.
+                    </p>
+
+                </li>
+
+
+                <li>
+
+                    <h3>Inspection and Testing</h3>
+
+                    <p>
+                        Complete any required inspections
+                        and have the contractor verify
+                        proper operation of the charging
+                        equipment.
+                    </p>
+
+                    <p>
+                        The homeowner should receive
+                        operating instructions, warranty
+                        information, and relevant
+                        installation documentation.
+                    </p>
+
+                </li>
+
+            </ol>
+
+            <p>
+                Professional installation planning should
+                account for electrical capacity, equipment
+                specifications, and permitting requirements.
+                <sup><a href="#source3">[3]</a></sup>
+                <sup><a href="#source4">[4]</a></sup>
+            </p>
+
+            <div class="safety-notice">
+
+                <h3>Important Electrical Safety Notice</h3>
+
+                <p>
+                    Electric vehicle charging equipment
+                    can place a substantial and sustained
+                    electrical load on a home's electrical
+                    system.
+                </p>
+
+                <p>
+                    Do not attempt to modify electrical
+                    panels, install new circuits, replace
+                    electrical breakers, or perform
+                    electrical wiring without appropriate
+                    qualifications.
+                </p>
+
+                <p>
+                    This page describes the professional
+                    installation process and is not a
+                    do-it-yourself electrical installation
+                    guide.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Installation Expenses -->
+
+        <section>
+
+            <h2>Understanding Installation Costs</h2>
+
+            <div class="content-box">
+
+                <p>
+                    The total cost of installing a residential
+                    EV charging station depends on the
+                    equipment selected and the amount
+                    of electrical work required.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Expense</th>
+                                <th scope="col">Description</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <th scope="row">Charging Equipment</th>
+                                <td>
+                                    Purchase price of the charging unit
+                                    and manufacturer-approved accessories.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Electrical Labor</th>
+                                <td>
+                                    Professional assessment,
+                                    installation, and testing.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Electrical Materials</th>
+                                <td>
+                                    Materials required for a
+                                    compliant installation.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Electrical Upgrades</th>
+                                <td>
+                                    Possible improvements to the
+                                    property's electrical system.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Permits and Inspections</th>
+                                <td>
+                                    Applicable local permitting
+                                    and inspection expenses.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Installation Location</th>
+                                <td>
+                                    Distance from the electrical
+                                    service, mounting requirements,
+                                    and property access.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    Homeowners should obtain written estimates
+                    from qualified contractors rather than
+                    relying on a general advertised
+                    installation price.
+                    <sup><a href="#source3">[3]</a></sup>
+                </p>
+
+                <h3>Rebates and Incentives</h3>
+
+                <p>
+                    Some electricity providers, state
+                    agencies, and local organizations
+                    may offer programs that help reduce
+                    charging equipment or installation costs.
+                </p>
+
+                <p>
+                    Program eligibility and funding availability
+                    can change. Consumers should independently
+                    verify current requirements before
+                    purchasing equipment.
+                </p>
+
+                <p>
+                    Visit the Department of Energy's
+                    <a href="https://afdc.energy.gov/laws"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Alternative Fuels Laws and Incentives
+                    </a>
+                    database to research available programs.
+                    <sup><a href="#source9">[9]</a></sup>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Charging Times and Estimated Costs -->
+
+        <section>
+
+            <h2>Electric Vehicle Charging Times and Costs</h2>
+
+            <div class="content-box">
+
+                <p>
+                    The amount of time required to charge an electric
+                    vehicle depends on its battery capacity, starting
+                    battery percentage, charging equipment, and
+                    maximum supported charging speed.
+                </p>
+
+                <p>
+                    Charging costs also vary depending on electricity
+                    rates, charging efficiency, location, and the
+                    charging provider.
+                </p>
+
+                <h3>Example Charging Scenario</h3>
+
+                <p>
+                    The following examples are based on an electric
+                    vehicle with a 75 kWh usable battery capacity
+                    being charged from 20 percent to 80 percent.
+                </p>
+
+                <ul>
+                    <li>Battery capacity: 75 kWh.</li>
+                    <li>Starting battery charge: 20%.</li>
+                    <li>Target battery charge: 80%.</li>
+                    <li>Energy added to battery: 45 kWh.</li>
+                    <li>Estimated home charging efficiency: 90%.</li>
+                    <li>Example home electricity rate: $0.25 per kWh.</li>
+                    <li>Example public fast charging rate: $0.50 per kWh.</li>
+                </ul>
+
+
+                <!-- Charging Estimate Cards -->
+
+                <div class="estimate-grid">
+
+                    <article class="estimate-card">
+
+                        <h3>Level 1 Charging</h3>
+
+                        <p>120 V / 1.44 kW</p>
+
+                        <p class="estimate-label">
+                            Estimated Charging Time
+                        </p>
+
+                        <p class="estimate-value">
+                            34 hrs 43 min
+                        </p>
+
+                        <p class="estimate-label">
+                            Estimated Charging Cost
+                        </p>
+
+                        <p class="estimate-value">
+                            $12.50
+                        </p>
+
+                        <p>
+                            Suitable for shorter daily commutes
+                            and overnight battery top-ups.
+                        </p>
+
+                    </article>
+
+
+                    <article class="estimate-card">
+
+                        <h3>Level 2 Charging</h3>
+
+                        <p>240 V / 7.2 kW</p>
+
+                        <p class="estimate-label">
+                            Estimated Charging Time
+                        </p>
+
+                        <p class="estimate-value">
+                            6 hrs 57 min
+                        </p>
+
+                        <p class="estimate-label">
+                            Estimated Charging Cost
+                        </p>
+
+                        <p class="estimate-value">
+                            $12.50
+                        </p>
+
+                        <p>
+                            A practical option for overnight
+                            residential charging.
+                        </p>
+
+                    </article>
+
+
+                    <article class="estimate-card">
+
+                        <h3>DC Fast Charging</h3>
+
+                        <p>100 kW Average Power</p>
+
+                        <p class="estimate-label">
+                            Estimated Charging Time
+                        </p>
+
+                        <p class="estimate-value">
+                            27 min
+                        </p>
+
+                        <p class="estimate-label">
+                            Estimated Charging Cost
+                        </p>
+
+                        <p class="estimate-value">
+                            $22.50
+                        </p>
+
+                        <p>
+                            Useful for long-distance travel
+                            and faster public recharging.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <p class="calculation-note">
+                    These estimates are based on hypothetical
+                    electricity rates and charging conditions.
+                    Actual charging times and costs will vary.
+                </p>
+
+
+                <!-- Charging Time Comparison Table -->
+
+                <h3>Detailed Charging Time and Cost Comparison</h3>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Charging Type</th>
+                                <th scope="col">Charging Power</th>
+                                <th scope="col">Estimated Time</th>
+                                <th scope="col">Estimated Cost</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <th scope="row">Level 1</th>
+                                <td>1.44 kW</td>
+                                <td>34 hours, 43 minutes</td>
+                                <td>$12.50</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Level 2</th>
+                                <td>3.84 kW</td>
+                                <td>13 hours, 1 minute</td>
+                                <td>$12.50</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Level 2</th>
+                                <td>7.2 kW</td>
+                                <td>6 hours, 57 minutes</td>
+                                <td>$12.50</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Level 2</th>
+                                <td>9.6 kW</td>
+                                <td>5 hours, 13 minutes</td>
+                                <td>$12.50</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Level 2</th>
+                                <td>11.52 kW</td>
+                                <td>4 hours, 20 minutes</td>
+                                <td>$12.50</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">DC Fast Charging</th>
+                                <td>100 kW average</td>
+                                <td>27 minutes</td>
+                                <td>$22.50</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    These charging times and costs are hypothetical
+                    estimates and are not guaranteed. The home charging
+                    examples assume 50 kWh of electricity is purchased
+                    to add 45 kWh of energy to the battery.
+                </p>
+
+                <p>
+                    The DC fast charging example assumes an average
+                    battery charging power of 100 kW and that 45 kWh
+                    is delivered and billed, excluding additional
+                    losses and service fees.
+                </p>
+
+                <p>
+                    The charging power ratings are provided for
+                    educational comparison and are not recommendations
+                    for installing equipment at a particular property.
+                </p>
+
+
+                <!-- Level 1 Charging Explanation -->
+
+                <h3>Level 1 Charging Costs and Times</h3>
+
+                <p>
+                    Level 1 charging is generally the slowest method
+                    of charging an electric vehicle. It may be
+                    sufficient for individuals who drive relatively
+                    short distances each day and can leave their
+                    vehicles connected overnight.
+                </p>
+
+                <p>
+                    Although charging takes considerably longer,
+                    the electricity cost may be similar to Level 2
+                    charging when the electricity rate and charging
+                    efficiency are the same.
+                </p>
+
+
+                <!-- Level 2 Charging Explanation -->
+
+                <h3>Level 2 Charging Costs and Times</h3>
+
+                <p>
+                    Level 2 charging is commonly used by electric
+                    vehicle owners who want faster residential
+                    charging.
+                </p>
+
+                <p>
+                    Depending on the vehicle and charging equipment,
+                    Level 2 charging can replenish a substantial
+                    portion of an electric vehicle battery overnight.
+                </p>
+
+                <p>
+                    While the initial installation of Level 2 equipment
+                    may involve additional expenses, the ongoing
+                    electricity cost depends primarily on the
+                    amount of energy purchased and the electricity
+                    rate charged by the utility provider.
+                </p>
+
+
+                <!-- DC Fast Charging Explanation -->
+
+                <h3>DC Fast Charging Costs and Times</h3>
+
+                <p>
+                    DC fast charging is generally available at public
+                    charging stations and is particularly useful
+                    for individuals traveling long distances.
+                </p>
+
+                <p>
+                    Compatible electric vehicles may be able to
+                    recharge a substantial portion of their batteries
+                    in approximately 20 to 60 minutes, depending on
+                    the vehicle and charging conditions.
+                </p>
+
+                <p>
+                    Public fast charging may cost more than residential
+                    charging. Charging providers may also charge
+                    additional session fees, parking fees, or fees
+                    for leaving a vehicle connected after charging
+                    has been completed.
+                </p>
+
+                <p>
+                    Charging speeds generally decrease as the
+                    battery approaches its maximum capacity.
+                    A charging station's advertised maximum
+                    power does not necessarily represent the
+                    average charging speed throughout a session.
+                </p>
+
+
+                <!-- Electricity Rate Comparison -->
+
+                <h3>Estimated Charging Costs at Different Electricity Rates</h3>
+
+                <p>
+                    Electricity rates vary between utility providers,
+                    locations, charging networks, and electricity plans.
+                </p>
+
+                <p>
+                    The following table demonstrates how electricity
+                    prices affect the cost of purchasing 50 kWh
+                    of electricity.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Electricity Rate</th>
+                                <th scope="col">Electricity Purchased</th>
+                                <th scope="col">Estimated Cost</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>$0.10 per kWh</td>
+                                <td>50 kWh</td>
+                                <td>$5.00</td>
+                            </tr>
+
+                            <tr>
+                                <td>$0.15 per kWh</td>
+                                <td>50 kWh</td>
+                                <td>$7.50</td>
+                            </tr>
+
+                            <tr>
+                                <td>$0.20 per kWh</td>
+                                <td>50 kWh</td>
+                                <td>$10.00</td>
+                            </tr>
+
+                            <tr>
+                                <td>$0.25 per kWh</td>
+                                <td>50 kWh</td>
+                                <td>$12.50</td>
+                            </tr>
+
+                            <tr>
+                                <td>$0.30 per kWh</td>
+                                <td>50 kWh</td>
+                                <td>$15.00</td>
+                            </tr>
+
+                            <tr>
+                                <td>$0.40 per kWh</td>
+                                <td>50 kWh</td>
+                                <td>$20.00</td>
+                            </tr>
+
+                            <tr>
+                                <td>$0.50 per kWh</td>
+                                <td>50 kWh</td>
+                                <td>$25.00</td>
+                            </tr>
+
+                            <tr>
+                                <td>$0.60 per kWh</td>
+                                <td>50 kWh</td>
+                                <td>$30.00</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    As demonstrated in the table, the cost of
+                    purchasing the same amount of electricity
+                    can vary considerably depending on the
+                    electricity rate.
+                </p>
+
+
+                <!-- Charging Time Factors -->
+
+                <h3>Factors That Affect Charging Times</h3>
+
+                <ul>
+                    <li>Vehicle battery capacity.</li>
+                    <li>Starting battery percentage.</li>
+                    <li>Maximum vehicle charging speed.</li>
+                    <li>Charging equipment power output.</li>
+                    <li>Outside temperature.</li>
+                    <li>Battery temperature and condition.</li>
+                    <li>Charging efficiency.</li>
+                    <li>Reduced charging speed at higher battery percentages.</li>
+                </ul>
+
+
+                <!-- Reducing Charging Expenses -->
+
+                <h3>Ways to Reduce Home Charging Expenses</h3>
+
+                <ul>
+                    <li>
+                        Charge during lower-cost electricity
+                        periods when available.
+                    </li>
+
+                    <li>
+                        Research electric vehicle utility rate plans.
+                    </li>
+
+                    <li>
+                        Use scheduled charging features
+                        when appropriate.
+                    </li>
+
+                    <li>
+                        Research available utility rebates
+                        and incentives.
+                    </li>
+
+                    <li>
+                        Compare residential and public
+                        charging prices.
+                    </li>
+                </ul>
+
+                <p>
+                    Some electricity providers offer time-of-use
+                    electricity plans that charge different rates
+                    depending on the time of day.
+                </p>
+
+                <p>
+                    Electric vehicle owners should contact their
+                    electricity provider to determine whether
+                    specialized electric vehicle charging plans
+                    are available.
+                </p>
+
+                <p>
+                    Additional information about electric vehicle
+                    charging equipment, charging times, and electricity
+                    costs is available through the U.S. Department
+                    of Energy.
+                    <sup><a href="#source1">[1]</a></sup>
+                    <sup><a href="#source2">[2]</a></sup>
+                </p>
+
+                <p class="calculation-note">
+                    All prices, electricity rates, and charging times
+                    displayed in this section are hypothetical
+                    educational examples. Actual costs and charging
+                    performance will vary. Equipment purchase and
+                    installation expenses are not included.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Apartments and Rental Properties -->
+
+        <section>
+
+            <h2>Charging at Apartments and Rental Properties</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Individuals living in apartments,
+                    condominiums, or rental properties
+                    may have different charging options
+                    compared to individuals who own
+                    single-family homes.
+                </p>
+
+                <p>
+                    Residents should discuss available
+                    charging options with their landlord,
+                    property management company, or
+                    homeowners association.
+                </p>
+
+                <h3>Questions to Discuss</h3>
+
+                <ul>
+
+                    <li>
+                        Are charging stations already
+                        available at the property?
+                    </li>
+
+                    <li>
+                        Is charging equipment permitted
+                        in an assigned parking space?
+                    </li>
+
+                    <li>
+                        What approvals are required
+                        before installation?
+                    </li>
+
+                    <li>
+                        Who will pay for equipment,
+                        installation, and electricity?
+                    </li>
+
+                    <li>
+                        Who will be responsible for
+                        maintenance and equipment removal?
+                    </li>
+
+                </ul>
+
+                <p>
+                    Local and state requirements may
+                    establish specific rights and
+                    responsibilities involving residential
+                    charging installations.
+                </p>
+
+                <p>
+                    Residents should verify the requirements
+                    applicable to their location before
+                    arranging an installation.
+                    <sup><a href="#source8">[8]</a></sup>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Finding an Installer -->
+
+        <section>
+
+            <h2>Who Can Install an EV Charger?</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Homeowners interested in installing
+                    residential charging equipment should
+                    contact a properly licensed electrical
+                    contractor with relevant experience.
+                </p>
+
+                <p>
+                    Vehicle manufacturers, charging
+                    equipment manufacturers, and local
+                    electricity providers may also offer
+                    resources for locating qualified
+                    installation professionals.
+                </p>
+
+                <p>
+                    The following resources can assist
+                    consumers with researching contractors,
+                    charging equipment, and installation
+                    requirements.
+                </p>
+
+            </div>
+
+            <br>
+
+            <div class="resource-grid">
+
+                <article class="resource-card">
+
+                    <h3>
+                        Electric Vehicle Infrastructure Training Program
+                    </h3>
+
+                    <p>
+                        EVITP provides training and
+                        certification for electricians
+                        working with electric vehicle
+                        charging equipment.
+                    </p>
+
+                    <p>
+                        Its contractor directory can
+                        help consumers locate contractors
+                        who employ EVITP-certified electricians.
+                        <sup><a href="#source6">[6]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://evitp.org/find-a-contractor/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Find a Contractor
+                    </a>
+
+                </article>
+
+
+                <article class="resource-card">
+
+                    <h3>California Contractors State License Board</h3>
+
+                    <p>
+                        The Contractors State License Board
+                        (CSLB) provides resources for
+                        consumers to verify contractor
+                        licensing information in California.
+                    </p>
+
+                    <p>
+                        Consumers outside California should
+                        consult the appropriate licensing
+                        authority for their state.
+                        <sup><a href="#source7">[7]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www2.cslb.ca.gov/onlineservices/CheckLicenseII/checklicense.aspx"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Verify a California License
+                    </a>
+
+                </article>
+
+
+                <article class="resource-card">
+
+                    <h3>ENERGY STAR Charging Equipment</h3>
+
+                    <p>
+                        ENERGY STAR provides information
+                        about energy-efficient electric
+                        vehicle charging equipment.
+                    </p>
+
+                    <p>
+                        Consumers can use this resource
+                        to research charging products
+                        before discussing equipment
+                        options with an installer.
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.energystar.gov/products/ev_chargers"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Explore Charging Equipment
+                    </a>
+
+                </article>
+
+
+                <article class="resource-card">
+
+                    <h3>U.S. Department of Energy</h3>
+
+                    <p>
+                        The Alternative Fuels Data Center
+                        provides educational information
+                        about residential charging,
+                        installation planning, and
+                        electricity costs.
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://afdc.energy.gov/fuels/electricity-charging-home"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Learn About Home Charging
+                    </a>
+
+                </article>
+
+
+                <article class="resource-card">
+
+                    <h3>Local Electricity Provider</h3>
+
+                    <p>
+                        Your electricity provider may
+                        offer information about residential
+                        charging rates, energy management,
+                        available electrical service,
+                        and incentive programs.
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://afdc.energy.gov/laws"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Research Utility Incentives
+                    </a>
+
+                </article>
+
+
+                <article class="resource-card">
+
+                    <h3>Local Building and Permitting Department</h3>
+
+                    <p>
+                        Local building authorities can
+                        provide information about applicable
+                        permits, inspections, and electrical
+                        installation requirements.
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://afdc.energy.gov/fuels/electricity-permitting-processes"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Learn About Permitting
+                    </a>
+
+                </article>
+
+            </div>
+
+            <p class="calculation-note">
+                These resources are provided for educational
+                purposes. EV Road Guide is not affiliated
+                with or endorsed by the listed organizations
+                and does not guarantee contractor availability
+                or the quality of installation services.
+            </p>
+
+        </section>
+
+
+        <!-- Questions to Ask an Installer -->
+
+        <section>
+
+            <h2>Questions to Ask Your Electrical Contractor</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Before approving an installation,
+                    homeowners should consider discussing
+                    the following questions with their
+                    electrical contractor:
+                </p>
+
+                <ul>
+
+                    <li>
+                        Are you properly licensed and insured?
+                    </li>
+
+                    <li>
+                        Do you have experience installing
+                        electric vehicle charging equipment?
+                    </li>
+
+                    <li>
+                        Is my existing electrical system
+                        suitable for the proposed equipment?
+                    </li>
+
+                    <li>
+                        Which charging equipment is
+                        compatible with my vehicle?
+                    </li>
+
+                    <li>
+                        Will additional electrical upgrades
+                        be necessary?
+                    </li>
+
+                    <li>
+                        Are permits and inspections
+                        included in the estimate?
+                    </li>
+
+                    <li>
+                        What is the complete installation cost?
+                    </li>
+
+                    <li>
+                        What warranties are included
+                        with the equipment and labor?
+                    </li>
+
+                    <li>
+                        What documentation will be provided
+                        after the installation?
+                    </li>
+
+                </ul>
+
+                <p>
+                    A written estimate and clear description
+                    of the proposed services can help
+                    homeowners compare installation options
+                    and understand what is included.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Charging Safety -->
+
+        <section>
+
+            <h2>Home Charging Safety</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Once charging equipment has been
+                    professionally installed or confirmed
+                    suitable for use, vehicle owners
+                    should follow manufacturer operating
+                    and maintenance instructions.
+                </p>
+
+                <ul>
+
+                    <li>
+                        Use compatible, appropriately
+                        certified charging equipment.
+                    </li>
+
+                    <li>
+                        Inspect charging equipment for
+                        visible damage before use.
+                    </li>
+
+                    <li>
+                        Keep charging cables away from
+                        vehicle traffic and tripping hazards.
+                    </li>
+
+                    <li>
+                        Do not use household extension
+                        cords or power strips for EV charging.
+                    </li>
+
+                    <li>
+                        Use equipment rated for its
+                        intended indoor or outdoor environment.
+                    </li>
+
+                    <li>
+                        Follow vehicle manufacturer guidance
+                        regarding charging limits and adapters.
+                    </li>
+
+                    <li>
+                        Have electrical problems evaluated
+                        by a qualified professional.
+                    </li>
+
+                </ul>
+
+                <p>
+                    If charging equipment shows signs of
+                    overheating, burning, physical damage,
+                    or unusual electrical behavior, stop
+                    using it and contact an appropriately
+                    qualified professional.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Related Information -->
+
+        <section>
+
+            <h2>Additional Electric Vehicle Information</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Visitors interested in comparing
+                    electric vehicle ownership expenses
+                    can visit our
+                    <a href="buy.html">
+                        Electric Vehicle Buying Guide
+                    </a>.
+                </p>
+
+                <p>
+                    Additional information about charging,
+                    battery performance, and vehicle
+                    maintenance is available on our
+                    <a href="faq.html">
+                        Frequently Asked Questions
+                    </a>
+                    page.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Works Cited -->
+
+        <section id="works-cited">
+
+            <h2>Works Cited</h2>
+
+            <div class="content-box">
+
+                <p>
+                    The following resources were used
+                    to research residential charging
+                    equipment, installation planning,
+                    and contractor information.
+                </p>
+
+                <ol>
+
+                    <li id="source1">
+
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/fuels/electricity-charging-home"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Charging Electric Vehicles at Home."
+                        </a>
+
+                        <p>
+                            Provides information about
+                            residential charging equipment,
+                            installation, and electricity costs.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source2">
+
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/fuels/electricity-stations"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Electric Vehicle Charging Stations."
+                        </a>
+
+                        <p>
+                            Explains charging levels,
+                            equipment capabilities,
+                            and charging connectors.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source3">
+
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/fuels/electricity-infrastructure-development"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Procurement and Installation for
+                            Electric Vehicle Charging Infrastructure."
+                        </a>
+
+                        <p>
+                            Discusses infrastructure planning,
+                            installation considerations,
+                            contractor selection, and costs.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source4">
+
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/fuels/electricity-permitting-processes"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Permitting Processes for Electric
+                            Vehicle Charging Infrastructure."
+                        </a>
+
+                        <p>
+                            Provides information about
+                            permitting and installation
+                            approval processes.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source5">
+
+                        ENERGY STAR.
+
+                        <a href="https://www.energystar.gov/products/ev_chargers"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Electric Vehicle Chargers."
+                        </a>
+
+                        <p>
+                            Provides information about
+                            energy-efficient electric vehicle
+                            charging products and features.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source6">
+
+                        Electric Vehicle Infrastructure
+                        Training Program.
+
+                        <a href="https://evitp.org/find-a-contractor/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Find a Contractor."
+                        </a>
+
+                        <p>
+                            Provides resources for locating
+                            contractors who employ EVITP-certified
+                            electricians.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source7">
+
+                        California Contractors State License Board.
+
+                        <a href="https://www2.cslb.ca.gov/onlineservices/CheckLicenseII/checklicense.aspx"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Check a License."
+                        </a>
+
+                        <p>
+                            Allows consumers to research
+                            California contractor license
+                            information.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source8">
+
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/fuels/electricity-charging-multi"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Electric Vehicle Charging
+                            for Multifamily Housing."
+                        </a>
+
+                        <p>
+                            Discusses charging considerations
+                            for apartment buildings,
+                            condominiums, and other
+                            multifamily properties.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source9">
+
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/laws"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Alternative Fuels Laws and Incentives."
+                        </a>
+
+                        <p>
+                            Provides information about
+                            transportation-related laws
+                            and available incentive programs.
+                        </p>
+
+                    </li>
+
+                </ol>
+
+                <p>
+                    <em>
+                        Charging time and cost tables contain
+                        original hypothetical calculations
+                        prepared for this educational project.
+                    </em>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Educational Disclaimer -->
+
+        <section class="disclaimer">
+
+            <h2>Educational Use Disclaimer</h2>
+
+            <p>
+                EV Road Guide was created as part of a
+                college web development project.
+                All information provided on this website
+                is intended for educational and
+                demonstration purposes only.
+            </p>
+
+            <p>
+                EV Road Guide does not provide electrical
+                installation services, electrical inspections,
+                professional engineering services, or
+                contractor licensing services.
+            </p>
+
+            <p>
+                The information on this page is not
+                intended to serve as professional
+                electrical advice, wiring instructions,
+                or authorization to perform electrical work.
+            </p>
+
+            <p>
+                The charging times and cost estimates provided
+                on this page are hypothetical educational
+                examples. They do not guarantee actual
+                charging performance, electricity expenses,
+                or electrical installation safety.
+            </p>
+
+            <p>
+                Consumers should consult qualified
+                electrical contractors, vehicle manufacturers,
+                equipment manufacturers, utility providers,
+                and appropriate local authorities before
+                purchasing or installing residential
+                charging equipment.
+            </p>
+
+            <p>
+                External organizations and contractor
+                directories are provided for informational
+                purposes only. Their inclusion does not
+                imply affiliation, sponsorship, endorsement,
+                or a guarantee of services.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Website Footer -->
+
+    <footer>
+
+        <p>EV Road Guide</p>
+
+        <p>Exploring the Future of Electric Transportation</p>
+
+        <p>
+            Created for educational and demonstration
+            purposes only.
+        </p>
+
+        <p>&copy; 2026 EV Road Guide</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Mobile Navigation Menu
+
+        function toggleMenu(button) {
+
+            const menu =
+                document.getElementById("site-menu");
+
+            const isOpen =
+                menu.classList.toggle("open");
+
+            button.setAttribute("aria-expanded", isOpen);
+        }
+
+    </script>
+
+</body>
+</html>
