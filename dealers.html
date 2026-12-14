@@ -1,0 +1,2371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where to Buy Electric Cars | EV Road Guide</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1118;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #101923;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .blue, h2 {
+            color: #009dff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        nav a:hover,
+        nav a[aria-current="page"] {
+            color: #009dff;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #102b40, #0b1118);
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        /* Purchasing Option Cards */
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .option-card {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .option-card h3 {
+            color: #009dff;
+            margin-top: 0;
+        }
+
+        /* Manufacturer Search */
+
+        .search-container {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .search-container label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        #manufacturer-search {
+            width: 100%;
+            background: #0b1118;
+            color: #f5f5f5;
+            border: 1px solid #526675;
+            border-radius: 5px;
+            padding: 14px;
+            font-size: 16px;
+        }
+
+        #search-count {
+            color: #b8c3cc;
+            font-size: 14px;
+        }
+
+        #no-results {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        /* Manufacturer Directory */
+
+        .manufacturer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .manufacturer-card {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .manufacturer-card[hidden] {
+            display: none;
+        }
+
+        .manufacturer-card h3 {
+            font-size: 25px;
+            color: #009dff;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .sales-type {
+            color: #b8c3cc;
+            font-size: 14px;
+            border-bottom: 1px solid #243746;
+            padding-bottom: 12px;
+            margin-top: 0;
+        }
+
+        .manufacturer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 15px;
+        }
+
+        /* Resource Links */
+
+        .resource-link {
+            display: inline-block;
+            background: #009dff;
+            color: #0b1118;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .resource-link:hover {
+            background: #43b4ff;
+            color: #0b1118;
+        }
+
+        .secondary-link {
+            display: inline-block;
+            background: #0b1118;
+            color: #009dff;
+            border: 1px solid #009dff;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .secondary-link:hover {
+            background: #102b40;
+            color: #75caff;
+        }
+
+        /* Online Marketplace Cards */
+
+        .marketplace-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .marketplace-card {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .marketplace-card h3 {
+            color: #009dff;
+            margin-top: 0;
+        }
+
+        .marketplace-card .resource-link {
+            margin-top: auto;
+        }
+
+        /* Comparison Tables */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #243746;
+            padding: 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #102b40;
+            color: #009dff;
+        }
+
+        tr:nth-child(even) {
+            background: #101923;
+        }
+
+        /* Consumer Safety Notice */
+
+        .safety-notice {
+            background: #142431;
+            border: 1px solid #ffbf69;
+            border-left: 5px solid #ffbf69;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .safety-notice h3 {
+            color: #ffbf69;
+            margin-top: 0;
+        }
+
+        /* Research Resource Cards */
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .research-card {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .research-card h3 {
+            color: #009dff;
+            margin-top: 0;
+        }
+
+        .research-card .resource-link {
+            margin-top: auto;
+        }
+
+        /* Notes */
+
+        .information-note {
+            color: #b8c3cc;
+            font-size: 14px;
+        }
+
+        /* General Links and Citations */
+
+        main a:not(.resource-link):not(.secondary-link) {
+            color: #009dff;
+            text-decoration: underline;
+        }
+
+        main a:not(.resource-link):not(.secondary-link):hover {
+            color: #75caff;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid #75caff;
+            outline-offset: 3px;
+        }
+
+        sup a {
+            font-weight: bold;
+        }
+
+        #works-cited li {
+            margin-bottom: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        #works-cited li p {
+            color: #b8c3cc;
+            margin-top: 5px;
+        }
+
+        #works-cited li:target {
+            background: #102b40;
+            border-radius: 5px;
+            outline: 1px solid #009dff;
+        }
+
+        /* Educational Disclaimer */
+
+        .disclaimer {
+            background: #142431;
+            border: 1px solid #009dff;
+            border-left: 5px solid #009dff;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .disclaimer h2 {
+            margin-top: 0;
+        }
+
+        /* Mobile Navigation */
+
+        .menu-button {
+            display: none;
+            background: #009dff;
+            color: #0b1118;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            background: #101923;
+            color: #b8c3cc;
+            padding: 25px;
+        }
+
+        @media (max-width: 700px) {
+
+            .menu-button {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            nav a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .option-grid,
+            .manufacturer-grid,
+            .marketplace-grid,
+            .research-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-box,
+            .manufacturer-card,
+            .marketplace-card,
+            .research-card {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Website Header -->
+
+    <header>
+
+        <div class="logo">
+            <span class="blue">EV</span> Road Guide
+        </div>
+
+        <button class="menu-button"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="site-menu"
+                onclick="toggleMenu(this)">
+            Menu
+        </button>
+
+
+<nav id="site-menu" aria-label="Main navigation">
+
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="history.html">History</a>
+    <a href="contract.html">Contract</a>
+    <a href="faq.html">FAQ</a>
+    <a href="donate.html">Donate</a>
+    <a href="buy.html">Buy</a>
+    <a href="install.html">Install</a>
+    <a href="dealers.html">Where to Buy</a>
+    <a href="charging.html">Charging Stations</a>
+    <a href="famous.html">Famous EV Owners</a>
+
+</nav>
+
+    </header>
+
+
+    <!-- Page Header -->
+
+    <div class="page-header">
+
+        <h1>Where to Buy Electric Cars</h1>
+
+        <p>
+            Explore Manufacturers, Dealerships,
+            and Vehicle Shopping Resources
+        </p>
+
+    </div>
+
+
+    <main>
+
+        <!-- Introduction -->
+
+        <section>
+
+            <h2>Finding an Electric Vehicle</h2>
+
+            <div class="content-box">
+
+                <p>
+                    As electric vehicles become increasingly
+                    available, consumers have several options
+                    when searching for a new or used
+                    electric vehicle.
+                </p>
+
+                <p>
+                    Electric cars may be purchased through
+                    authorized dealerships, vehicle manufacturers,
+                    used vehicle retailers, online marketplaces,
+                    and private sellers.
+                </p>
+
+                <p>
+                    Each purchasing method may offer different
+                    advantages depending on vehicle availability,
+                    pricing, warranty coverage, and the
+                    consumer's individual preferences.
+                </p>
+
+                <p>
+                    This page provides a directory of manufacturers,
+                    dealership locators, and vehicle shopping
+                    resources available to consumers in the
+                    United States.
+                </p>
+
+                <p>
+                    Before purchasing an electric vehicle,
+                    visitors are encouraged to review our
+                    <a href="buy.html">
+                        Electric Vehicle Buying Guide
+                    </a>
+                    for additional information about ownership
+                    costs, warranties, financing, and
+                    purchasing considerations.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Purchasing Options -->
+
+        <section>
+
+            <h2>Different Ways to Purchase an Electric Vehicle</h2>
+
+            <div class="option-grid">
+
+                <article class="option-card">
+
+                    <h3>Authorized Dealerships</h3>
+
+                    <p>
+                        Many automobile manufacturers distribute
+                        vehicles through authorized dealerships.
+                    </p>
+
+                    <p>
+                        Dealerships may provide opportunities
+                        to inspect vehicles, complete test drives,
+                        discuss financing arrangements, and
+                        obtain vehicle service information.
+                    </p>
+
+                    <p>
+                        Consumers can use manufacturer dealership
+                        locators to identify participating
+                        dealerships in their area.
+                    </p>
+
+                </article>
+
+
+                <article class="option-card">
+
+                    <h3>Direct Manufacturer Purchases</h3>
+
+                    <p>
+                        Some electric vehicle manufacturers
+                        allow consumers to explore inventory
+                        and begin the purchasing process
+                        directly through their websites.
+                    </p>
+
+                    <p>
+                        Customers may be able to configure
+                        vehicles, arrange demonstration drives,
+                        and coordinate vehicle delivery.
+                    </p>
+
+                    <p>
+                        Purchasing procedures and available
+                        services may vary depending on the
+                        manufacturer and applicable state
+                        requirements.
+                    </p>
+
+                </article>
+
+
+                <article class="option-card">
+
+                    <h3>Used Vehicle Retailers</h3>
+
+                    <p>
+                        Used vehicle retailers may offer
+                        electric vehicles from several
+                        different manufacturers.
+                    </p>
+
+                    <p>
+                        Purchasing a used electric vehicle
+                        may provide access to lower purchase
+                        prices or previously available models.
+                    </p>
+
+                    <p>
+                        Buyers should carefully evaluate
+                        battery condition, warranty coverage,
+                        vehicle history, and available
+                        inspection records.
+                    </p>
+
+                </article>
+
+
+                <article class="option-card">
+
+                    <h3>Online Vehicle Marketplaces</h3>
+
+                    <p>
+                        Online vehicle marketplaces allow
+                        consumers to search listings from
+                        participating dealerships, retailers,
+                        and other sellers.
+                    </p>
+
+                    <p>
+                        Search tools may allow consumers
+                        to compare vehicles according to
+                        manufacturer, price, mileage,
+                        location, and other characteristics.
+                    </p>
+
+                    <p>
+                        Consumers should verify listing
+                        information directly with the seller
+                        before making purchasing decisions.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Manufacturer Directory -->
+
+        <section>
+
+            <h2>Electric Vehicle Manufacturer Directory</h2>
+
+            <p>
+                The following manufacturers provide
+                electric vehicle information, shopping
+                resources, and dealership or showroom
+                directories through their official websites.
+            </p>
+
+            <p>
+                This directory contains selected manufacturers
+                discussed throughout EV Road Guide and is
+                not intended to represent every manufacturer
+                offering electric vehicles.
+            </p>
+
+
+            <!-- Manufacturer Search -->
+
+            <div class="search-container">
+
+                <label for="manufacturer-search">
+                    Search Electric Vehicle Manufacturers
+                </label>
+
+                <input type="search"
+                       id="manufacturer-search"
+                       placeholder="Search by manufacturer name..."
+                       aria-controls="manufacturer-directory"
+                       oninput="filterManufacturers()">
+
+                <p id="search-count"
+                   role="status"
+                   aria-live="polite">
+                    Showing 8 of 8 manufacturers
+                </p>
+
+            </div>
+
+
+            <!-- Manufacturer Cards -->
+
+            <div class="manufacturer-grid"
+                 id="manufacturer-directory">
+
+
+                <!-- Tesla -->
+
+                <article class="manufacturer-card">
+
+                    <h3>Tesla</h3>
+
+                    <p class="sales-type">
+                        Direct Manufacturer Sales
+                    </p>
+
+                    <p>
+                        Tesla develops battery-electric vehicles
+                        and related charging technologies.
+                    </p>
+
+                    <p>
+                        Consumers can visit Tesla's official
+                        website to explore vehicle specifications,
+                        available inventory, purchasing options,
+                        and demonstration drives.
+                        <sup><a href="#source1">[1]</a></sup>
+                    </p>
+
+                    <div class="manufacturer-links">
+
+                        <a class="resource-link"
+                           href="https://www.tesla.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Official Website
+                        </a>
+
+                        <a class="secondary-link"
+                           href="https://www.tesla.com/inventory/new"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View Inventory
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Chevrolet -->
+
+                <article class="manufacturer-card">
+
+                    <h3>Chevrolet</h3>
+
+                    <p class="sales-type">
+                        Authorized Dealership Network
+                    </p>
+
+                    <p>
+                        Chevrolet is an automobile brand
+                        within General Motors that offers
+                        electric vehicle information and
+                        shopping resources.
+                    </p>
+
+                    <p>
+                        Consumers can explore Chevrolet's
+                        electric vehicle lineup and locate
+                        authorized dealerships through
+                        its official website.
+                        <sup><a href="#source2">[2]</a></sup>
+                    </p>
+
+                    <div class="manufacturer-links">
+
+                        <a class="resource-link"
+                           href="https://www.chevrolet.com/electric"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Explore Electric Vehicles
+                        </a>
+
+                        <a class="secondary-link"
+                           href="https://www.chevrolet.com/dealer-locator"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Find a Dealer
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Ford -->
+
+                <article class="manufacturer-card">
+
+                    <h3>Ford</h3>
+
+                    <p class="sales-type">
+                        Authorized Dealership Network
+                    </p>
+
+                    <p>
+                        Ford provides consumers with information
+                        about conventional, hybrid, and
+                        electric vehicle options.
+                    </p>
+
+                    <p>
+                        Its official website provides
+                        vehicle research resources and
+                        tools for locating dealerships
+                        and exploring available inventory.
+                        <sup><a href="#source3">[3]</a></sup>
+                    </p>
+
+                    <div class="manufacturer-links">
+
+                        <a class="resource-link"
+                           href="https://www.ford.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Official Website
+                        </a>
+
+                        <a class="secondary-link"
+                           href="https://www.ford.com/dealerships/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Find a Dealer
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Hyundai -->
+
+                <article class="manufacturer-card">
+
+                    <h3>Hyundai</h3>
+
+                    <p class="sales-type">
+                        Authorized Dealership Network
+                    </p>
+
+                    <p>
+                        Hyundai offers a variety of vehicle
+                        technologies, including battery-electric
+                        and hybrid vehicles.
+                    </p>
+
+                    <p>
+                        Consumers can review available vehicles,
+                        explore specifications, search inventory,
+                        and locate participating dealerships.
+                        <sup><a href="#source4">[4]</a></sup>
+                    </p>
+
+                    <div class="manufacturer-links">
+
+                        <a class="resource-link"
+                           href="https://www.hyundaiusa.com/us/en"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Official Website
+                        </a>
+
+                        <a class="secondary-link"
+                           href="https://www.hyundaiusa.com/us/en/dealer-locator"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Find a Dealer
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Kia -->
+
+                <article class="manufacturer-card">
+
+                    <h3>Kia</h3>
+
+                    <p class="sales-type">
+                        Authorized Dealership Network
+                    </p>
+
+                    <p>
+                        Kia offers electric and hybrid
+                        vehicle options for consumers
+                        with different transportation needs.
+                    </p>
+
+                    <p>
+                        Its official website allows visitors
+                        to research vehicles, review
+                        available features, and locate
+                        participating dealerships.
+                        <sup><a href="#source5">[5]</a></sup>
+                    </p>
+
+                    <div class="manufacturer-links">
+
+                        <a class="resource-link"
+                           href="https://www.kia.com/us/en"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Official Website
+                        </a>
+
+                        <a class="secondary-link"
+                           href="https://www.kia.com/us/en/find-a-dealer"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Find a Dealer
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Rivian -->
+
+                <article class="manufacturer-card">
+
+                    <h3>Rivian</h3>
+
+                    <p class="sales-type">
+                        Manufacturer Sales and Showrooms
+                    </p>
+
+                    <p>
+                        Rivian develops electric vehicles
+                        with an emphasis on outdoor
+                        activities and adventure-oriented
+                        transportation.
+                    </p>
+
+                    <p>
+                        Consumers can explore vehicles through
+                        Rivian's official website and locate
+                        showrooms or demonstration drive
+                        opportunities.
+                    </p>
+
+                    <p>
+                        Available sales activities may vary
+                        according to location and applicable
+                        state requirements.
+                        <sup><a href="#source6">[6]</a></sup>
+                    </p>
+
+                    <div class="manufacturer-links">
+
+                        <a class="resource-link"
+                           href="https://rivian.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Official Website
+                        </a>
+
+                        <a class="secondary-link"
+                           href="https://rivian.com/spaces"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Find a Showroom
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- BMW -->
+
+                <article class="manufacturer-card">
+
+                    <h3>BMW</h3>
+
+                    <p class="sales-type">
+                        Authorized Dealership Network
+                    </p>
+
+                    <p>
+                        BMW develops luxury vehicles,
+                        including battery-electric and
+                        plug-in hybrid models.
+                    </p>
+
+                    <p>
+                        Consumers can use BMW's official
+                        website to research vehicle features,
+                        explore inventory, and locate
+                        authorized BMW dealerships.
+                        <sup><a href="#source7">[7]</a></sup>
+                    </p>
+
+                    <div class="manufacturer-links">
+
+                        <a class="resource-link"
+                           href="https://www.bmwusa.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Official Website
+                        </a>
+
+                        <a class="secondary-link"
+                           href="https://www.bmwusa.com/dealer-locator.html"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Find a Dealer
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Volkswagen -->
+
+                <article class="manufacturer-card">
+
+                    <h3>Volkswagen</h3>
+
+                    <p class="sales-type">
+                        Authorized Dealership Network
+                    </p>
+
+                    <p>
+                        Volkswagen has developed electric
+                        vehicles as part of its broader
+                        automobile product offerings.
+                    </p>
+
+                    <p>
+                        Consumers can visit Volkswagen's
+                        official website to research vehicle
+                        options and locate participating
+                        dealerships.
+                        <sup><a href="#source8">[8]</a></sup>
+                    </p>
+
+                    <div class="manufacturer-links">
+
+                        <a class="resource-link"
+                           href="https://www.vw.com/en.html"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Official Website
+                        </a>
+
+                        <a class="secondary-link"
+                           href="https://www.vw.com/en/dealer-search.html"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Find a Dealer
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- No Search Results -->
+
+            <p id="no-results" hidden>
+
+                No matching manufacturers were found.
+                Please try another search.
+
+            </p>
+
+            <p class="information-note">
+
+                Vehicle availability, model offerings,
+                pricing, purchasing procedures, and
+                dealership participation may change.
+                Contact the manufacturer or dealership
+                directly for current information.
+
+            </p>
+
+        </section>
+
+
+        <!-- Online Vehicle Marketplaces -->
+
+        <section>
+
+            <h2>Online Electric Vehicle Marketplaces</h2>
+
+            <p>
+                Consumers who want to compare vehicles
+                from different manufacturers may find
+                online marketplaces useful.
+            </p>
+
+            <p>
+                The following websites provide electric
+                vehicle listings or used electric
+                vehicle inventory.
+            </p>
+
+            <div class="marketplace-grid">
+
+
+                <!-- Autotrader -->
+
+                <article class="marketplace-card">
+
+                    <h3>Autotrader</h3>
+
+                    <p>
+                        Autotrader provides vehicle listings
+                        that allow consumers to search
+                        for new and used electric vehicles.
+                    </p>
+
+                    <p>
+                        Visitors can compare available
+                        vehicles according to price,
+                        mileage, manufacturer, and location.
+                        <sup><a href="#source9">[9]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.autotrader.com/cars-for-sale/all-cars/electric"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Browse Electric Vehicles
+
+                    </a>
+
+                </article>
+
+
+                <!-- Cars.com -->
+
+                <article class="marketplace-card">
+
+                    <h3>Cars.com</h3>
+
+                    <p>
+                        Cars.com provides vehicle shopping
+                        resources and listings from
+                        participating sellers.
+                    </p>
+
+                    <p>
+                        Consumers can search electric
+                        vehicle listings and compare
+                        available purchasing options.
+                        <sup><a href="#source10">[10]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.cars.com/shopping/electric/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Browse Electric Vehicles
+
+                    </a>
+
+                </article>
+
+
+                <!-- CarMax -->
+
+                <article class="marketplace-card">
+
+                    <h3>CarMax</h3>
+
+                    <p>
+                        CarMax is a used vehicle retailer
+                        that provides online inventory
+                        searches for electric vehicles.
+                    </p>
+
+                    <p>
+                        Visitors can research available
+                        vehicles, listed prices, mileage,
+                        and purchasing arrangements.
+                        <sup><a href="#source11">[11]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.carmax.com/cars/electric"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Browse Used EVs
+
+                    </a>
+
+                </article>
+
+            </div>
+
+            <p class="information-note">
+
+                These websites are independently operated.
+                EV Road Guide does not control their
+                listings, prices, inventory, or
+                purchasing policies.
+
+            </p>
+
+        </section>
+
+
+        <!-- Purchasing Method Comparison -->
+
+        <section>
+
+            <h2>Comparing Different Purchasing Options</h2>
+
+            <div class="content-box">
+
+                <p>
+                    The following table provides a general
+                    comparison of different methods
+                    consumers may use to purchase
+                    electric vehicles.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Purchasing Method</th>
+                                <th scope="col">Potential Advantages</th>
+                                <th scope="col">Considerations</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <th scope="row">
+                                    Authorized Dealership
+                                </th>
+
+                                <td>
+                                    In-person assistance,
+                                    test drives, and access
+                                    to manufacturer-related
+                                    services.
+                                </td>
+
+                                <td>
+                                    Dealer fees, vehicle availability,
+                                    pricing, and optional products.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">
+                                    Direct Manufacturer
+                                </th>
+
+                                <td>
+                                    Manufacturer purchasing tools,
+                                    vehicle configuration, and
+                                    direct inventory information.
+                                </td>
+
+                                <td>
+                                    Delivery times, location-specific
+                                    purchasing procedures, and
+                                    service accessibility.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">
+                                    Used Vehicle Retailer
+                                </th>
+
+                                <td>
+                                    Access to multiple manufacturers
+                                    and previously owned vehicles.
+                                </td>
+
+                                <td>
+                                    Battery condition, remaining
+                                    warranties, vehicle history,
+                                    and repair expenses.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">
+                                    Online Marketplace
+                                </th>
+
+                                <td>
+                                    Convenient comparison of
+                                    listings, prices, mileage,
+                                    and vehicle locations.
+                                </td>
+
+                                <td>
+                                    Seller reliability,
+                                    listing accuracy,
+                                    and final purchasing terms.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">
+                                    Private Seller
+                                </th>
+
+                                <td>
+                                    Direct communication
+                                    with the vehicle owner
+                                    and possible price negotiation.
+                                </td>
+
+                                <td>
+                                    Title verification,
+                                    inspection requirements,
+                                    payment security, and
+                                    potentially limited protections.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    Purchasing conditions may differ
+                    between individual sellers,
+                    manufacturers, and locations.
+                </p>
+
+                <p>
+                    Buyers should independently compare
+                    available options and verify the
+                    complete purchasing terms before
+                    committing to a transaction.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Private Party Purchases -->
+
+        <section>
+
+            <h2>Purchasing from a Private Seller</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Electric vehicles may also be purchased
+                    directly from individuals who are
+                    selling their personally owned vehicles.
+                </p>
+
+                <p>
+                    A private-party purchase may involve
+                    different responsibilities and
+                    consumer protections compared to
+                    purchasing through a dealership.
+                </p>
+
+                <h3>Important Considerations</h3>
+
+                <ul>
+
+                    <li>
+                        Verify that the seller is authorized
+                        to sell the vehicle.
+                    </li>
+
+                    <li>
+                        Confirm the vehicle identification
+                        number (VIN) matches the
+                        vehicle's documentation.
+                    </li>
+
+                    <li>
+                        Review the vehicle title and
+                        determine whether an outstanding
+                        lien exists.
+                    </li>
+
+                    <li>
+                        Request available maintenance
+                        and vehicle history records.
+                    </li>
+
+                    <li>
+                        Arrange an independent vehicle
+                        inspection with a qualified technician.
+                    </li>
+
+                    <li>
+                        Evaluate the condition of the
+                        high-voltage battery.
+                    </li>
+
+                    <li>
+                        Verify remaining warranty coverage
+                        and whether it is transferable.
+                    </li>
+
+                    <li>
+                        Review the vehicle registration
+                        and ownership transfer requirements
+                        applicable to your location.
+                    </li>
+
+                </ul>
+
+                <div class="safety-notice">
+
+                    <h3>Important Consumer Safety Notice</h3>
+
+                    <p>
+                        Consumers should exercise caution
+                        when purchasing vehicles from
+                        unfamiliar sellers.
+                    </p>
+
+                    <p>
+                        Avoid sending money or providing
+                        sensitive financial information
+                        before verifying the seller,
+                        vehicle, ownership documentation,
+                        and purchasing arrangement.
+                    </p>
+
+                    <p>
+                        Be cautious of unusually low prices,
+                        pressure to complete a transaction
+                        immediately, or sellers who refuse
+                        independent vehicle inspections.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Visiting a Dealership -->
+
+        <section>
+
+            <h2>Preparing to Visit an Electric Vehicle Dealership</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Before visiting a dealership or
+                    manufacturer showroom, consumers
+                    should confirm that the vehicle
+                    they are interested in is available.
+                </p>
+
+                <p>
+                    Contacting the dealership in advance
+                    may help consumers arrange a test
+                    drive and obtain additional
+                    information about the vehicle.
+                </p>
+
+                <h3>Questions to Ask the Seller</h3>
+
+                <ul>
+
+                    <li>
+                        Is the electric vehicle currently
+                        available for purchase?
+                    </li>
+
+                    <li>
+                        Is a test drive available?
+                    </li>
+
+                    <li>
+                        What is the complete purchase price,
+                        including applicable taxes and fees?
+                    </li>
+
+                    <li>
+                        What battery warranty coverage
+                        is included?
+                    </li>
+
+                    <li>
+                        Which charging connectors are
+                        compatible with the vehicle?
+                    </li>
+
+                    <li>
+                        Is residential charging equipment
+                        included with the purchase?
+                    </li>
+
+                    <li>
+                        What maintenance and service
+                        options are available locally?
+                    </li>
+
+                    <li>
+                        Are there any outstanding safety recalls?
+                    </li>
+
+                    <li>
+                        Are any optional products or
+                        services included in the quoted price?
+                    </li>
+
+                </ul>
+
+                <p>
+                    Consumers considering used vehicles
+                    should also request available inspection
+                    records, warranty information, and
+                    vehicle history reports.
+                    <sup><a href="#source12">[12]</a></sup>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Understanding Vehicle Pricing -->
+
+        <section>
+
+            <h2>Understanding Advertised Vehicle Prices</h2>
+
+            <div class="content-box">
+
+                <p>
+                    The price displayed on a manufacturer's
+                    website or vehicle marketplace may
+                    not represent the complete amount
+                    a consumer will pay.
+                </p>
+
+                <p>
+                    Advertised prices may exclude
+                    applicable taxes, registration fees,
+                    transportation expenses, dealer fees,
+                    or optional equipment.
+                </p>
+
+                <h3>Manufacturer's Suggested Retail Price (MSRP)</h3>
+
+                <p>
+                    The Manufacturer's Suggested Retail
+                    Price is a price established by
+                    the manufacturer as a reference
+                    for a vehicle's retail sale.
+                </p>
+
+                <p>
+                    The actual selling price may differ
+                    depending on the seller, equipment,
+                    available inventory, and other
+                    purchasing conditions.
+                </p>
+
+                <h3>Out-the-Door Price</h3>
+
+                <p>
+                    The out-the-door price generally
+                    represents the complete vehicle
+                    purchasing amount, including applicable
+                    taxes, fees, and agreed-upon products
+                    or services, before financing costs.
+                </p>
+
+                <p>
+                    Consumers should request a written
+                    itemized price and review the
+                    complete purchasing agreement
+                    before signing any documents.
+                </p>
+
+                <p>
+                    Additional information about financing
+                    and vehicle ownership expenses
+                    is available on our
+                    <a href="buy.html">
+                        Electric Vehicle Buying Guide
+                    </a>.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Research Resources -->
+
+        <section>
+
+            <h2>Vehicle Research and Consumer Protection Resources</h2>
+
+            <p>
+                Before purchasing an electric vehicle,
+                consumers can use independent resources
+                to research vehicle safety, driving range,
+                efficiency, and purchasing considerations.
+            </p>
+
+            <div class="research-grid">
+
+
+                <!-- Fuel Economy -->
+
+                <article class="research-card">
+
+                    <h3>FuelEconomy.gov</h3>
+
+                    <p>
+                        FuelEconomy.gov provides vehicle
+                        efficiency information, estimated
+                        driving range, and vehicle
+                        comparison resources.
+                    </p>
+
+                    <p>
+                        Consumers can use this information
+                        to compare electric vehicles with
+                        other transportation options.
+                        <sup><a href="#source13">[13]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.fueleconomy.gov/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Compare Vehicles
+
+                    </a>
+
+                </article>
+
+
+                <!-- NHTSA -->
+
+                <article class="research-card">
+
+                    <h3>
+                        National Highway Traffic Safety Administration
+                    </h3>
+
+                    <p>
+                        The National Highway Traffic Safety
+                        Administration provides vehicle
+                        safety information and a tool
+                        for checking certain vehicle recalls.
+                    </p>
+
+                    <p>
+                        Consumers can search using a
+                        vehicle identification number (VIN)
+                        to investigate outstanding recalls.
+                        <sup><a href="#source14">[14]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.nhtsa.gov/recalls"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Check Vehicle Recalls
+
+                    </a>
+
+                </article>
+
+
+                <!-- FTC -->
+
+                <article class="research-card">
+
+                    <h3>Federal Trade Commission</h3>
+
+                    <p>
+                        The Federal Trade Commission provides
+                        consumer education resources concerning
+                        vehicle purchases, warranties,
+                        inspections, and purchasing agreements.
+                    </p>
+
+                    <p>
+                        Consumers considering a used vehicle
+                        can review its guidance before
+                        completing a purchase.
+                        <sup><a href="#source12">[12]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://consumer.ftc.gov/articles/buying-used-car-dealer"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Review Consumer Guidance
+
+                    </a>
+
+                </article>
+
+
+                <!-- EV Road Guide -->
+
+                <article class="research-card">
+
+                    <h3>EV Road Guide Buying Guide</h3>
+
+                    <p>
+                        Our Electric Vehicle Buying Guide
+                        provides information about vehicle
+                        selection, ownership expenses,
+                        financing considerations, and
+                        used electric vehicle inspections.
+                    </p>
+
+                    <p>
+                        Visitors can also compare hypothetical
+                        gasoline and electricity expenses
+                        using our interactive energy
+                        cost calculator.
+                    </p>
+
+                    <a class="resource-link"
+                       href="buy.html">
+
+                        View Buying Guide
+
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Additional Information -->
+
+        <section>
+
+            <h2>Before Purchasing Your Electric Vehicle</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Finding an electric vehicle is only
+                    one part of the purchasing process.
+                    Consumers should also evaluate
+                    whether electric vehicle ownership
+                    meets their transportation and
+                    financial needs.
+                </p>
+
+                <p>
+                    Individuals interested in residential
+                    charging should review our
+                    <a href="install.html">
+
+                        Home Charger Installation Guide
+
+                    </a>
+                    for additional information about
+                    professional installation,
+                    charging times, and electricity
+                    expenses.
+                </p>
+
+                <p>
+                    Our
+                    <a href="faq.html">
+
+                        Frequently Asked Questions
+
+                    </a>
+                    page also provides information about
+                    electric vehicle technology,
+                    battery lifespan, maintenance,
+                    charging equipment, and
+                    environmental considerations.
+                </p>
+
+                <p>
+                    Consumers should compare multiple
+                    purchasing options and independently
+                    verify information before making
+                    a financial commitment.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Works Cited -->
+
+        <section id="works-cited">
+
+            <h2>Works Cited and External Resources</h2>
+
+            <div class="content-box">
+
+                <p>
+                    The following official manufacturer
+                    websites, vehicle shopping resources,
+                    and government publications were
+                    consulted when developing this page.
+                </p>
+
+                <ol>
+
+
+                    <li id="source1">
+
+                        Tesla.
+
+                        <a href="https://www.tesla.com/inventory/new"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "New and Pre-Owned Electric Cars."
+
+                        </a>
+
+                        <p>
+                            Official vehicle inventory
+                            and shopping resource.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source2">
+
+                        Chevrolet.
+
+                        <a href="https://www.chevrolet.com/electric"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Electric Vehicles."
+
+                        </a>
+
+                        <p>
+                            Official electric vehicle
+                            information and shopping resources.
+                        </p>
+
+                        <a href="https://www.chevrolet.com/dealer-locator"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Chevrolet Dealer Locator
+
+                        </a>
+
+                    </li>
+
+
+                    <li id="source3">
+
+                        Ford Motor Company.
+
+                        <a href="https://www.ford.com/dealerships/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Locate a Dealer."
+
+                        </a>
+
+                        <p>
+                            Official Ford dealership
+                            location resource.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source4">
+
+                        Hyundai Motor America.
+
+                        <a href="https://www.hyundaiusa.com/us/en/dealer-locator"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Hyundai Dealer Locator."
+
+                        </a>
+
+                        <p>
+                            Official dealership and
+                            vehicle shopping resource.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source5">
+
+                        Kia America.
+
+                        <a href="https://www.kia.com/us/en/find-a-dealer"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Find a Dealer."
+
+                        </a>
+
+                        <p>
+                            Official Kia dealership
+                            location resource.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source6">
+
+                        Rivian.
+
+                        <a href="https://rivian.com/spaces"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Showrooms and Service Center Locations."
+
+                        </a>
+
+                        <p>
+                            Provides information about
+                            Rivian locations and
+                            demonstration drive opportunities.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source7">
+
+                        BMW of North America.
+
+                        <a href="https://www.bmwusa.com/dealer-locator.html"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "BMW Dealer Locator."
+
+                        </a>
+
+                        <p>
+                            Official BMW dealership
+                            location resource.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source8">
+
+                        Volkswagen of America.
+
+                        <a href="https://www.vw.com/en/dealer-search.html"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Find Your Volkswagen Dealership."
+
+                        </a>
+
+                        <p>
+                            Official Volkswagen dealership
+                            location resource.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source9">
+
+                        Autotrader.
+
+                        <a href="https://www.autotrader.com/cars-for-sale/all-cars/electric"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "New and Used Electric Cars for Sale."
+
+                        </a>
+
+                        <p>
+                            Online electric vehicle
+                            listing and shopping resource.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source10">
+
+                        Cars.com.
+
+                        <a href="https://www.cars.com/shopping/electric/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Electric Cars for Sale."
+
+                        </a>
+
+                        <p>
+                            Electric vehicle listings
+                            and shopping resources.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source11">
+
+                        CarMax.
+
+                        <a href="https://www.carmax.com/cars/electric"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Used Electric Cars for Sale."
+
+                        </a>
+
+                        <p>
+                            Used electric vehicle
+                            inventory and purchasing information.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source12">
+
+                        Federal Trade Commission.
+
+                        <a href="https://consumer.ftc.gov/articles/buying-used-car-dealer"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Buying a Used Car From a Dealer."
+
+                        </a>
+
+                        <p>
+                            Consumer information about
+                            vehicle inspections, purchasing
+                            agreements, warranties, and
+                            used vehicle purchases.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source13">
+
+                        U.S. Department of Energy and
+                        U.S. Environmental Protection Agency.
+
+                        <a href="https://www.fueleconomy.gov/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "FuelEconomy.gov."
+
+                        </a>
+
+                        <p>
+                            Vehicle efficiency, estimated
+                            driving range, and comparison tools.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source14">
+
+                        National Highway Traffic Safety
+                        Administration.
+
+                        <a href="https://www.nhtsa.gov/recalls"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Check for Recalls."
+
+                        </a>
+
+                        <p>
+                            Vehicle safety recall
+                            information and VIN lookup tools.
+                        </p>
+
+                    </li>
+
+                </ol>
+
+                <p>
+
+                    <em>
+                        External resources were researched
+                        in December 2026. Website content,
+                        inventory, and availability
+                        are subject to change.
+                    </em>
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Educational Disclaimer -->
+
+        <section class="disclaimer">
+
+            <h2>Educational Use Disclaimer</h2>
+
+            <p>
+                EV Road Guide was created as part of
+                a college web development project.
+                All information provided on this website
+                is intended for educational and
+                demonstration purposes only.
+            </p>
+
+            <p>
+                EV Road Guide is not an automobile
+                dealership, vehicle manufacturer,
+                vehicle broker, financial institution,
+                or authorized representative of
+                any company listed on this page.
+            </p>
+
+            <p>
+                EV Road Guide does not sell vehicles,
+                process financial transactions,
+                arrange vehicle financing, or
+                guarantee vehicle availability,
+                pricing, or purchasing conditions.
+            </p>
+
+            <p>
+                The manufacturers, dealerships,
+                retailers, and websites listed
+                on this page are provided solely
+                for educational and informational purposes.
+            </p>
+
+            <p>
+                Their inclusion does not imply
+                sponsorship, endorsement, partnership,
+                affiliation, or a commercial relationship
+                with EV Road Guide.
+            </p>
+
+            <p>
+                The external hyperlinks included
+                on this page are not affiliate
+                or commission-based links.
+            </p>
+
+            <p>
+                Company names and trademarks belong
+                to their respective owners and
+                are referenced for identification
+                and educational purposes.
+            </p>
+
+            <p>
+                External websites operate independently
+                and may have their own privacy policies,
+                purchasing requirements, and terms of use.
+            </p>
+
+            <p>
+                Visitors should independently verify
+                vehicle information and consult
+                appropriate professionals before
+                entering into any purchasing,
+                financing, or contractual agreement.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Website Footer -->
+
+    <footer>
+
+        <p>EV Road Guide</p>
+
+        <p>Exploring the Future of Electric Transportation</p>
+
+        <p>
+            Created for educational and demonstration
+            purposes only.
+        </p>
+
+        <p>&copy; 2026 EV Road Guide</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Mobile Navigation Menu
+
+        function toggleMenu(button) {
+
+            const menu =
+                document.getElementById("site-menu");
+
+            const isOpen =
+                menu.classList.toggle("open");
+
+            button.setAttribute("aria-expanded", isOpen);
+        }
+
+
+        // Search Electric Vehicle Manufacturers
+
+        function filterManufacturers() {
+
+            const searchInput =
+                document.getElementById(
+                    "manufacturer-search"
+                );
+
+            const searchTerm =
+                searchInput.value.toLowerCase().trim();
+
+            const manufacturers =
+                document.querySelectorAll(
+                    ".manufacturer-card"
+                );
+
+            let visibleCount = 0;
+
+
+            // Check Each Manufacturer Card
+
+            manufacturers.forEach(function(card) {
+
+                const manufacturerName =
+                    card.querySelector("h3")
+                        .textContent
+                        .toLowerCase();
+
+                const salesType =
+                    card.querySelector(".sales-type")
+                        .textContent
+                        .toLowerCase();
+
+                const matches =
+                    manufacturerName.includes(searchTerm) ||
+                    salesType.includes(searchTerm);
+
+
+                // Show or Hide Manufacturer Cards
+
+                card.hidden = !matches;
+
+                if (matches) {
+
+                    visibleCount++;
+
+                }
+
+            });
+
+
+            // Update the Number of Search Results
+
+            document.getElementById(
+                "search-count"
+            ).textContent =
+
+                "Showing " +
+                visibleCount +
+                " of " +
+                manufacturers.length +
+                " manufacturers";
+
+
+            // Display a Message if No Results Are Found
+
+            document.getElementById(
+                "no-results"
+            ).hidden = visibleCount !== 0;
+
+        }
+
+    </script>
+
+</body>
+</html>

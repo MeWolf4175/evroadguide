@@ -1,0 +1,1373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | EV Road Guide</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1118;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #101923;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .blue, h2 {
+            color: #009dff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        nav a:hover {
+            color: #009dff;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #102b40, #0b1118);
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        /* Frequently Asked Questions */
+
+        details {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 20px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+            color: #009dff;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        details[open] summary::after {
+            content: "-";
+        }
+
+        summary:hover {
+            background: #1b3042;
+        }
+
+        summary:focus-visible {
+            outline: 2px solid #009dff;
+            outline-offset: -3px;
+        }
+
+        details[open] summary {
+            color: #009dff;
+            border-bottom: 1px solid #243746;
+        }
+
+        .answer {
+            padding: 5px 20px 20px;
+        }
+
+        /* Example Boxes */
+
+        .example-box {
+            background: #102b40;
+            border-left: 4px solid #009dff;
+            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+
+        /* Links and Citations */
+
+        main a {
+            color: #009dff;
+            text-decoration: underline;
+        }
+
+        main a:hover {
+            color: #75caff;
+        }
+
+        sup a {
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #works-cited li {
+            margin-bottom: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        #works-cited li p {
+            color: #b8c3cc;
+            margin-top: 5px;
+        }
+
+        #works-cited li:target {
+            background: #102b40;
+            border-radius: 5px;
+            outline: 1px solid #009dff;
+        }
+
+        /* Educational Disclaimer */
+
+        .disclaimer {
+            background: #142431;
+            border: 1px solid #009dff;
+            border-left: 5px solid #009dff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 35px;
+        }
+
+        .disclaimer h2 {
+            margin-top: 0;
+        }
+
+        /* Mobile Navigation */
+
+        .menu-button {
+            display: none;
+            background: #009dff;
+            color: #0b1118;
+            border: 0;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            background: #101923;
+            color: #b8c3cc;
+            padding: 25px;
+        }
+
+        @media (max-width: 700px) {
+            .menu-button {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            nav a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            summary {
+                font-size: 16px;
+                padding: 15px;
+            }
+
+            .answer {
+                padding: 5px 15px 15px;
+            }
+
+            .content-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Website Header -->
+
+    <header>
+        <div class="logo">
+            <span class="blue">EV</span> Road Guide
+        </div>
+
+        <button class="menu-button"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="site-menu"
+                onclick="toggleMenu(this)">
+            Menu
+        </button>
+
+
+<nav id="site-menu" aria-label="Main navigation">
+
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="history.html">History</a>
+    <a href="contract.html">Contract</a>
+    <a href="faq.html">FAQ</a>
+    <a href="donate.html">Donate</a>
+    <a href="buy.html">Buy</a>
+    <a href="install.html">Install</a>
+    <a href="dealers.html">Where to Buy</a>
+    <a href="charging.html">Charging Stations</a>
+    <a href="famous.html">Famous EV Owners</a>
+
+</nav>
+
+    </header>
+
+    <!-- Page Header -->
+
+    <div class="page-header">
+        <h1>Frequently Asked Questions</h1>
+        <p>Everything You Need to Know About Electric Vehicles</p>
+    </div>
+
+    <main>
+
+        <!-- Introduction -->
+
+        <section>
+            <h2>Understanding Electric Vehicles</h2>
+
+            <div class="content-box">
+                <p>
+                    Electric vehicles are becoming an increasingly
+                    important part of modern transportation.
+                    However, many people still have questions
+                    about how they work, how much they cost,
+                    and what is involved in owning one.
+                </p>
+
+                <p>
+                    This page provides answers to frequently
+                    asked questions about electric vehicles,
+                    charging equipment, battery technology,
+                    maintenance, and environmental impacts.
+                </p>
+
+                <p>
+                    Select any question below to expand its
+                    answer. Additional educational resources
+                    are available in the Works Cited section
+                    at the bottom of this page.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- Category 1: Electric Vehicle Basics -->
+
+        <section>
+            <h2>Electric Vehicle Basics</h2>
+
+            <!-- Question 1 -->
+
+            <details>
+                <summary>
+                    How do electric cars work?
+                </summary>
+
+                <div class="answer">
+                    <p>
+                        Unlike traditional gasoline-powered
+                        vehicles, battery-electric cars use
+                        rechargeable batteries to store energy
+                        and electric motors to power their wheels.
+                    </p>
+
+                    <p>
+                        When the driver presses the accelerator,
+                        electricity from the battery is delivered
+                        to the electric motor, which converts
+                        electrical energy into mechanical motion.
+                    </p>
+
+                    <p>
+                        Many electric vehicles also use regenerative
+                        braking. This technology recovers some of
+                        the energy normally lost during braking
+                        and returns it to the battery.
+                    </p>
+
+                    <p>
+                        The battery is replenished by connecting
+                        the vehicle to compatible charging equipment.
+                        <sup><a href="#source1">[1]</a></sup>
+                    </p>
+                </div>
+            </details>
+
+
+            <!-- Question 2 -->
+
+            <details>
+                <summary>
+                    What is the difference between an electric
+                    vehicle, a hybrid, and a plug-in hybrid?
+                </summary>
+
+                <div class="answer">
+
+                    <h3>Battery Electric Vehicle (BEV)</h3>
+
+                    <p>
+                        A battery electric vehicle operates entirely
+                        on electricity stored in its battery.
+                        It does not require a gasoline engine.
+                        The vehicle must be connected to charging
+                        equipment to replenish its battery.
+                    </p>
+
+                    <h3>Hybrid Electric Vehicle (HEV)</h3>
+
+                    <p>
+                        A conventional hybrid combines a gasoline
+                        engine with an electric motor and battery.
+                        The battery receives energy through the
+                        engine and regenerative braking rather
+                        than an external charging connection.
+                    </p>
+
+                    <h3>Plug-in Hybrid Electric Vehicle (PHEV)</h3>
+
+                    <p>
+                        A plug-in hybrid combines an electric
+                        motor and rechargeable battery with
+                        a gasoline engine.
+                    </p>
+
+                    <p>
+                        Unlike a conventional hybrid, it can
+                        receive electricity from external
+                        charging equipment and can travel
+                        using electric power alone under
+                        suitable driving conditions.
+                        <sup><a href="#source1">[1]</a></sup>
+                    </p>
+
+                </div>
+            </details>
+
+
+            <!-- Question 3 -->
+
+            <details>
+                <summary>
+                    How far can an electric car travel
+                    on a single charge?
+                </summary>
+
+                <div class="answer">
+                    <p>
+                        The distance an electric vehicle can
+                        travel before requiring a recharge
+                        is known as its driving range.
+                    </p>
+
+                    <p>
+                        Driving range varies depending on the
+                        vehicle, battery capacity, energy
+                        efficiency, and driving conditions.
+                        Many modern electric cars are capable
+                        of traveling more than 200 miles
+                        on a full charge.
+                    </p>
+
+                    <p>Factors that can affect driving range include:</p>
+
+                    <ul>
+                        <li>Outside temperature.</li>
+                        <li>Driving speed.</li>
+                        <li>Driving habits.</li>
+                        <li>Vehicle weight and cargo.</li>
+                        <li>Road conditions and elevation.</li>
+                        <li>Heating and air conditioning use.</li>
+                        <li>Battery age and condition.</li>
+                    </ul>
+
+                    <p>
+                        Drivers should review the estimated range
+                        of the specific vehicle they are considering
+                        and understand that actual results may vary.
+                        <sup><a href="#source6">[6]</a></sup>
+                    </p>
+
+                    <p>
+                        Vehicle efficiency and range information
+                        can be compared at
+                        <a href="https://www.fueleconomy.gov/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            FuelEconomy.gov
+                        </a>.
+                    </p>
+                </div>
+            </details>
+
+        </section>
+
+
+        <!-- Category 2: Charging and Costs -->
+
+        <section>
+            <h2>Charging and Costs</h2>
+
+            <!-- Question 4 -->
+
+            <details>
+                <summary>
+                    How long does it take to charge
+                    an electric vehicle?
+                </summary>
+
+                <div class="answer">
+                    <p>
+                        Charging time depends on the battery
+                        capacity, charging equipment, vehicle
+                        charging limitations, temperature,
+                        and the amount of energy required.
+                    </p>
+
+                    <h3>Level 1 Charging</h3>
+
+                    <p>
+                        Level 1 charging uses a compatible
+                        charging cable connected to a suitable
+                        120-volt electrical outlet.
+                    </p>
+
+                    <p>
+                        This is generally the slowest charging
+                        method. It may be suitable for drivers
+                        who travel relatively short distances
+                        each day and can charge overnight.
+                    </p>
+
+                    <h3>Level 2 Charging</h3>
+
+                    <p>
+                        Level 2 charging generally uses a
+                        208-volt or 240-volt electrical supply.
+                        It provides faster charging and is
+                        commonly used in homes, workplaces,
+                        and public parking areas.
+                    </p>
+
+                    <h3>DC Fast Charging</h3>
+
+                    <p>
+                        DC fast charging delivers direct-current
+                        electricity to compatible vehicle
+                        batteries at higher power levels.
+                    </p>
+
+                    <p>
+                        Some vehicles can receive a substantial
+                        recharge in approximately 20 to 60 minutes,
+                        although actual charging times vary
+                        considerably.
+                    </p>
+
+                    <p>
+                        Charging generally slows as the battery
+                        approaches its maximum capacity.
+                        <sup><a href="#source2">[2]</a></sup>
+                    </p>
+                </div>
+            </details>
+
+
+            <!-- Question 5 -->
+
+            <details>
+                <summary>
+                    Can I charge an electric vehicle at home?
+                </summary>
+
+                <div class="answer">
+                    <p>
+                        Yes. Many electric vehicle owners charge
+                        their vehicles at home using either
+                        Level 1 or Level 2 charging equipment.
+                    </p>
+
+                    <p>
+                        Level 1 charging may be sufficient for
+                        individuals with shorter daily commutes.
+                        Level 2 equipment may be more appropriate
+                        for drivers who require faster charging.
+                    </p>
+
+                    <p>
+                        Homeowners considering charging equipment
+                        should have a qualified electrician
+                        evaluate their electrical system, available
+                        capacity, and installation requirements.
+                    </p>
+
+                    <p>
+                        Individuals living in apartments or rental
+                        properties may need permission from their
+                        property owner or management company.
+                    </p>
+
+                    <p>
+                        Always follow the vehicle manufacturer's
+                        charging instructions and applicable
+                        electrical safety requirements.
+                        <sup><a href="#source3">[3]</a></sup>
+                    </p>
+                </div>
+            </details>
+
+
+            <!-- Question 6 -->
+
+            <details>
+                <summary>
+                    How much does it cost to charge
+                    an electric car?
+                </summary>
+
+                <div class="answer">
+                    <p>
+                        The cost of charging an electric vehicle
+                        depends on electricity rates, the amount
+                        of energy purchased, charging efficiency,
+                        and any additional service fees.
+                    </p>
+
+                    <p>
+                        Electricity consumption is commonly
+                        measured in kilowatt-hours (kWh).
+                    </p>
+
+                    <div class="example-box">
+
+                        <h3>Example: Estimated Charging Cost</h3>
+
+                        <p>Electricity purchased: 60 kWh</p>
+
+                        <p>Electricity rate: $0.25 per kWh</p>
+
+                        <p>
+                            <strong>
+                                Charging Cost =
+                                Electricity Purchased x Electricity Rate
+                            </strong>
+                        </p>
+
+                        <p>60 kWh x $0.25 = $15.00</p>
+
+                        <p>
+                            In this hypothetical example,
+                            purchasing 60 kWh of electricity
+                            would cost approximately $15.00
+                            before additional fees.
+                        </p>
+
+                    </div>
+
+                    <p>
+                        Public charging stations may charge
+                        different rates than residential
+                        electricity providers.
+                    </p>
+
+                    <p>
+                        Some charging networks also charge
+                        session fees, parking fees, or fees
+                        for leaving a vehicle connected after
+                        charging is complete.
+                    </p>
+
+                    <p>
+                        Actual costs vary by location, provider,
+                        electricity plan, and vehicle.
+                        <sup><a href="#source3">[3]</a></sup>
+                        <sup><a href="#source4">[4]</a></sup>
+                    </p>
+                </div>
+            </details>
+
+
+            <!-- Question 7 -->
+
+            <details>
+                <summary>
+                    Where can I charge an electric vehicle
+                    when away from home?
+                </summary>
+
+                <div class="answer">
+                    <p>
+                        Public electric vehicle charging stations
+                        are available in many communities
+                        and along major transportation routes.
+                    </p>
+
+                    <p>Charging stations may be located at:</p>
+
+                    <ul>
+                        <li>Shopping centers.</li>
+                        <li>Grocery stores.</li>
+                        <li>Public parking structures.</li>
+                        <li>Hotels and restaurants.</li>
+                        <li>Workplaces.</li>
+                        <li>College campuses.</li>
+                        <li>Highway service areas.</li>
+                        <li>Dedicated charging facilities.</li>
+                    </ul>
+
+                    <p>
+                        Drivers can use charging network
+                        applications, vehicle navigation systems,
+                        and online charging station maps
+                        to locate compatible equipment.
+                    </p>
+
+                    <p>
+                        Before traveling, drivers should verify
+                        charging connector compatibility,
+                        station availability, charging speeds,
+                        and applicable fees.
+                        <sup><a href="#source2">[2]</a></sup>
+                    </p>
+                </div>
+            </details>
+
+        </section>
+
+
+        <!-- Category 3: Maintenance and Ownership -->
+
+        <section>
+            <h2>Maintenance and Ownership</h2>
+
+            <!-- Question 8 -->
+
+            <details>
+                <summary>
+                    How long do electric vehicle batteries last?
+                </summary>
+
+                <div class="answer">
+                    <p>
+                        Electric vehicle batteries are designed
+                        to provide many years of operation.
+                        Their ability to store energy may
+                        gradually decrease over time, a process
+                        known as battery degradation.
+                    </p>
+
+                    <p>Battery lifespan can be influenced by:</p>
+
+                    <ul>
+                        <li>Battery chemistry and design.</li>
+                        <li>Vehicle age and mileage.</li>
+                        <li>Operating temperatures.</li>
+                        <li>Charging habits.</li>
+                        <li>Battery management systems.</li>
+                    </ul>
+
+                    <p>
+                        Many manufacturers offer battery
+                        warranties lasting approximately
+                        eight years or 100,000 miles,
+                        although warranty terms and
+                        coverage vary by manufacturer.
+                    </p>
+
+                    <p>
+                        A reduction in battery capacity
+                        does not necessarily mean that
+                        the battery needs to be replaced.
+                    </p>
+
+                    <p>
+                        Drivers should review their vehicle's
+                        warranty and follow the manufacturer's
+                        recommendations for battery care.
+                        <sup><a href="#source5">[5]</a></sup>
+                        <sup><a href="#source6">[6]</a></sup>
+                    </p>
+                </div>
+            </details>
+
+
+            <!-- Question 9 -->
+
+            <details>
+                <summary>
+                    Do electric vehicles require less maintenance?
+                </summary>
+
+                <div class="answer">
+                    <p>
+                        Battery-electric vehicles generally
+                        require less routine maintenance
+                        than traditional gasoline-powered
+                        vehicles because they do not have
+                        a conventional combustion engine.
+                    </p>
+
+                    <p>
+                        Fully electric vehicles do not require
+                        several services associated with
+                        gasoline engines, including:
+                    </p>
+
+                    <ul>
+                        <li>Engine oil changes.</li>
+                        <li>Spark plug replacement.</li>
+                        <li>Engine air filter replacement.</li>
+                        <li>Exhaust system maintenance.</li>
+                        <li>Timing belt replacement.</li>
+                    </ul>
+
+                    <p>
+                        However, electric vehicles still
+                        require regular maintenance.
+                    </p>
+
+                    <p>Common maintenance items include:</p>
+
+                    <ul>
+                        <li>Tire inspections and rotations.</li>
+                        <li>Brake system inspections.</li>
+                        <li>Windshield wiper replacement.</li>
+                        <li>Cabin air filter replacement.</li>
+                        <li>Suspension inspections.</li>
+                        <li>Manufacturer-specified fluid services.</li>
+                    </ul>
+
+                    <p>
+                        Hybrid and plug-in hybrid vehicles
+                        still contain gasoline engines and
+                        therefore require additional services.
+                    </p>
+
+                    <p>
+                        Maintenance schedules should always
+                        follow the manufacturer's recommendations.
+                        <sup><a href="#source5">[5]</a></sup>
+                    </p>
+                </div>
+            </details>
+
+
+            <!-- Question 10 -->
+
+            <details>
+                <summary>
+                    How do electric vehicles perform
+                    in cold weather?
+                </summary>
+
+                <div class="answer">
+                    <p>
+                        Electric vehicles can operate during
+                        cold weather, but lower temperatures
+                        may reduce battery performance,
+                        driving range, and charging speeds.
+                    </p>
+
+                    <p>
+                        Additional electricity may also be
+                        required to heat the passenger cabin
+                        and maintain suitable battery temperatures.
+                    </p>
+
+                    <p>
+                        Drivers can help manage winter
+                        energy consumption by:
+                    </p>
+
+                    <ul>
+                        <li>
+                            Preheating the vehicle while
+                            connected to charging equipment.
+                        </li>
+
+                        <li>
+                            Maintaining recommended tire pressure.
+                        </li>
+
+                        <li>
+                            Planning additional charging stops
+                            during longer trips.
+                        </li>
+
+                        <li>
+                            Using energy-saving driving settings
+                            when appropriate.
+                        </li>
+
+                        <li>
+                            Following manufacturer recommendations
+                            for cold-weather charging.
+                        </li>
+                    </ul>
+
+                    <p>
+                        The amount of range lost during winter
+                        varies depending on the vehicle,
+                        temperature, heating system,
+                        and driving conditions.
+                        <sup><a href="#source7">[7]</a></sup>
+                    </p>
+                </div>
+            </details>
+
+        </section>
+
+
+        <!-- Category 4: Environmental Impact and Safety -->
+
+        <section>
+            <h2>Environmental Impact and Safety</h2>
+
+            <!-- Question 11 -->
+
+            <details>
+                <summary>
+                    Are electric vehicles better
+                    for the environment?
+                </summary>
+
+                <div class="answer">
+                    <p>
+                        Fully electric vehicles do not produce
+                        tailpipe emissions while being driven.
+                        This can help improve local air quality,
+                        particularly in heavily populated areas.
+                    </p>
+
+                    <p>
+                        However, electric vehicles are not
+                        completely free of environmental impacts.
+                    </p>
+
+                    <p>
+                        Manufacturing batteries, extracting
+                        raw materials, generating electricity,
+                        and recycling vehicle components
+                        all have environmental consequences.
+                    </p>
+
+                    <p>
+                        According to the U.S. Environmental
+                        Protection Agency, electric vehicles
+                        typically produce fewer greenhouse
+                        gas emissions over their lifetime
+                        than comparable gasoline-powered
+                        vehicles.
+                    </p>
+
+                    <p>
+                        The overall environmental benefit
+                        depends on factors such as battery
+                        manufacturing, vehicle efficiency,
+                        driving habits, and the sources
+                        used to generate electricity.
+                        <sup><a href="#source6">[6]</a></sup>
+                    </p>
+                </div>
+            </details>
+
+
+            <!-- Question 12 -->
+
+            <details>
+                <summary>
+                    Are electric vehicles safe?
+                </summary>
+
+                <div class="answer">
+                    <p>
+                        Electric vehicles sold in the United
+                        States must meet applicable Federal
+                        Motor Vehicle Safety Standards,
+                        just like conventional vehicles.
+                    </p>
+
+                    <p>
+                        Electric vehicles also contain safety
+                        systems designed to protect occupants
+                        and manage risks associated with
+                        high-voltage electrical equipment.
+                    </p>
+
+                    <p>
+                        These systems may include battery
+                        monitoring, electrical isolation,
+                        temperature management, and automatic
+                        electrical shutdown following certain
+                        types of collisions.
+                    </p>
+
+                    <p>
+                        Vehicle owners should follow manufacturer
+                        safety instructions, address recalls,
+                        and use qualified service technicians
+                        when repairs involve high-voltage
+                        electrical components.
+                        <sup><a href="#source5">[5]</a></sup>
+                        <sup><a href="#source6">[6]</a></sup>
+                    </p>
+                </div>
+            </details>
+
+
+            <!-- Question 13 -->
+
+            <details>
+                <summary>
+                    What are the advantages and disadvantages
+                    of owning an electric vehicle?
+                </summary>
+
+                <div class="answer">
+
+                    <h3>Potential Advantages</h3>
+
+                    <ul>
+                        <li>
+                            Reduced dependence on gasoline
+                            for fully electric vehicles.
+                        </li>
+
+                        <li>
+                            Potentially lower energy costs.
+                        </li>
+
+                        <li>
+                            Reduced routine maintenance
+                            for battery-electric vehicles.
+                        </li>
+
+                        <li>
+                            No tailpipe emissions from
+                            battery-electric vehicles.
+                        </li>
+
+                        <li>
+                            Ability to charge at home
+                            when suitable equipment is available.
+                        </li>
+
+                        <li>
+                            Quiet vehicle operation.
+                        </li>
+
+                        <li>
+                            Responsive acceleration.
+                        </li>
+                    </ul>
+
+                    <h3>Potential Disadvantages</h3>
+
+                    <ul>
+                        <li>
+                            Higher initial purchase prices
+                            for some vehicle models.
+                        </li>
+
+                        <li>
+                            Longer charging times compared
+                            with gasoline refueling.
+                        </li>
+
+                        <li>
+                            Limited charging access
+                            in certain locations.
+                        </li>
+
+                        <li>
+                            Reduced driving range
+                            during extreme temperatures.
+                        </li>
+
+                        <li>
+                            Potential home charging
+                            installation expenses.
+                        </li>
+
+                        <li>
+                            Battery degradation over time.
+                        </li>
+
+                        <li>
+                            Additional planning for some
+                            long-distance trips.
+                        </li>
+                    </ul>
+
+                    <p>
+                        Electric vehicles may not be the
+                        ideal transportation option for
+                        every individual.
+                    </p>
+
+                    <p>
+                        Consumers should consider their
+                        budget, daily driving requirements,
+                        charging access, and personal
+                        transportation needs before
+                        purchasing a vehicle.
+                        <sup><a href="#source8">[8]</a></sup>
+                    </p>
+
+                </div>
+            </details>
+
+        </section>
+
+
+        <!-- Additional Questions -->
+
+        <section>
+            <h2>Still Have Questions?</h2>
+
+            <div class="content-box">
+                <p>
+                    Electric vehicle technology continues
+                    to develop, and information about
+                    available vehicles, charging equipment,
+                    and battery technology may change.
+                </p>
+
+                <p>
+                    Visitors interested in learning more
+                    about the development of electric
+                    vehicles can visit our
+                    <a href="history.html">
+                        History of Electric Cars
+                    </a>
+                    page.
+                </p>
+
+                <p>
+                    Our
+                    <a href="contact.html">
+                        Contact page
+                    </a>
+                    also provides an example of a website
+                    feedback form created for this
+                    educational project.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- Works Cited -->
+
+        <section id="works-cited">
+            <h2>Works Cited</h2>
+
+            <div class="content-box">
+
+                <p>
+                    The following educational resources
+                    were used to research the information
+                    provided on this page.
+                </p>
+
+                <p>
+                    Select an article title to visit
+                    its original publication and
+                    learn more.
+                </p>
+
+                <ol>
+
+                    <li id="source1">
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/vehicles/electric"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Electric Vehicles."
+                        </a>
+
+                        <p>
+                            Explains electric vehicle technology
+                            and the differences between electric,
+                            hybrid, and plug-in hybrid vehicles.
+                        </p>
+                    </li>
+
+
+                    <li id="source2">
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/fuels/electricity-stations"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Electric Vehicle Charging Stations."
+                        </a>
+
+                        <p>
+                            Provides information about charging
+                            equipment, charging levels,
+                            connector types, and charging times.
+                        </p>
+                    </li>
+
+
+                    <li id="source3">
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/fuels/electricity-charging-home"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Charging Electric Vehicles at Home."
+                        </a>
+
+                        <p>
+                            Explains residential charging,
+                            electrical equipment, installation
+                            considerations, and charging costs.
+                        </p>
+                    </li>
+
+
+                    <li id="source4">
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/fuels/electricity-basics"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Electricity Basics."
+                        </a>
+
+                        <p>
+                            Provides information about electricity
+                            as a transportation fuel, efficiency,
+                            and charging cost considerations.
+                        </p>
+                    </li>
+
+
+                    <li id="source5">
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/vehicles/electric-maintenance"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Maintenance and Safety of Electric Vehicles."
+                        </a>
+
+                        <p>
+                            Explains electric vehicle maintenance,
+                            battery warranties, battery life,
+                            and vehicle safety requirements.
+                        </p>
+                    </li>
+
+
+                    <li id="source6">
+                        U.S. Environmental Protection Agency.
+
+                        <a href="https://www.epa.gov/greenvehicles/electric-vehicle-myths"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Electric Vehicle Myths."
+                        </a>
+
+                        <p>
+                            Addresses common misconceptions
+                            about electric vehicle batteries,
+                            emissions, driving range,
+                            charging, and safety.
+                        </p>
+                    </li>
+
+
+                    <li id="source7">
+                        U.S. Department of Energy and
+                        U.S. Environmental Protection Agency.
+
+                        <a href="https://www.fueleconomy.gov/feg/coldweather.shtml"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Fuel Economy in Cold Weather."
+                        </a>
+
+                        <p>
+                            Explains how colder temperatures
+                            affect vehicle efficiency,
+                            battery range, and energy consumption.
+                        </p>
+                    </li>
+
+
+                    <li id="source8">
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/fuels/electricity-benefits"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Electric Vehicle Benefits and Considerations."
+                        </a>
+
+                        <p>
+                            Discusses the advantages, limitations,
+                            ownership costs, and environmental
+                            considerations of electric vehicles.
+                        </p>
+                    </li>
+
+                </ol>
+
+                <p>
+                    <em>Sources accessed December 14, 2026.</em>
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- Educational Disclaimer -->
+
+        <section class="disclaimer">
+            <h2>Educational Use Disclaimer</h2>
+
+            <p>
+                EV Road Guide was created as part of
+                a college web development project.
+                The information provided on this website
+                is for educational and demonstration
+                purposes only.
+            </p>
+
+            <p>
+                Information regarding electric vehicles,
+                charging equipment, pricing, battery
+                performance, and maintenance may vary
+                depending on the manufacturer, location,
+                vehicle model, and individual circumstances.
+            </p>
+
+            <p>
+                EV Road Guide does not provide professional
+                automotive, electrical, financial, or legal
+                advice.
+            </p>
+
+            <p>
+                Visitors should consult vehicle manufacturers,
+                qualified automotive technicians, licensed
+                electricians, and other appropriate professionals
+                before making purchasing, maintenance,
+                or installation decisions.
+            </p>
+        </section>
+
+    </main>
+
+
+    <!-- Website Footer -->
+
+    <footer>
+        <p>EV Road Guide</p>
+
+        <p>Exploring the Future of Electric Transportation</p>
+
+        <p>
+            Created for educational and demonstration
+            purposes only.
+        </p>
+
+        <p>&copy; 2026 EV Road Guide</p>
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+        function toggleMenu(button) {
+            const menu = document.getElementById("site-menu");
+            const isOpen = menu.classList.toggle("open");
+            button.setAttribute("aria-expanded", isOpen);
+        }
+    </script>
+
+</body>
+</html>

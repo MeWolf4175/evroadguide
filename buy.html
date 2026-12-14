@@ -1,0 +1,2022 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buying an Electric Vehicle | EV Road Guide</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1118;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #101923;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .blue, h2 {
+            color: #009dff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        nav a:hover,
+        nav a[aria-current="page"] {
+            color: #009dff;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #102b40, #0b1118);
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        /* Comparison Cards */
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .comparison-card {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .comparison-card h3 {
+            color: #009dff;
+            margin-top: 0;
+        }
+
+        /* Comparison Tables */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #243746;
+            padding: 15px;
+            text-align: left;
+        }
+
+        th {
+            background: #102b40;
+            color: #009dff;
+        }
+
+        tr:nth-child(even) {
+            background: #101923;
+        }
+
+        /* Energy Cost Calculator */
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .calculator-card {
+            background: #0b1118;
+            border: 1px solid #243746;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .calculator-card h3 {
+            color: #009dff;
+            margin-top: 0;
+        }
+
+        .calculator-label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            background: #0b1118;
+            color: #f5f5f5;
+            border: 1px solid #526675;
+            border-radius: 5px;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        input:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #75caff;
+            outline-offset: 3px;
+        }
+
+        .action-button {
+            background: #009dff;
+            color: #0b1118;
+            border: none;
+            border-radius: 5px;
+            padding: 14px 25px;
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .action-button:hover {
+            background: #43b4ff;
+        }
+
+        .calculator-results {
+            background: #0b1118;
+            border: 1px solid #009dff;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .result-amount {
+            color: #009dff;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .cost-bar-container {
+            background: #243746;
+            height: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .cost-bar {
+            height: 100%;
+            width: 0;
+            transition: width 0.3s;
+        }
+
+        #gas-bar {
+            background: #9baab7;
+        }
+
+        #ev-bar {
+            background: #009dff;
+        }
+
+        .calculation-note {
+            font-size: 14px;
+            color: #b8c3cc;
+        }
+
+        #calculator-error {
+            color: #ffb4b4;
+        }
+
+        /* Purchasing Checklist */
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            background: #0b1118;
+            border: 1px solid #243746;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .checklist-item input {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            accent-color: #009dff;
+        }
+
+        .checklist-item input:checked + span {
+            text-decoration: line-through;
+            color: #b8c3cc;
+        }
+
+        .progress-container {
+            background: #0b1118;
+            height: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        #checklist-progress {
+            background: #009dff;
+            height: 100%;
+            width: 0;
+            transition: width 0.3s;
+        }
+
+        /* Links and Citations */
+
+        main a {
+            color: #009dff;
+            text-decoration: underline;
+        }
+
+        main a:hover {
+            color: #75caff;
+        }
+
+        sup a {
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #works-cited li {
+            margin-bottom: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        #works-cited li p {
+            color: #b8c3cc;
+            margin-top: 5px;
+        }
+
+        #works-cited li:target {
+            background: #102b40;
+            outline: 1px solid #009dff;
+            border-radius: 5px;
+        }
+
+        /* Educational Disclaimer */
+
+        .disclaimer {
+            background: #142431;
+            border: 1px solid #009dff;
+            border-left: 5px solid #009dff;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .disclaimer h2 {
+            margin-top: 0;
+        }
+
+        /* Mobile Navigation */
+
+        .menu-button {
+            display: none;
+            background: #009dff;
+            color: #0b1118;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            background: #101923;
+            color: #b8c3cc;
+            padding: 25px;
+        }
+
+        @media (max-width: 700px) {
+
+            .menu-button {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            nav a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .comparison-grid,
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-box {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cost-bar,
+            #checklist-progress {
+                transition: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Website Header -->
+
+    <header>
+
+        <div class="logo">
+            <span class="blue">EV</span> Road Guide
+        </div>
+
+        <button class="menu-button"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="site-menu"
+                onclick="toggleMenu(this)">
+            Menu
+        </button>
+
+<nav id="site-menu" aria-label="Main navigation">
+
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="history.html">History</a>
+    <a href="contract.html">Contract</a>
+    <a href="faq.html">FAQ</a>
+    <a href="donate.html">Donate</a>
+    <a href="buy.html">Buy</a>
+    <a href="install.html">Install</a>
+    <a href="dealers.html">Where to Buy</a>
+    <a href="charging.html">Charging Stations</a>
+    <a href="famous.html">Famous EV Owners</a>
+
+</nav>
+
+
+    </header>
+
+
+    <!-- Page Header -->
+
+    <div class="page-header">
+
+        <h1>Buying an Electric Vehicle</h1>
+
+        <p>
+            Making an Informed Transportation Decision
+        </p>
+
+    </div>
+
+
+    <main>
+
+        <!-- Introduction -->
+
+        <section>
+
+            <h2>Before Purchasing an Electric Vehicle</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Purchasing an electric vehicle can be
+                    an important financial and transportation
+                    decision. Electric vehicles offer a variety
+                    of benefits, but they may also introduce
+                    additional considerations compared to
+                    traditional gasoline-powered vehicles.
+                </p>
+
+                <p>
+                    Consumers should consider their budget,
+                    daily driving habits, vehicle requirements,
+                    charging options, and long-term ownership
+                    expenses before purchasing an electric car.
+                </p>
+
+                <p>
+                    This guide provides educational information
+                    to help individuals understand the process
+                    of researching, comparing, and purchasing
+                    an electric vehicle.
+                </p>
+
+                <p>
+                    EV Road Guide does not sell vehicles or
+                    arrange vehicle financing. This page is
+                    intended solely as an educational resource.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Choosing a Vehicle Type -->
+
+        <section>
+
+            <h2>Choosing the Right Type of Vehicle</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Before selecting a vehicle, consumers should
+                    understand the differences between fully
+                    electric vehicles, conventional hybrids,
+                    and plug-in hybrid vehicles.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Vehicle Type</th>
+                                <th scope="col">Power Source</th>
+                                <th scope="col">External Charging</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <th scope="row">
+                                    Battery Electric Vehicle (BEV)
+                                </th>
+                                <td>Electric battery and motor</td>
+                                <td>Yes</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">
+                                    Hybrid Electric Vehicle (HEV)
+                                </th>
+                                <td>Gasoline engine and electric motor</td>
+                                <td>No</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">
+                                    Plug-in Hybrid Electric Vehicle (PHEV)
+                                </th>
+                                <td>Gasoline engine and rechargeable battery</td>
+                                <td>Yes</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">
+                                    Conventional Gasoline Vehicle
+                                </th>
+                                <td>Gasoline engine</td>
+                                <td>No</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    The appropriate vehicle type depends on
+                    an individual's transportation needs,
+                    access to charging equipment, and
+                    financial circumstances.
+                    <sup><a href="#source1">[1]</a></sup>
+                </p>
+
+                <p>
+                    Additional information about vehicle types
+                    is available on our
+                    <a href="faq.html">Frequently Asked Questions</a>
+                    page.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Driving Requirements -->
+
+        <section>
+
+            <h2>Understanding Your Driving Requirements</h2>
+
+            <div class="content-box">
+
+                <p>
+                    An important consideration when purchasing
+                    an electric vehicle is determining whether
+                    its driving range meets your transportation
+                    requirements.
+                </p>
+
+                <p>Questions to consider include:</p>
+
+                <ul>
+
+                    <li>How far do you drive each day?</li>
+
+                    <li>
+                        How frequently do you travel long
+                        distances?
+                    </li>
+
+                    <li>
+                        Do you have access to charging equipment
+                        at home or work?
+                    </li>
+
+                    <li>
+                        How many passengers will regularly
+                        travel in the vehicle?
+                    </li>
+
+                    <li>
+                        Do you need additional cargo space
+                        or towing capabilities?
+                    </li>
+
+                    <li>
+                        Will you regularly drive in extremely
+                        hot or cold temperatures?
+                    </li>
+
+                </ul>
+
+                <p>
+                    Estimated driving range should not be the
+                    only factor considered. Actual range can
+                    vary depending on weather conditions,
+                    driving habits, vehicle load, and the
+                    condition of the battery.
+                </p>
+
+                <p>
+                    Consumers can compare vehicle range,
+                    efficiency, and estimated energy expenses
+                    using the information available through
+                    <a href="https://www.fueleconomy.gov/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        FuelEconomy.gov
+                    </a>.
+                    <sup><a href="#source2">[2]</a></sup>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- New and Used Electric Vehicles -->
+
+        <section>
+
+            <h2>New vs. Used Electric Vehicles</h2>
+
+            <p>
+                Both new and used electric vehicles may offer
+                advantages and disadvantages depending on
+                the buyer's budget and individual needs.
+            </p>
+
+            <div class="comparison-grid">
+
+                <article class="comparison-card">
+
+                    <h3>Purchasing a New Electric Vehicle</h3>
+
+                    <h4>Potential Advantages</h4>
+
+                    <ul>
+                        <li>New vehicle warranty coverage.</li>
+                        <li>Access to newer available technology.</li>
+                        <li>No previous vehicle ownership.</li>
+                        <li>More options for colors and equipment.</li>
+                        <li>Known vehicle maintenance history.</li>
+                    </ul>
+
+                    <h4>Potential Disadvantages</h4>
+
+                    <ul>
+                        <li>Higher initial purchase price.</li>
+                        <li>Potentially greater depreciation.</li>
+                        <li>Potentially higher insurance expenses.</li>
+                        <li>Possible waiting periods for delivery.</li>
+                    </ul>
+
+                </article>
+
+
+                <article class="comparison-card">
+
+                    <h3>Purchasing a Used Electric Vehicle</h3>
+
+                    <h4>Potential Advantages</h4>
+
+                    <ul>
+                        <li>Potentially lower purchase price.</li>
+                        <li>Previous depreciation may reduce cost.</li>
+                        <li>Availability of discontinued models.</li>
+                        <li>Possible remaining warranty coverage.</li>
+                    </ul>
+
+                    <h4>Potential Disadvantages</h4>
+
+                    <ul>
+                        <li>Possible battery degradation.</li>
+                        <li>Limited or expired warranty coverage.</li>
+                        <li>Unknown previous driving conditions.</li>
+                        <li>Older charging technology.</li>
+                        <li>Possible repair or maintenance expenses.</li>
+                    </ul>
+
+                </article>
+
+            </div>
+
+            <p>
+                Used electric vehicles should be evaluated
+                carefully before purchase.
+                <sup><a href="#source3">[3]</a></sup>
+            </p>
+
+        </section>
+
+
+        <!-- Used EV Inspection -->
+
+        <section>
+
+            <h2>What to Inspect When Buying a Used EV</h2>
+
+            <div class="content-box">
+
+                <h3>Battery Condition</h3>
+
+                <p>
+                    The high-voltage battery is an important
+                    component of an electric vehicle.
+                    Its condition can affect driving range,
+                    performance, and potential future
+                    repair expenses.
+                </p>
+
+                <p>
+                    Buyers should request available battery
+                    health information and consider having
+                    the vehicle inspected by a qualified
+                    electric vehicle technician.
+                </p>
+
+                <h3>Battery Warranty</h3>
+
+                <p>
+                    Buyers should determine whether the
+                    original battery warranty remains active
+                    and whether it transfers to a subsequent
+                    vehicle owner.
+                </p>
+
+                <p>
+                    Warranty coverage, mileage limitations,
+                    battery capacity requirements, and
+                    exclusions vary between manufacturers
+                    and vehicle models.
+                </p>
+
+                <h3>Charging Equipment</h3>
+
+                <p>
+                    Verify which charging connectors the
+                    vehicle supports and whether it is
+                    compatible with charging equipment
+                    available near your home, workplace,
+                    and regular travel routes.
+                </p>
+
+                <h3>Vehicle History</h3>
+
+                <p>
+                    Review available maintenance records,
+                    accident history, title information,
+                    and previous ownership information.
+                </p>
+
+                <p>
+                    A vehicle history report can provide
+                    useful information but should not replace
+                    an independent vehicle inspection.
+                    <sup><a href="#source3">[3]</a></sup>
+                    <sup><a href="#source4">[4]</a></sup>
+                </p>
+
+                <h3>Safety Recalls</h3>
+
+                <p>
+                    Buyers can check for certain outstanding
+                    safety recalls using the vehicle
+                    identification number (VIN).
+                </p>
+
+                <p>
+                    Visit the National Highway Traffic Safety
+                    Administration's
+                    <a href="https://www.nhtsa.gov/recalls"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Vehicle Recall Lookup
+                    </a>
+                    for additional information.
+                    <sup><a href="#source5">[5]</a></sup>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Total Cost of Ownership -->
+
+        <section>
+
+            <h2>Understanding the Total Cost of Ownership</h2>
+
+            <div class="content-box">
+
+                <p>
+                    The advertised purchase price of a vehicle
+                    does not represent every expense associated
+                    with owning and operating that vehicle.
+                </p>
+
+                <p>
+                    Consumers should consider both initial
+                    purchasing expenses and ongoing ownership
+                    expenses.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Expense</th>
+                                <th scope="col">What to Consider</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <th scope="row">Purchase Price</th>
+                                <td>
+                                    Negotiated price, taxes, registration,
+                                    and applicable fees.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Financing</th>
+                                <td>
+                                    Interest rates, loan length,
+                                    down payment, and total interest.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Insurance</th>
+                                <td>
+                                    Premiums, coverage, deductibles,
+                                    and vehicle repair costs.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Energy Expenses</th>
+                                <td>
+                                    Residential electricity rates,
+                                    public charging prices,
+                                    or gasoline expenses.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Home Charging</th>
+                                <td>
+                                    Charging equipment, installation,
+                                    permits, and possible electrical upgrades.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Maintenance</th>
+                                <td>
+                                    Tires, brakes, inspections,
+                                    and manufacturer-required services.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Repairs</th>
+                                <td>
+                                    Warranty coverage and possible
+                                    out-of-pocket repair expenses.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Depreciation</th>
+                                <td>
+                                    Changes in the vehicle's
+                                    resale value over time.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    Comparing the complete cost of ownership
+                    can provide a more useful comparison than
+                    considering the purchase price alone.
+                    <sup><a href="#source1">[1]</a></sup>
+                    <sup><a href="#source6">[6]</a></sup>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Interactive Energy Calculator -->
+
+        <section>
+
+            <h2>EV vs. Gasoline Cost Calculator</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Use the following calculator to compare
+                    estimated electricity expenses with
+                    estimated gasoline expenses.
+                </p>
+
+                <p>
+                    The starting values are hypothetical
+                    examples. Replace them with your own
+                    driving distance, vehicle efficiency,
+                    and local energy prices.
+                </p>
+
+                <form id="cost-calculator"
+                      onsubmit="calculateCosts(event)">
+
+                    <label class="calculator-label"
+                           for="annual-miles">
+                        Annual Driving Distance (Miles)
+                    </label>
+
+                    <input type="number"
+                           id="annual-miles"
+                           min="0"
+                           step="1"
+                           value="12000"
+                           required>
+
+                    <br><br>
+
+                    <div class="calculator-grid">
+
+                        <!-- Gasoline Vehicle Inputs -->
+
+                        <div class="calculator-card">
+
+                            <h3>Gasoline Vehicle</h3>
+
+                            <label class="calculator-label"
+                                   for="gas-mpg">
+                                Fuel Efficiency (MPG)
+                            </label>
+
+                            <input type="number"
+                                   id="gas-mpg"
+                                   min="0.1"
+                                   step="0.1"
+                                   value="30"
+                                   required>
+
+                            <label class="calculator-label"
+                                   for="gas-price">
+                                Gasoline Price ($ per Gallon)
+                            </label>
+
+                            <input type="number"
+                                   id="gas-price"
+                                   min="0"
+                                   step="0.01"
+                                   value="4.00"
+                                   required>
+
+                        </div>
+
+
+                        <!-- Electric Vehicle Inputs -->
+
+                        <div class="calculator-card">
+
+                            <h3>Electric Vehicle</h3>
+
+                            <label class="calculator-label"
+                                   for="ev-efficiency">
+                                Efficiency (Miles per kWh)
+                            </label>
+
+                            <input type="number"
+                                   id="ev-efficiency"
+                                   min="0.1"
+                                   step="0.1"
+                                   value="3.5"
+                                   required>
+
+                            <label class="calculator-label"
+                                   for="electricity-price">
+                                Electricity Price ($ per kWh)
+                            </label>
+
+                            <input type="number"
+                                   id="electricity-price"
+                                   min="0"
+                                   step="0.001"
+                                   value="0.25"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="action-button">
+                        Calculate Energy Costs
+                    </button>
+
+                    <button type="button"
+                            class="action-button"
+                            onclick="resetCalculator()">
+                        Reset Calculator
+                    </button>
+
+                    <p id="calculator-error"
+                       role="alert"></p>
+
+                </form>
+
+
+                <!-- Calculator Results -->
+
+                <div class="calculator-results"
+                     aria-live="polite">
+
+                    <h3>Estimated Annual Energy Expenses</h3>
+
+                    <p>Gasoline Vehicle:</p>
+
+                    <p class="result-amount"
+                       id="gas-annual-cost">
+                        $0.00
+                    </p>
+
+                    <div class="cost-bar-container"
+                         aria-hidden="true">
+                        <div class="cost-bar" id="gas-bar"></div>
+                    </div>
+
+                    <p>Electric Vehicle:</p>
+
+                    <p class="result-amount"
+                       id="ev-annual-cost">
+                        $0.00
+                    </p>
+
+                    <div class="cost-bar-container"
+                         aria-hidden="true">
+                        <div class="cost-bar" id="ev-bar"></div>
+                    </div>
+
+                    <hr>
+
+                    <h3 id="savings-label">
+                        Estimated Annual Difference
+                    </h3>
+
+                    <p class="result-amount"
+                       id="annual-savings">
+                        $0.00
+                    </p>
+
+                    <p id="monthly-savings"></p>
+
+                    <p class="calculation-note">
+                        These calculations are estimates of
+                        energy expenses only. They do not
+                        include insurance, depreciation,
+                        maintenance, financing, charging
+                        installation expenses, or energy
+                        losses not reflected in the entered
+                        vehicle efficiency.
+                    </p>
+
+                </div>
+
+
+                <!-- Calculation Explanation -->
+
+                <h3>How the Calculator Works</h3>
+
+                <p>
+                    The estimated gasoline expense is
+                    calculated using the following formula:
+                </p>
+
+                <p>
+                    <strong>
+                        Annual Gasoline Cost =
+                        (Annual Miles / Miles per Gallon)
+                        x Gasoline Price
+                    </strong>
+                </p>
+
+                <p>
+                    The estimated electricity expense is
+                    calculated using the following formula:
+                </p>
+
+                <p>
+                    <strong>
+                        Annual Electricity Cost =
+                        (Annual Miles / Miles per kWh)
+                        x Electricity Price
+                    </strong>
+                </p>
+
+                <p>
+                    The calculator compares the two estimated
+                    annual energy expenses and determines
+                    the difference between them.
+                </p>
+
+                <p>
+                    A lower energy expense does not necessarily
+                    mean that a vehicle will have a lower
+                    total cost of ownership.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Financing and Leasing -->
+
+        <section>
+
+            <h2>Financing, Leasing, and Purchasing</h2>
+
+            <div class="content-box">
+
+                <h3>Purchasing with Cash</h3>
+
+                <p>
+                    Purchasing a vehicle with cash generally
+                    eliminates the need for vehicle loan
+                    payments and financing interest.
+                </p>
+
+                <p>
+                    However, it also requires the buyer to
+                    provide the full purchase amount and
+                    applicable expenses at the time of sale.
+                </p>
+
+                <h3>Vehicle Financing</h3>
+
+                <p>
+                    Financing allows a buyer to repay the
+                    borrowed purchase amount over an
+                    agreed period of time.
+                </p>
+
+                <p>Important financing considerations include:</p>
+
+                <ul>
+                    <li>Down payment.</li>
+                    <li>Amount financed.</li>
+                    <li>Annual percentage rate (APR).</li>
+                    <li>Loan repayment period.</li>
+                    <li>Monthly payments.</li>
+                    <li>Total financing costs.</li>
+                </ul>
+
+                <p>
+                    A lower monthly payment may result from
+                    a longer repayment period, which can
+                    increase the total interest paid.
+                </p>
+
+                <h3>Vehicle Leasing</h3>
+
+                <p>
+                    Leasing generally allows an individual
+                    to use a vehicle for a specified period
+                    under the conditions of a lease agreement.
+                </p>
+
+                <p>
+                    Consumers considering a lease should
+                    review mileage limitations, initial
+                    payments, monthly payments, end-of-lease
+                    charges, and available purchase options.
+                </p>
+
+                <p>
+                    Consumers should compare the complete
+                    costs and conditions of different
+                    purchasing arrangements before signing
+                    an agreement.
+                    <sup><a href="#source6">[6]</a></sup>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Incentives -->
+
+        <section>
+
+            <h2>Electric Vehicle Incentives and Rebates</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Government agencies, local organizations,
+                    and electricity providers may offer
+                    programs supporting certain electric
+                    vehicles or charging equipment.
+                </p>
+
+                <p>
+                    However, incentive programs can change,
+                    expire, or be subject to funding
+                    availability and eligibility requirements.
+                </p>
+
+                <p>Eligibility may depend on:</p>
+
+                <ul>
+                    <li>Purchase or installation date.</li>
+                    <li>Vehicle make and model.</li>
+                    <li>Residential location.</li>
+                    <li>Household income.</li>
+                    <li>Program funding availability.</li>
+                    <li>Whether a vehicle is new or used.</li>
+                </ul>
+
+                <p>
+                    Consumers should verify the current
+                    requirements of any incentive program
+                    before including an anticipated rebate
+                    or tax benefit in their vehicle budget.
+                </p>
+
+                <p>
+                    Additional information is available through
+                    the Department of Energy's
+                    <a href="https://afdc.energy.gov/laws"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Alternative Fuels Laws and Incentives
+                    </a>
+                    resource.
+                    <sup><a href="#source7">[7]</a></sup>
+                </p>
+
+                <p>
+                    EV Road Guide does not guarantee that any
+                    vehicle or individual qualifies for a
+                    particular financial incentive.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Test Driving -->
+
+        <section>
+
+            <h2>Test Driving an Electric Vehicle</h2>
+
+            <div class="content-box">
+
+                <p>
+                    A test drive allows consumers to evaluate
+                    how a vehicle performs and whether it
+                    meets their personal transportation needs.
+                </p>
+
+                <p>During a test drive, consider the following:</p>
+
+                <ul>
+                    <li>Driver comfort and seating position.</li>
+                    <li>Passenger and cargo space.</li>
+                    <li>Vehicle acceleration and handling.</li>
+                    <li>Regenerative braking behavior.</li>
+                    <li>Visibility and safety features.</li>
+                    <li>Dashboard and infotainment controls.</li>
+                    <li>Charging port accessibility.</li>
+                    <li>Vehicle noise and ride comfort.</li>
+                </ul>
+
+                <p>
+                    Drivers unfamiliar with electric vehicles
+                    should take time to understand the
+                    vehicle's controls, charging procedures,
+                    and available driving modes.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Interactive Purchasing Checklist -->
+
+        <section>
+
+            <h2>Electric Vehicle Purchasing Checklist</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Use this interactive checklist to help
+                    organize your research before purchasing
+                    an electric vehicle.
+                </p>
+
+                <p id="checklist-count"
+                   role="status"
+                   aria-live="polite">
+                    0 of 8 items completed
+                </p>
+
+                <div class="progress-container"
+                     aria-hidden="true">
+                    <div id="checklist-progress"></div>
+                </div>
+
+                <div id="purchase-checklist">
+
+                    <label class="checklist-item">
+
+                        <input type="checkbox"
+                               onchange="updateChecklist()">
+
+                        <span>
+                            Determine your vehicle budget.
+                        </span>
+
+                    </label>
+
+                    <label class="checklist-item">
+
+                        <input type="checkbox"
+                               onchange="updateChecklist()">
+
+                        <span>
+                            Research vehicle range and efficiency.
+                        </span>
+
+                    </label>
+
+                    <label class="checklist-item">
+
+                        <input type="checkbox"
+                               onchange="updateChecklist()">
+
+                        <span>
+                            Evaluate home charging options.
+                        </span>
+
+                    </label>
+
+                    <label class="checklist-item">
+
+                        <input type="checkbox"
+                               onchange="updateChecklist()">
+
+                        <span>
+                            Compare insurance quotes.
+                        </span>
+
+                    </label>
+
+                    <label class="checklist-item">
+
+                        <input type="checkbox"
+                               onchange="updateChecklist()">
+
+                        <span>
+                            Review battery warranty coverage.
+                        </span>
+
+                    </label>
+
+                    <label class="checklist-item">
+
+                        <input type="checkbox"
+                               onchange="updateChecklist()">
+
+                        <span>
+                            Check vehicle history and recalls.
+                        </span>
+
+                    </label>
+
+                    <label class="checklist-item">
+
+                        <input type="checkbox"
+                               onchange="updateChecklist()">
+
+                        <span>
+                            Complete a test drive.
+                        </span>
+
+                    </label>
+
+                    <label class="checklist-item">
+
+                        <input type="checkbox"
+                               onchange="updateChecklist()">
+
+                        <span>
+                            Review the final purchase agreement.
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <button type="button"
+                        class="action-button"
+                        onclick="resetChecklist()">
+                    Reset Checklist
+                </button>
+
+                <p class="calculation-note">
+                    Checklist selections are not transmitted
+                    or permanently stored by this page.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Final Purchasing Considerations -->
+
+        <section>
+
+            <h2>Making Your Final Purchasing Decision</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Purchasing an electric vehicle should
+                    involve careful consideration of the
+                    individual's budget, transportation
+                    requirements, and available charging options.
+                </p>
+
+                <p>
+                    Consumers should obtain the complete
+                    purchase price, review applicable fees,
+                    understand warranty coverage, and carefully
+                    examine all documents before signing
+                    a purchase or financing agreement.
+                    <sup><a href="#source4">[4]</a></sup>
+                    <sup><a href="#source6">[6]</a></sup>
+                </p>
+
+                <p>
+                    Electric vehicles may provide benefits
+                    for some individuals, while hybrid or
+                    gasoline-powered vehicles may better meet
+                    the transportation needs of others.
+                </p>
+
+                <p>
+                    Visitors are encouraged to continue
+                    researching available options and make
+                    informed decisions based on their
+                    individual circumstances.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Works Cited -->
+
+        <section id="works-cited">
+
+            <h2>Works Cited</h2>
+
+            <div class="content-box">
+
+                <p>
+                    The following educational resources were
+                    used to research the information provided
+                    on this page.
+                </p>
+
+                <ol>
+
+                    <li id="source1">
+
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/vehicles/electric-consumers"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Electric Vehicles for Consumers."
+                        </a>
+
+                        <p>
+                            Provides information about electric
+                            vehicle ownership, vehicle selection,
+                            charging, and operating considerations.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source2">
+
+                        U.S. Department of Energy and
+                        U.S. Environmental Protection Agency.
+
+                        <a href="https://www.fueleconomy.gov/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "FuelEconomy.gov."
+                        </a>
+
+                        <p>
+                            Provides vehicle comparison tools,
+                            estimated efficiency, driving range,
+                            and fuel cost information.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source3">
+
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/vehicles/resale"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Buying and Selling Pre-Owned
+                            Alternative Fuel and Advanced Vehicles."
+                        </a>
+
+                        <p>
+                            Discusses considerations associated
+                            with purchasing and selling used
+                            alternative fuel vehicles.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source4">
+
+                        Federal Trade Commission.
+
+                        <a href="https://consumer.ftc.gov/articles/buying-used-car-dealer"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Buying a Used Car From a Dealer."
+                        </a>
+
+                        <p>
+                            Provides consumer information about
+                            used vehicle purchases, inspections,
+                            warranties, and purchase agreements.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source5">
+
+                        National Highway Traffic Safety
+                        Administration.
+
+                        <a href="https://www.nhtsa.gov/recalls"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Check for Recalls."
+                        </a>
+
+                        <p>
+                            Provides a vehicle safety recall
+                            lookup tool and related information.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source6">
+
+                        Federal Trade Commission.
+
+                        <a href="https://consumer.ftc.gov/articles/financing-or-leasing-car"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Financing or Leasing a Car."
+                        </a>
+
+                        <p>
+                            Explains vehicle financing,
+                            leasing arrangements, interest,
+                            and purchasing considerations.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source7">
+
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/laws"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            "Alternative Fuels Laws and Incentives."
+                        </a>
+
+                        <p>
+                            Provides information about
+                            transportation-related laws
+                            and available incentive programs.
+                        </p>
+
+                    </li>
+
+                </ol>
+
+                <p>
+                    <em>Sources accessed December 14, 2026.</em>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Educational Disclaimer -->
+
+        <section class="disclaimer">
+
+            <h2>Educational Use Disclaimer</h2>
+
+            <p>
+                EV Road Guide was created as part of a
+                college web development project.
+                All information provided on this website
+                is intended for educational and
+                demonstration purposes only.
+            </p>
+
+            <p>
+                EV Road Guide does not sell vehicles,
+                process vehicle purchases, arrange financing,
+                provide insurance, or act as a vehicle dealer.
+            </p>
+
+            <p>
+                The energy cost calculator and purchasing
+                checklist are educational demonstrations.
+                Calculator results are estimates and do not
+                constitute guaranteed financial savings.
+            </p>
+
+            <p>
+                Information provided on this website does
+                not constitute professional automotive,
+                financial, tax, or legal advice.
+            </p>
+
+            <p>
+                Consumers should independently verify vehicle
+                prices, warranty coverage, financing terms,
+                incentive eligibility, and other purchasing
+                information before making financial decisions.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Website Footer -->
+
+    <footer>
+
+        <p>EV Road Guide</p>
+
+        <p>Exploring the Future of Electric Transportation</p>
+
+        <p>
+            Created for educational and demonstration
+            purposes only.
+        </p>
+
+        <p>&copy; 2026 EV Road Guide</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Mobile Navigation Menu
+
+        function toggleMenu(button) {
+
+            const menu =
+                document.getElementById("site-menu");
+
+            const isOpen =
+                menu.classList.toggle("open");
+
+            button.setAttribute("aria-expanded", isOpen);
+        }
+
+
+        // Format Numbers as US Currency
+
+        function formatCurrency(amount) {
+
+            return amount.toLocaleString("en-US", {
+
+                style: "currency",
+
+                currency: "USD"
+
+            });
+        }
+
+
+        // Calculate Annual Energy Expenses
+
+        function calculateCosts(event) {
+
+            if (event) {
+                event.preventDefault();
+            }
+
+            const form =
+                document.getElementById("cost-calculator");
+
+            const error =
+                document.getElementById("calculator-error");
+
+            const annualMiles = Number(
+                document.getElementById("annual-miles").value
+            );
+
+            const gasMPG = Number(
+                document.getElementById("gas-mpg").value
+            );
+
+            const gasPrice = Number(
+                document.getElementById("gas-price").value
+            );
+
+            const evEfficiency = Number(
+                document.getElementById("ev-efficiency").value
+            );
+
+            const electricityPrice = Number(
+                document.getElementById("electricity-price").value
+            );
+
+
+            // Validate Calculator Inputs
+
+            if (
+                !form.checkValidity() ||
+                !Number.isFinite(annualMiles) ||
+                !Number.isFinite(gasMPG) ||
+                !Number.isFinite(gasPrice) ||
+                !Number.isFinite(evEfficiency) ||
+                !Number.isFinite(electricityPrice) ||
+                annualMiles < 0 ||
+                gasMPG <= 0 ||
+                gasPrice < 0 ||
+                evEfficiency <= 0 ||
+                electricityPrice < 0
+            ) {
+
+                error.textContent =
+                    "Please enter valid calculator values.";
+
+                return;
+            }
+
+            error.textContent = "";
+
+
+            // Calculate Gasoline Expenses
+
+            const gallonsUsed = annualMiles / gasMPG;
+
+            const annualGasCost =
+                gallonsUsed * gasPrice;
+
+
+            // Calculate Electricity Expenses
+
+            const electricityUsed =
+                annualMiles / evEfficiency;
+
+            const annualEVCost =
+                electricityUsed * electricityPrice;
+
+
+            // Calculate the Difference
+
+            const annualSavings =
+                annualGasCost - annualEVCost;
+
+            const monthlySavings =
+                annualSavings / 12;
+
+            if (
+                !Number.isFinite(annualGasCost) ||
+                !Number.isFinite(annualEVCost)
+            ) {
+                error.textContent =
+                    "The calculated values are too large.";
+                return;
+            }
+
+
+            // Display Gasoline Expenses
+
+            document.getElementById(
+                "gas-annual-cost"
+            ).textContent =
+                formatCurrency(annualGasCost);
+
+
+            // Display Electricity Expenses
+
+            document.getElementById(
+                "ev-annual-cost"
+            ).textContent =
+                formatCurrency(annualEVCost);
+
+
+            // Display Savings or Additional Expenses
+
+            const savingsLabel =
+                document.getElementById("savings-label");
+
+            if (annualSavings > 0) {
+
+                savingsLabel.textContent =
+                    "Potential Annual EV Energy Savings";
+
+            } else if (annualSavings < 0) {
+
+                savingsLabel.textContent =
+                    "Additional Annual EV Energy Cost";
+
+            } else {
+
+                savingsLabel.textContent =
+                    "No Difference in Estimated Energy Costs";
+            }
+
+
+            document.getElementById(
+                "annual-savings"
+            ).textContent =
+                formatCurrency(Math.abs(annualSavings));
+
+            document.getElementById(
+                "monthly-savings"
+            ).textContent =
+                "Monthly equivalent: " +
+                formatCurrency(Math.abs(monthlySavings));
+
+
+            // Update the Comparison Bars
+
+            const maximumCost = Math.max(
+                annualGasCost,
+                annualEVCost,
+                1
+            );
+
+            const gasPercentage =
+                (annualGasCost / maximumCost) * 100;
+
+            const evPercentage =
+                (annualEVCost / maximumCost) * 100;
+
+            document.getElementById(
+                "gas-bar"
+            ).style.width =
+                gasPercentage + "%";
+
+            document.getElementById(
+                "ev-bar"
+            ).style.width =
+                evPercentage + "%";
+        }
+
+
+        // Reset the Calculator
+
+        function resetCalculator() {
+
+            document.getElementById(
+                "cost-calculator"
+            ).reset();
+
+            calculateCosts();
+        }
+
+
+        // Update the Purchasing Checklist
+
+        function updateChecklist() {
+
+            const checkboxes =
+                document.querySelectorAll(
+                    '#purchase-checklist input[type="checkbox"]'
+                );
+
+            const completed =
+                document.querySelectorAll(
+                    '#purchase-checklist input[type="checkbox"]:checked'
+                );
+
+            const total = checkboxes.length;
+
+            const completedCount = completed.length;
+
+            const percentage =
+                (completedCount / total) * 100;
+
+            document.getElementById(
+                "checklist-count"
+            ).textContent =
+                completedCount +
+                " of " +
+                total +
+                " items completed";
+
+            document.getElementById(
+                "checklist-progress"
+            ).style.width =
+                percentage + "%";
+
+            if (completedCount === total) {
+
+                document.getElementById(
+                    "checklist-count"
+                ).textContent =
+                    "All " + total +
+                    " preparation items completed!";
+            }
+        }
+
+
+        // Reset the Purchasing Checklist
+
+        function resetChecklist() {
+
+            const checkboxes =
+                document.querySelectorAll(
+                    '#purchase-checklist input[type="checkbox"]'
+                );
+
+            checkboxes.forEach(function(checkbox) {
+
+                checkbox.checked = false;
+
+            });
+
+            updateChecklist();
+        }
+
+
+        // Calculate the Default Example on Page Load
+
+        calculateCosts();
+
+        updateChecklist();
+
+    </script>
+
+</body>
+</html>
