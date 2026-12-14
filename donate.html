@@ -274,6 +274,44 @@
             margin-top: 20px;
         }
 
+        /* Donation Thank-You Pop-up */
+
+        .thank-you-dialog {
+            width: min(440px, calc(100% - 32px));
+            max-height: calc(100% - 32px);
+            overflow-y: auto;
+            background: #142431;
+            color: #f5f5f5;
+            border: 1px solid #009dff;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 12px 45px rgba(0, 0, 0, 0.5);
+        }
+
+        .thank-you-dialog::backdrop {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .thank-you-dialog h2 {
+            color: #65cf96;
+            margin-top: 0;
+        }
+
+        .thank-you-dialog img {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            margin: 15px auto;
+            border-radius: 8px;
+        }
+
+        .thank-you-dialog .simulation-note {
+            color: #b8c3cc;
+            font-size: 14px;
+        }
+
         /* Links */
 
         main a {
@@ -349,6 +387,7 @@
                 flex-direction: column;
             }
         }
+
     </style>
 </head>
 
@@ -371,27 +410,24 @@
             Menu
         </button>
 
+        <nav id="site-menu" aria-label="Main navigation">
 
-<nav id="site-menu" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="history.html">History</a>
+            <a href="contract.html">Contract</a>
+            <a href="faq.html">FAQ</a>
+            <a href="donate.html">Donate</a>
+            <a href="buy.html">Buy</a>
+            <a href="install.html">Install</a>
+            <a href="dealers.html">Where to Buy</a>
+            <a href="charging.html">Charging Stations</a>
+            <a href="famous.html">Famous EV Owners</a>
 
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="history.html">History</a>
-    <a href="contract.html">Contract</a>
-    <a href="faq.html">FAQ</a>
-    <a href="donate.html">Donate</a>
-    <a href="buy.html">Buy</a>
-    <a href="install.html">Install</a>
-    <a href="dealers.html">Where to Buy</a>
-    <a href="charging.html">Charging Stations</a>
-    <a href="famous.html">Famous EV Owners</a>
-
-</nav>
-
+        </nav>
 
     </header>
-
 
     <!-- Page Header -->
 
@@ -405,7 +441,6 @@
         </p>
 
     </div>
-
 
     <main>
 
@@ -443,7 +478,6 @@
 
         </section>
 
-
         <!-- Introduction -->
 
         <section>
@@ -453,9 +487,9 @@
             <div class="content-box">
 
                 <p>
-                    EV Road Guide is a site to educate the public 
-                    on various topics related to electric vehicles. 
-                    Some of these topics include batteries and the charging 
+                    EV Road Guide is a site to educate the public
+                    on various topics related to electric vehicles.
+                    Some of these topics include batteries and the charging
                     infrastructure needed to support electric vehicles.
                 </p>
 
@@ -467,21 +501,20 @@
                 </p>
 
                 <p>
-                    Websites take time and money to create and update. 
-                    Some organizations may be able to raise money to help 
+                    Websites take time and money to create and update.
+                    Some organizations may be able to raise money to help
                     with these costs to produce educational materials and websites.
                 </p>
 
                 <p>
                     EV Road Guide doesn’t take donations,
-                    but this page shows one way donations could 
+                    but this page shows one way donations could
                     be accepted on a website.
                 </p>
 
             </div>
 
         </section>
-
 
         <!-- Potential Uses of Donations -->
 
@@ -502,7 +535,6 @@
 
                 </article>
 
-
                 <article class="support-card">
 
                     <h3>Website Development</h3>
@@ -515,19 +547,17 @@
 
                 </article>
 
-
                 <article class="support-card">
 
                     <h3>Charging Resources</h3>
 
                     <p>
                         Preparing various types of instructional material on
-                        home charging equipment, public charging stations, 
+                        home charging equipment, public charging stations,
                         and methods of charging electric vehicles.
                     </p>
 
                 </article>
-
 
                 <article class="support-card">
 
@@ -545,7 +575,6 @@
             </div>
 
         </section>
-
 
         <!-- Demonstration Donation Form -->
 
@@ -592,7 +621,6 @@
                         </div>
 
                     </fieldset>
-
 
                     <!-- Preset Donation Amounts -->
 
@@ -646,7 +674,6 @@
 
                         </div>
 
-
                         <!-- Custom Donation Amount -->
 
                         <div id="custom-amount-container" hidden>
@@ -667,7 +694,6 @@
 
                     </fieldset>
 
-
                     <!-- Donation Summary -->
 
                     <div class="donation-summary"
@@ -683,7 +709,6 @@
 
                     </div>
 
-
                     <!-- Simulate Donation Button -->
 
                     <button type="submit"
@@ -697,7 +722,6 @@
                         No actual financial transaction will occur.
                     </p>
 
-
                     <!-- Confirmation Message -->
 
                     <div id="donation-status"
@@ -709,7 +733,6 @@
             </div>
 
         </section>
-
 
         <!-- Other Ways to Support -->
 
@@ -771,7 +794,6 @@
 
         </section>
 
-
         <!-- Privacy and Financial Information -->
 
         <section>
@@ -810,7 +832,6 @@
 
         </section>
 
-
         <!-- Thank You Section -->
 
         <section>
@@ -846,7 +867,6 @@
 
     </main>
 
-
     <!-- Website Footer -->
 
     <footer>
@@ -864,6 +884,49 @@
 
     </footer>
 
+    <!-- Animated Donation Thank-You Pop-up -->
+
+    <dialog id="thank-you-dialog"
+            class="thank-you-dialog"
+            aria-labelledby="thank-you-title"
+            aria-describedby="thank-you-message">
+
+        <h2 id="thank-you-title">
+            Thanks for the boost!
+        </h2>
+
+        <img id="thank-you-gif"
+             width="508"
+             height="508"
+             alt="Electric car connected to a glowing charging station">
+
+        <p id="thank-you-message"></p>
+
+        <p>
+            Our battery appreciates the support.
+        </p>
+
+        <p class="simulation-note">
+
+            100% gratitude. 0% actual charges.
+
+            <br>
+
+            This was a demonstration only. No money was collected.
+
+        </p>
+
+        <form method="dialog">
+
+            <button type="submit"
+                    class="donate-button"
+                    autofocus>
+                Keep Exploring
+            </button>
+
+        </form>
+
+    </dialog>
 
     <!-- JavaScript -->
 
@@ -880,9 +943,11 @@
 
         function toggleMenu(button) {
 
-            const menu = document.getElementById("site-menu");
+            const menu =
+                document.getElementById("site-menu");
 
-            const isOpen = menu.classList.toggle("open");
+            const isOpen =
+                menu.classList.toggle("open");
 
             button.setAttribute("aria-expanded", isOpen);
         }
@@ -1063,7 +1128,55 @@
                 "! This transaction was simulated for " +
                 "educational purposes only. No money " +
                 "has been collected or charged.";
+
+
+            // Retrieve the thank-you pop-up and GIF
+
+            const dialog =
+                document.getElementById("thank-you-dialog");
+
+            const gif =
+                document.getElementById("thank-you-gif");
+
+
+            // Display the selected donation amount
+
+            document.getElementById(
+                "thank-you-message"
+            ).textContent =
+                "Your simulated " +
+                frequency.toLowerCase() +
+                " donation of " +
+                formatCurrency(amount) +
+                " helped charge us up!";
+
+
+            // Load the animated GIF
+
+            gif.src = "ev-charging.gif";
+
+
+            // Open the thank-you pop-up
+
+            if (!dialog.open) {
+
+                dialog.showModal();
+
+            }
         }
+
+
+        // Stop displaying the GIF when the pop-up closes
+
+        document.getElementById(
+            "thank-you-dialog"
+        ).addEventListener("close", function() {
+
+            document.getElementById(
+                "thank-you-gif"
+            ).removeAttribute("src");
+
+        });
 
     </script>
 
