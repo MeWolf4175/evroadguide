@@ -1,0 +1,2509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electric Vehicle Charging Stations | EV Road Guide</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1118;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #101923;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .blue, h2 {
+            color: #009dff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        nav a:hover,
+        nav a[aria-current="page"] {
+            color: #009dff;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #102b40, #0b1118);
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        /* Charging Station Locator Cards */
+
+        .locator-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .locator-card {
+            background: #142431;
+            border: 1px solid #009dff;
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .locator-card h3 {
+            color: #009dff;
+            margin-top: 0;
+        }
+
+        /* Charging Network Cards */
+
+        .network-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .network-card {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .network-card h3 {
+            color: #009dff;
+            font-size: 23px;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .network-type {
+            color: #b8c3cc;
+            font-size: 14px;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #243746;
+            width: 100%;
+        }
+
+        /* Resource Buttons */
+
+        .resource-link {
+            display: inline-block;
+            background: #009dff;
+            color: #0b1118;
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: auto;
+        }
+
+        .resource-link:hover {
+            background: #43b4ff;
+            color: #0b1118;
+        }
+
+        /* Comparison Tables */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #243746;
+            padding: 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #102b40;
+            color: #009dff;
+        }
+
+        tr:nth-child(even) {
+            background: #101923;
+        }
+
+        /* Charging Cost Cards */
+
+        .cost-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .cost-card {
+            background: #0b1118;
+            border: 1px solid #243746;
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .cost-card h3 {
+            color: #009dff;
+            margin-top: 0;
+        }
+
+        .cost-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #009dff;
+        }
+
+        /* Charging Instructions */
+
+        .charging-steps {
+            list-style: none;
+            padding: 0;
+            counter-reset: charging-step;
+        }
+
+        .charging-steps li {
+            position: relative;
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 8px;
+            padding: 20px 20px 20px 75px;
+            margin-bottom: 15px;
+            counter-increment: charging-step;
+        }
+
+        .charging-steps li::before {
+            content: counter(charging-step);
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background: #009dff;
+            color: #0b1118;
+            border-radius: 50%;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .charging-steps h3 {
+            color: #009dff;
+            margin-top: 0;
+        }
+
+        /* Safety Notices */
+
+        .safety-notice {
+            background: #142431;
+            border: 1px solid #ffbf69;
+            border-left: 5px solid #ffbf69;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .safety-notice h3 {
+            color: #ffbf69;
+            margin-top: 0;
+        }
+
+        .information-note {
+            color: #b8c3cc;
+            font-size: 14px;
+        }
+
+        /* Links and Citations */
+
+        main a:not(.resource-link) {
+            color: #009dff;
+            text-decoration: underline;
+        }
+
+        main a:not(.resource-link):hover {
+            color: #75caff;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #75caff;
+            outline-offset: 3px;
+        }
+
+        sup a {
+            font-weight: bold;
+        }
+
+        #works-cited li {
+            margin-bottom: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        #works-cited li p {
+            color: #b8c3cc;
+            margin-top: 5px;
+        }
+
+        #works-cited li:target {
+            background: #102b40;
+            border: 1px solid #009dff;
+            border-radius: 5px;
+        }
+
+        /* Educational Disclaimer */
+
+        .disclaimer {
+            background: #142431;
+            border: 1px solid #009dff;
+            border-left: 5px solid #009dff;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .disclaimer h2 {
+            margin-top: 0;
+        }
+
+        /* Mobile Navigation */
+
+        .menu-button {
+            display: none;
+            background: #009dff;
+            color: #0b1118;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            background: #101923;
+            color: #b8c3cc;
+            padding: 25px;
+        }
+
+        @media (max-width: 700px) {
+
+            .menu-button {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            nav a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .locator-grid,
+            .network-grid,
+            .cost-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-box,
+            .locator-card,
+            .network-card {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Website Header -->
+
+    <header>
+
+        <div class="logo">
+            <span class="blue">EV</span> Road Guide
+        </div>
+
+        <button class="menu-button"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="site-menu"
+                onclick="toggleMenu(this)">
+            Menu
+        </button>
+
+        <nav id="site-menu" aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="history.html">History</a>
+
+            <a href="contract.html">Contract</a>
+
+            <a href="faq.html">FAQ</a>
+
+            <a href="donate.html">Donate</a>
+
+            <a href="buy.html">Buy</a>
+
+            <a href="install.html">Install</a>
+
+            <a href="dealers.html">Where to Buy</a>
+
+            <a href="charging.html" aria-current="page">
+                Charging Stations
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Page Header -->
+
+    <div class="page-header">
+
+        <h1>Electric Vehicle Charging Stations</h1>
+
+        <p>
+            Find Charging Stations Wherever the Road Takes You
+        </p>
+
+    </div>
+
+
+    <main>
+
+        <!-- Introduction -->
+
+        <section>
+
+            <h2>Understanding Public EV Charging</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Public electric vehicle charging stations
+                    provide drivers with opportunities to
+                    recharge their vehicles while away
+                    from home.
+                </p>
+
+                <p>
+                    Charging infrastructure plays an important
+                    role in supporting electric vehicle ownership
+                    by providing charging options for daily
+                    transportation, workplace charging,
+                    and long-distance travel.
+                </p>
+
+                <p>
+                    Public charging stations may be operated
+                    by private companies, government agencies,
+                    businesses, property owners, or
+                    electricity providers.
+                </p>
+
+                <p>
+                    Charging equipment varies in its power
+                    output, connector compatibility, pricing,
+                    operating hours, and accessibility.
+                    <sup><a href="#source1">[1]</a></sup>
+                    <sup><a href="#source2">[2]</a></sup>
+                </p>
+
+                <p>
+                    This page provides educational information
+                    about public charging stations and resources
+                    that can help electric vehicle owners
+                    locate compatible charging equipment
+                    throughout the United States.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Charging Station Locators -->
+
+        <section>
+
+            <h2>Find a Charging Station Near You</h2>
+
+            <p>
+                The following online resources allow drivers
+                to search for charging stations using a city,
+                ZIP code, address, or travel destination.
+            </p>
+
+            <div class="locator-grid">
+
+                <article class="locator-card">
+
+                    <h3>U.S. Department of Energy</h3>
+
+                    <p>
+                        The Alternative Fuels Data Center
+                        provides an Alternative Fueling
+                        Station Locator.
+                    </p>
+
+                    <p>
+                        Visitors can search for electric vehicle
+                        charging stations and other alternative
+                        fueling locations throughout the
+                        United States and Canada.
+                    </p>
+
+                    <p>
+                        Available filters can help drivers
+                        narrow their search according to
+                        charging equipment, location, and
+                        station characteristics.
+                        <sup><a href="#source3">[3]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://afdc.energy.gov/stations"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Find Charging Stations
+
+                    </a>
+
+                </article>
+
+
+                <article class="locator-card">
+
+                    <h3>PlugShare</h3>
+
+                    <p>
+                        PlugShare provides an online directory
+                        and map of electric vehicle charging
+                        locations.
+                    </p>
+
+                    <p>
+                        Drivers can explore charging stations,
+                        review available connector types,
+                        and read experiences shared by
+                        other electric vehicle owners.
+                    </p>
+
+                    <p>
+                        PlugShare also provides resources
+                        that can assist drivers with
+                        planning longer trips.
+                        <sup><a href="#source4">[4]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.plugshare.com/directory"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Explore Charging Locations
+
+                    </a>
+
+                </article>
+
+            </div>
+
+            <p class="information-note">
+
+                These links open independently operated
+                websites. EV Road Guide does not request
+                or collect your geographic location.
+
+                Station information should be confirmed
+                with the charging provider before traveling.
+
+            </p>
+
+        </section>
+
+
+        <!-- Common Charging Locations -->
+
+        <section>
+
+            <h2>Where Are Electric Vehicle Charging Stations Located?</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Electric vehicle charging stations can
+                    be found in a variety of locations
+                    throughout communities and along
+                    transportation routes.
+                </p>
+
+                <p>Common charging station locations include:</p>
+
+                <ul>
+
+                    <li>Shopping centers and retail stores.</li>
+
+                    <li>Grocery stores and supermarkets.</li>
+
+                    <li>Public parking structures.</li>
+
+                    <li>Hotels and resorts.</li>
+
+                    <li>Restaurants and entertainment centers.</li>
+
+                    <li>College and university campuses.</li>
+
+                    <li>Workplaces and office buildings.</li>
+
+                    <li>Government and municipal facilities.</li>
+
+                    <li>Highway service areas.</li>
+
+                    <li>Dedicated electric vehicle charging facilities.</li>
+
+                </ul>
+
+                <p>
+                    Some charging stations are available
+                    to the general public, while others
+                    may be restricted to employees,
+                    residents, hotel guests, or customers
+                    of a particular business.
+                </p>
+
+                <p>
+                    Drivers should verify access requirements,
+                    operating hours, parking restrictions,
+                    and charging fees before visiting
+                    a charging location.
+                    <sup><a href="#source3">[3]</a></sup>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Public Charging Levels -->
+
+        <section>
+
+            <h2>Types of Public Charging Stations</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Public electric vehicle charging equipment
+                    may provide different charging speeds
+                    depending on its electrical capabilities
+                    and the vehicle being charged.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Charging Type</th>
+                                <th scope="col">Power Source</th>
+                                <th scope="col">Common Uses</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <th scope="row">Level 1</th>
+
+                                <td>
+                                    120-volt alternating current (AC).
+                                </td>
+
+                                <td>
+                                    Extended parking and
+                                    slow battery replenishment.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">Level 2</th>
+
+                                <td>
+                                    Commonly 208-volt or
+                                    240-volt alternating current.
+                                </td>
+
+                                <td>
+                                    Workplaces, hotels,
+                                    shopping centers, and
+                                    public parking facilities.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">DC Fast Charging</th>
+
+                                <td>
+                                    High-power direct current (DC).
+                                </td>
+
+                                <td>
+                                    Highway travel, dedicated
+                                    charging facilities, and
+                                    shorter charging stops.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    Level 2 charging is often suitable
+                    for locations where vehicles remain
+                    parked for several hours.
+                </p>
+
+                <p>
+                    DC fast charging is designed to
+                    replenish compatible vehicle batteries
+                    more quickly and may be useful
+                    during long-distance travel.
+                </p>
+
+                <p>
+                    Actual charging speeds depend on
+                    the equipment, battery condition,
+                    temperature, and the vehicle's
+                    maximum supported charging power.
+                    <sup><a href="#source1">[1]</a></sup>
+                </p>
+
+                <p>
+                    Visit our
+                    <a href="install.html">
+                        Home Charger Installation Guide
+                    </a>
+                    for more detailed charging time
+                    and electricity cost comparisons.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Charging Network Directory -->
+
+        <section>
+
+            <h2>Major Electric Vehicle Charging Networks</h2>
+
+            <p>
+                Several companies operate electric vehicle
+                charging networks and provide resources
+                for locating their charging stations.
+            </p>
+
+            <p>
+                The following directory contains selected
+                charging networks available in the
+                United States. It is not intended to
+                represent every charging provider.
+            </p>
+
+            <div class="network-grid">
+
+
+                <!-- Tesla Supercharger -->
+
+                <article class="network-card">
+
+                    <h3>Tesla Supercharger</h3>
+
+                    <p class="network-type">
+                        Public DC Fast Charging
+                    </p>
+
+                    <p>
+                        Tesla operates a network of
+                        Supercharger stations designed
+                        to provide fast charging for
+                        compatible electric vehicles.
+                    </p>
+
+                    <p>
+                        Selected Supercharger locations
+                        also support compatible vehicles
+                        manufactured by other companies.
+                    </p>
+
+                    <p>
+                        Access may depend on the vehicle,
+                        charging connector, approved
+                        adapter, and specific station.
+                        <sup><a href="#source5">[5]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.tesla.com/findus"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Find Tesla Charging Stations
+
+                    </a>
+
+                </article>
+
+
+                <!-- Electrify America -->
+
+                <article class="network-card">
+
+                    <h3>Electrify America</h3>
+
+                    <p class="network-type">
+                        Public DC Fast Charging
+                    </p>
+
+                    <p>
+                        Electrify America provides public
+                        fast charging equipment at locations
+                        throughout the United States.
+                    </p>
+
+                    <p>
+                        Its website provides resources
+                        for locating charging stations,
+                        reviewing charging information,
+                        and learning about payment options.
+                        <sup><a href="#source6">[6]</a></sup>
+                    </p>
+
+                    <p>
+                        Drivers should verify connector
+                        compatibility and station pricing
+                        before beginning a charging session.
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.electrifyamerica.com/locate-charger/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Find Electrify America Stations
+
+                    </a>
+
+                </article>
+
+
+                <!-- ChargePoint -->
+
+                <article class="network-card">
+
+                    <h3>ChargePoint</h3>
+
+                    <p class="network-type">
+                        Level 2 and DC Fast Charging
+                    </p>
+
+                    <p>
+                        ChargePoint provides charging
+                        equipment and network services
+                        for residential, workplace,
+                        commercial, and public locations.
+                    </p>
+
+                    <p>
+                        Drivers can use its charging map
+                        and mobile application to research
+                        available charging stations.
+                        <sup><a href="#source7">[7]</a></sup>
+                    </p>
+
+                    <p>
+                        Prices and access requirements
+                        may vary according to the station
+                        owner and location.
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://driver.chargepoint.com/stations/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Find ChargePoint Stations
+
+                    </a>
+
+                </article>
+
+
+                <!-- EVgo -->
+
+                <article class="network-card">
+
+                    <h3>EVgo</h3>
+
+                    <p class="network-type">
+                        Public DC Fast Charging
+                    </p>
+
+                    <p>
+                        EVgo operates a public fast
+                        charging network that supports
+                        compatible electric vehicles.
+                    </p>
+
+                    <p>
+                        Charging stations may be located
+                        at shopping centers, grocery
+                        stores, commercial properties,
+                        and other public locations.
+                    </p>
+
+                    <p>
+                        Drivers can use EVgo's website
+                        or mobile application to locate
+                        charging stations and review
+                        available charging options.
+                        <sup><a href="#source8">[8]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://www.evgo.com/find-a-charger/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Find EVgo Stations
+
+                    </a>
+
+                </article>
+
+
+                <!-- Blink Charging -->
+
+                <article class="network-card">
+
+                    <h3>Blink Charging</h3>
+
+                    <p class="network-type">
+                        Level 2 and DC Fast Charging
+                    </p>
+
+                    <p>
+                        Blink Charging provides electric
+                        vehicle charging equipment and
+                        network services for a variety
+                        of property types.
+                    </p>
+
+                    <p>
+                        Charging equipment may be available
+                        at businesses, workplaces, residential
+                        properties, and public locations.
+                    </p>
+
+                    <p>
+                        Its website and mobile application
+                        allow drivers to research available
+                        charging locations.
+                        <sup><a href="#source9">[9]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://blinkcharging.com/charge/find-a-charger"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Find Blink Charging Stations
+
+                    </a>
+
+                </article>
+
+
+                <!-- Rivian Adventure Network -->
+
+                <article class="network-card">
+
+                    <h3>Rivian Adventure Network</h3>
+
+                    <p class="network-type">
+                        DC Fast Charging
+                    </p>
+
+                    <p>
+                        Rivian provides electric vehicle
+                        charging infrastructure intended
+                        to support everyday transportation
+                        and longer-distance adventures.
+                    </p>
+
+                    <p>
+                        Selected Rivian Adventure Network
+                        locations also provide charging
+                        access for compatible vehicles
+                        from other manufacturers.
+                    </p>
+
+                    <p>
+                        Drivers should verify vehicle
+                        compatibility and access requirements
+                        for their intended charging location.
+                        <sup><a href="#source10">[10]</a></sup>
+                    </p>
+
+                    <a class="resource-link"
+                       href="https://rivian.com/experience/charging"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Explore Rivian Charging Stations
+
+                    </a>
+
+                </article>
+
+            </div>
+
+            <p class="information-note">
+
+                Network coverage, station availability,
+                charging speeds, vehicle compatibility,
+                and pricing are subject to change.
+
+                EV Road Guide is not affiliated with
+                any of the listed charging providers.
+
+            </p>
+
+        </section>
+
+
+        <!-- Charging Connector Compatibility -->
+
+        <section>
+
+            <h2>Understanding Electric Vehicle Charging Connectors</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Not every electric vehicle uses the
+                    same charging connector. Drivers
+                    should understand which connector
+                    types are supported by their vehicles
+                    before visiting a charging station.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Connector</th>
+                                <th scope="col">Charging Type</th>
+                                <th scope="col">Description</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <th scope="row">SAE J1772</th>
+
+                                <td>Level 1 and Level 2 AC</td>
+
+                                <td>
+                                    Common AC charging connector
+                                    used by many electric and
+                                    plug-in hybrid vehicles
+                                    in North America.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">
+                                    Combined Charging System (CCS1)
+                                </th>
+
+                                <td>DC Fast Charging</td>
+
+                                <td>
+                                    Fast charging connector
+                                    used by many electric
+                                    vehicles sold in
+                                    North America.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">
+                                    NACS / SAE J3400
+                                </th>
+
+                                <td>AC and DC Charging</td>
+
+                                <td>
+                                    Connector system based on
+                                    Tesla's charging design
+                                    and standardized as
+                                    SAE J3400.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">CHAdeMO</th>
+
+                                <td>DC Fast Charging</td>
+
+                                <td>
+                                    Fast charging connector
+                                    found on certain electric
+                                    vehicle models, including
+                                    some older vehicles.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    Vehicle manufacturers have been
+                    adopting different charging connector
+                    standards over time.
+                </p>
+
+                <p>
+                    Compatibility may vary according to
+                    the manufacturer, vehicle model,
+                    production year, and charging network.
+                    <sup><a href="#source1">[1]</a></sup>
+                </p>
+
+                <h3>Charging Adapters</h3>
+
+                <p>
+                    Some electric vehicles can connect
+                    to additional charging equipment
+                    using compatible adapters.
+                </p>
+
+                <p>
+                    However, an adapter does not automatically
+                    guarantee access to every charging station
+                    that uses a particular connector.
+                </p>
+
+                <p>
+                    Drivers should verify that an adapter
+                    is approved for their vehicle and
+                    intended charging application.
+                </p>
+
+                <div class="safety-notice">
+
+                    <h3>Important Compatibility Notice</h3>
+
+                    <p>
+                        Never force a charging connector
+                        into a vehicle's charging port.
+                    </p>
+
+                    <p>
+                        Use only compatible charging
+                        equipment and adapters approved
+                        for the intended vehicle and
+                        charging method.
+                    </p>
+
+                    <p>
+                        Always consult the vehicle
+                        manufacturer's instructions
+                        when determining charging
+                        equipment compatibility.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Public Charging Instructions -->
+
+        <section>
+
+            <h2>How to Use a Public Charging Station</h2>
+
+            <p>
+                The process of charging an electric vehicle
+                may differ between charging providers
+                and equipment manufacturers.
+            </p>
+
+            <p>
+                The following steps describe the general
+                process of using public charging equipment.
+            </p>
+
+            <ol class="charging-steps">
+
+                <li>
+
+                    <h3>Locate a Compatible Charging Station</h3>
+
+                    <p>
+                        Use a charging station locator,
+                        vehicle navigation system, or
+                        charging network application
+                        to find a suitable station.
+                    </p>
+
+                    <p>
+                        Confirm that the station supports
+                        your vehicle's charging connector.
+                    </p>
+
+                </li>
+
+
+                <li>
+
+                    <h3>Review Pricing and Availability</h3>
+
+                    <p>
+                        Review the station's operating
+                        hours, available charging equipment,
+                        electricity rates, and any
+                        additional service fees.
+                    </p>
+
+                </li>
+
+
+                <li>
+
+                    <h3>Park in the Designated Charging Space</h3>
+
+                    <p>
+                        Park the vehicle in an available
+                        charging space and follow posted
+                        parking instructions.
+                    </p>
+
+                    <p>
+                        Position the vehicle so the
+                        charging cable can reach its
+                        charging port without excessive
+                        tension.
+                    </p>
+
+                </li>
+
+
+                <li>
+
+                    <h3>Connect and Start the Charging Session</h3>
+
+                    <p>
+                        Follow the charging station's
+                        instructions for connecting
+                        the charging cable and
+                        authorizing the session.
+                    </p>
+
+                    <p>
+                        Depending on the provider,
+                        payment may be authorized
+                        using a mobile application,
+                        charging account, payment card,
+                        or automatic charging service.
+                    </p>
+
+                </li>
+
+
+                <li>
+
+                    <h3>Monitor the Charging Session</h3>
+
+                    <p>
+                        Confirm that charging has
+                        successfully started.
+                    </p>
+
+                    <p>
+                        The vehicle or charging application
+                        may display the battery percentage,
+                        charging speed, estimated remaining
+                        time, and session expenses.
+                    </p>
+
+                </li>
+
+
+                <li>
+
+                    <h3>Complete the Charging Session</h3>
+
+                    <p>
+                        Once the desired battery level
+                        has been reached, follow the
+                        vehicle and station instructions
+                        for ending the charging session.
+                    </p>
+
+                    <p>
+                        Disconnect the charging cable
+                        according to the equipment's
+                        operating instructions.
+                    </p>
+
+                </li>
+
+
+                <li>
+
+                    <h3>Return the Cable and Move Your Vehicle</h3>
+
+                    <p>
+                        Return the charging cable to
+                        its designated holder when required.
+                    </p>
+
+                    <p>
+                        Move your vehicle from the charging
+                        space so another driver can use
+                        the equipment.
+                    </p>
+
+                </li>
+
+            </ol>
+
+            <p class="information-note">
+
+                These steps provide a general overview.
+                Drivers should always follow the specific
+                instructions supplied by their vehicle
+                manufacturer and charging provider.
+
+            </p>
+
+        </section>
+
+
+        <!-- Public Charging Prices -->
+
+        <section>
+
+            <h2>How Much Does Public EV Charging Cost?</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Public charging expenses vary according
+                    to the charging network, station owner,
+                    location, charging speed, and
+                    applicable rate structure.
+                </p>
+
+                <p>
+                    Some charging stations provide
+                    complimentary charging, while others
+                    require payment for electricity
+                    or the time spent connected
+                    to charging equipment.
+                </p>
+
+                <h3>Common Charging Pricing Methods</h3>
+
+                <ul>
+
+                    <li>
+                        <strong>Per Kilowatt-Hour:</strong>
+                        Charges are based on the amount
+                        of electricity purchased.
+                    </li>
+
+                    <li>
+                        <strong>Per Minute:</strong>
+                        Charges are based on the duration
+                        of the charging session.
+                    </li>
+
+                    <li>
+                        <strong>Session Fee:</strong>
+                        A fixed fee may be charged for
+                        starting or using a charging session.
+                    </li>
+
+                    <li>
+                        <strong>Membership Pricing:</strong>
+                        Some providers offer different
+                        rates to drivers enrolled in
+                        membership programs.
+                    </li>
+
+                    <li>
+                        <strong>Complimentary Charging:</strong>
+                        Some property owners provide
+                        charging at no additional cost
+                        to eligible visitors.
+                    </li>
+
+                </ul>
+
+                <h3>Estimated Public Charging Cost Examples</h3>
+
+                <p>
+                    The following hypothetical examples
+                    use a 75 kWh electric vehicle battery
+                    being charged from 20 percent
+                    to 80 percent.
+                </p>
+
+                <p>
+                    Both examples assume that 45 kWh
+                    of energy is added to the vehicle's
+                    battery.
+                </p>
+
+                <div class="cost-grid">
+
+                    <article class="cost-card">
+
+                        <h3>Public Level 2 Charging</h3>
+
+                        <p>
+                            Electricity purchased: 50 kWh.
+                        </p>
+
+                        <p>
+                            Assumed charging efficiency: 90%.
+                        </p>
+
+                        <p>
+                            Example rate: $0.30 per kWh.
+                        </p>
+
+                        <p class="cost-value">
+                            $15.00
+                        </p>
+
+                        <p>
+                            Estimated electricity expense.
+                        </p>
+
+                        <p>
+                            At 7.2 kW of constant AC power,
+                            this session would take
+                            approximately 6 hours and
+                            57 minutes.
+                        </p>
+
+                    </article>
+
+
+                    <article class="cost-card">
+
+                        <h3>Public DC Fast Charging</h3>
+
+                        <p>
+                            Assumed energy billed: 45 kWh.
+                        </p>
+
+                        <p>
+                            Example rate: $0.50 per kWh.
+                        </p>
+
+                        <p>
+                            Average battery charging
+                            power: 100 kW.
+                        </p>
+
+                        <p class="cost-value">
+                            $22.50
+                        </p>
+
+                        <p>
+                            Estimated electricity expense.
+                        </p>
+
+                        <p>
+                            Under these simplified
+                            assumptions, the session
+                            would take approximately
+                            27 minutes.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <p class="information-note">
+
+                    These examples use hypothetical
+                    electricity prices and charging
+                    conditions. The DC example excludes
+                    additional charging losses.
+
+                    Actual charging expenses and
+                    charging times may differ considerably.
+
+                </p>
+
+
+                <!-- Additional Fees -->
+
+                <h3>Additional Charging Expenses</h3>
+
+                <p>
+                    In addition to electricity expenses,
+                    drivers may encounter other fees
+                    when using public charging equipment.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">Fee Type</th>
+                                <th scope="col">Description</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <th scope="row">Idle Fees</th>
+
+                                <td>
+                                    Fees for remaining
+                                    connected after a
+                                    charging session ends,
+                                    according to provider rules.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">Congestion Fees</th>
+
+                                <td>
+                                    Additional fees that
+                                    may apply at busy stations
+                                    under specified conditions.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">Parking Fees</th>
+
+                                <td>
+                                    Separate charges for
+                                    parking at a commercial
+                                    property or parking facility.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">Session Fees</th>
+
+                                <td>
+                                    Fixed charges associated
+                                    with individual charging
+                                    sessions.
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th scope="row">Membership Fees</th>
+
+                                <td>
+                                    Subscription expenses
+                                    associated with optional
+                                    charging network memberships.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p>
+                    Drivers should review current rates,
+                    membership conditions, and other
+                    charges directly through the
+                    charging provider before starting
+                    a charging session.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Charging Station Availability -->
+
+        <section>
+
+            <h2>Understanding Charging Station Availability</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Finding a charging station on an
+                    online map does not necessarily
+                    guarantee that the equipment is
+                    currently available or operational.
+                </p>
+
+                <p>
+                    Charging equipment may be occupied,
+                    temporarily unavailable, undergoing
+                    maintenance, or restricted to
+                    certain users.
+                </p>
+
+                <p>
+                    Before traveling to a charging station,
+                    drivers should consider checking:
+                </p>
+
+                <ul>
+
+                    <li>Current station availability.</li>
+
+                    <li>Vehicle connector compatibility.</li>
+
+                    <li>Equipment charging power.</li>
+
+                    <li>Station operating hours.</li>
+
+                    <li>Recent station reviews.</li>
+
+                    <li>Parking and access restrictions.</li>
+
+                    <li>Current charging prices.</li>
+
+                    <li>Alternative charging locations nearby.</li>
+
+                </ul>
+
+                <p>
+                    Charging network applications may
+                    provide current equipment status,
+                    while community-based resources
+                    may provide recent experiences
+                    shared by other drivers.
+                    <sup><a href="#source4">[4]</a></sup>
+                    <sup><a href="#source7">[7]</a></sup>
+                </p>
+
+                <p>
+                    Station status and user reports
+                    may not always reflect current
+                    conditions. Drivers should allow
+                    for unexpected changes.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Road Trip Planning -->
+
+        <section>
+
+            <h2>Planning an Electric Vehicle Road Trip</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Electric vehicles can be used for
+                    long-distance travel, but drivers
+                    may need to plan charging stops
+                    along their intended route.
+                </p>
+
+                <p>
+                    Charging infrastructure, vehicle range,
+                    weather conditions, and travel speed
+                    can influence the number and length
+                    of charging stops required.
+                </p>
+
+                <h3>Before Beginning Your Trip</h3>
+
+                <ul>
+
+                    <li>
+                        Review the vehicle's estimated
+                        driving range.
+                    </li>
+
+                    <li>
+                        Identify charging stations along
+                        the intended travel route.
+                    </li>
+
+                    <li>
+                        Confirm connector compatibility
+                        at planned charging locations.
+                    </li>
+
+                    <li>
+                        Identify alternative charging
+                        stations in case the primary
+                        location is unavailable.
+                    </li>
+
+                    <li>
+                        Review charging network payment
+                        requirements before departing.
+                    </li>
+
+                    <li>
+                        Allow additional travel time
+                        for charging stops and
+                        unexpected delays.
+                    </li>
+
+                    <li>
+                        Consider weather conditions,
+                        elevation changes, and
+                        vehicle energy consumption.
+                    </li>
+
+                </ul>
+
+                <h3>Maintaining a Battery Reserve</h3>
+
+                <p>
+                    Drivers should avoid planning trips
+                    that depend on arriving at a
+                    charging station with a nearly
+                    depleted battery.
+                </p>
+
+                <p>
+                    Maintaining a reasonable battery
+                    reserve can provide additional
+                    flexibility if a charging station
+                    is occupied or unavailable.
+                </p>
+
+                <p>
+                    The appropriate battery reserve
+                    depends on the vehicle, travel
+                    conditions, distance between charging
+                    stations, and manufacturer guidance.
+                </p>
+
+                <h3>Charging During Travel Breaks</h3>
+
+                <p>
+                    Charging stops may provide an
+                    opportunity for drivers and
+                    passengers to take breaks,
+                    purchase food, or use
+                    nearby facilities.
+                </p>
+
+                <p>
+                    Whenever possible, drivers can
+                    research available amenities
+                    near planned charging locations.
+                </p>
+
+                <p>
+                    Charging station locators and
+                    vehicle navigation systems can
+                    assist with planning longer trips.
+                    <sup><a href="#source3">[3]</a></sup>
+                    <sup><a href="#source4">[4]</a></sup>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Charging Station Etiquette -->
+
+        <section>
+
+            <h2>Electric Vehicle Charging Station Etiquette</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Public charging equipment is a
+                    shared resource. Responsible use
+                    of charging stations can help
+                    improve accessibility for
+                    other electric vehicle drivers.
+                </p>
+
+                <ul>
+
+                    <li>
+                        Follow posted parking signs
+                        and charging station rules.
+                    </li>
+
+                    <li>
+                        Do not occupy charging spaces
+                        when you are not authorized
+                        to use them.
+                    </li>
+
+                    <li>
+                        Move your vehicle when your
+                        charging session is complete.
+                    </li>
+
+                    <li>
+                        Respect other drivers who
+                        are waiting to charge.
+                    </li>
+
+                    <li>
+                        Avoid disconnecting another
+                        person's vehicle without
+                        authorization.
+                    </li>
+
+                    <li>
+                        Return charging cables to
+                        their designated holders.
+                    </li>
+
+                    <li>
+                        Keep charging spaces and
+                        surrounding areas clean.
+                    </li>
+
+                    <li>
+                        Report damaged or malfunctioning
+                        equipment to the charging provider.
+                    </li>
+
+                </ul>
+
+                <p>
+                    Drivers should also remain aware
+                    of accessibility requirements
+                    and avoid obstructing designated
+                    accessible parking areas or
+                    access aisles.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Public Charging Safety -->
+
+        <section>
+
+            <h2>Public Charging Safety</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Public charging equipment should
+                    be operated according to the
+                    instructions provided by the
+                    equipment manufacturer and
+                    charging network.
+                </p>
+
+                <ul>
+
+                    <li>
+                        Inspect charging equipment for
+                        visible damage before use.
+                    </li>
+
+                    <li>
+                        Do not use equipment that
+                        appears damaged or unsafe.
+                    </li>
+
+                    <li>
+                        Use compatible charging
+                        connectors and approved adapters.
+                    </li>
+
+                    <li>
+                        Avoid placing unnecessary
+                        tension on charging cables.
+                    </li>
+
+                    <li>
+                        Keep charging cables away
+                        from vehicle traffic and
+                        walking hazards when possible.
+                    </li>
+
+                    <li>
+                        Follow all posted safety
+                        notices and operating instructions.
+                    </li>
+
+                    <li>
+                        Contact the charging provider
+                        when equipment fails to
+                        operate correctly.
+                    </li>
+
+                </ul>
+
+                <div class="safety-notice">
+
+                    <h3>Important Safety Notice</h3>
+
+                    <p>
+                        Do not attempt to open, repair,
+                        modify, or service public
+                        charging equipment.
+                    </p>
+
+                    <p>
+                        If equipment appears damaged,
+                        overheated, or unsafe, avoid
+                        using it and notify the
+                        appropriate charging provider.
+                    </p>
+
+                    <p>
+                        If there is an immediate
+                        danger, move to a safe location
+                        and contact emergency services.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Additional Information -->
+
+        <section>
+
+            <h2>Explore More Electric Vehicle Resources</h2>
+
+            <div class="content-box">
+
+                <p>
+                    EV Road Guide provides additional
+                    information to help visitors
+                    understand electric vehicle
+                    technology and ownership.
+                </p>
+
+                <ul>
+
+                    <li>
+
+                        <a href="install.html">
+                            Home Charger Installation
+                        </a>
+
+                        - Learn about residential charging
+                        equipment, professional installation,
+                        charging times, and electricity costs.
+
+                    </li>
+
+
+                    <li>
+
+                        <a href="buy.html">
+                            Electric Vehicle Buying Guide
+                        </a>
+
+                        - Explore purchasing considerations,
+                        ownership expenses, and our
+                        interactive energy cost calculator.
+
+                    </li>
+
+
+                    <li>
+
+                        <a href="dealers.html">
+                            Where to Buy Electric Cars
+                        </a>
+
+                        - Locate vehicle manufacturers,
+                        authorized dealerships, and
+                        online vehicle shopping resources.
+
+                    </li>
+
+
+                    <li>
+
+                        <a href="faq.html">
+                            Frequently Asked Questions
+                        </a>
+
+                        - Learn about battery lifespan,
+                        charging equipment, vehicle
+                        maintenance, and environmental
+                        considerations.
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- Works Cited -->
+
+        <section id="works-cited">
+
+            <h2>Works Cited and External Resources</h2>
+
+            <div class="content-box">
+
+                <p>
+                    The following government publications,
+                    charging station directories, and
+                    official charging network websites
+                    were consulted when developing
+                    this page.
+                </p>
+
+                <ol>
+
+                    <li id="source1">
+
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/fuels/electricity-stations"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Electric Vehicle Charging Stations."
+
+                        </a>
+
+                        <p>
+                            Provides information about
+                            electric vehicle charging levels,
+                            connector types, charging equipment,
+                            and station terminology.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source2">
+
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/stations/charging-networks"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Electric Vehicle Charging Networks."
+
+                        </a>
+
+                        <p>
+                            Provides information about
+                            charging networks and station
+                            data included in the federal
+                            charging station directory.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source3">
+
+                        U.S. Department of Energy,
+                        Alternative Fuels Data Center.
+
+                        <a href="https://afdc.energy.gov/stations"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Alternative Fueling Station Locator."
+
+                        </a>
+
+                        <p>
+                            Provides a searchable directory
+                            of alternative fueling and
+                            electric vehicle charging stations.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source4">
+
+                        PlugShare.
+
+                        <a href="https://company.plugshare.com/plugshare.html"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "PlugShare EV Charging and Trip Planner."
+
+                        </a>
+
+                        <p>
+                            Provides information about
+                            charging station maps,
+                            driver reviews, and
+                            trip planning resources.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source5">
+
+                        Tesla.
+
+                        <a href="https://www.tesla.com/support/charging/supercharging-other-evs"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Supercharging Other EVs."
+
+                        </a>
+
+                        <p>
+                            Explains Supercharger access,
+                            compatibility, and charging
+                            considerations for vehicles
+                            from other manufacturers.
+                        </p>
+
+                        <a href="https://www.tesla.com/findus"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Tesla Charging Station Map
+
+                        </a>
+
+                    </li>
+
+
+                    <li id="source6">
+
+                        Electrify America.
+
+                        <a href="https://www.electrifyamerica.com/locate-charger/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Locate a Charger."
+
+                        </a>
+
+                        <p>
+                            Official charging station locator
+                            and electric vehicle charging
+                            information.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source7">
+
+                        ChargePoint.
+
+                        <a href="https://www.chargepoint.com/drivers/support/faqs/how-do-i-use-filters-chargepoint-app"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "How Do I Use Filters
+                            in the ChargePoint App?"
+
+                        </a>
+
+                        <p>
+                            Explains station search filters,
+                            charging connector selection,
+                            and station status information.
+                        </p>
+
+                        <a href="https://driver.chargepoint.com/stations/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            ChargePoint Charging Station Map
+
+                        </a>
+
+                    </li>
+
+
+                    <li id="source8">
+
+                        EVgo.
+
+                        <a href="https://www.evgo.com/find-a-charger/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Find a Charger."
+
+                        </a>
+
+                        <p>
+                            Official public electric vehicle
+                            charging station locator.
+                        </p>
+
+                    </li>
+
+
+                    <li id="source9">
+
+                        Blink Charging.
+
+                        <a href="https://blinkcharging.com/charge/find-a-charger"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Find a Charger."
+
+                        </a>
+
+                        <p>
+                            Provides resources for locating
+                            Blink electric vehicle
+                            charging stations.
+                        </p>
+
+                        <a href="https://blinkcharging.com/charge/driver-faq"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Blink Driver Frequently Asked Questions
+
+                        </a>
+
+                    </li>
+
+
+                    <li id="source10">
+
+                        Rivian.
+
+                        <a href="https://rivian.com/experience/charging"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            "Electric Vehicle Charging Stations:
+                            Rivian Network Map."
+
+                        </a>
+
+                        <p>
+                            Provides information about
+                            Rivian charging infrastructure,
+                            charging capabilities, and
+                            travel resources.
+                        </p>
+
+                    </li>
+
+                </ol>
+
+                <p>
+
+                    <em>
+                        Sources accessed December 14, 2026.
+                        Charging cost and time examples
+                        are original hypothetical calculations
+                        prepared for this educational project.
+                    </em>
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Educational Disclaimer -->
+
+        <section class="disclaimer">
+
+            <h2>Educational Use Disclaimer</h2>
+
+            <p>
+                EV Road Guide was created as part of
+                a college web development project.
+                All information provided on this website
+                is intended for educational and
+                demonstration purposes only.
+            </p>
+
+            <p>
+                EV Road Guide does not own, operate,
+                install, maintain, or provide
+                electric vehicle charging equipment.
+            </p>
+
+            <p>
+                EV Road Guide does not process
+                charging payments, create charging
+                network accounts, collect financial
+                information, or guarantee the
+                availability of charging stations.
+            </p>
+
+            <p>
+                Charging station locations, equipment
+                compatibility, electricity prices,
+                operating hours, membership requirements,
+                and additional fees may change.
+            </p>
+
+            <p>
+                The charging cost and time estimates
+                provided on this page are hypothetical
+                educational examples and do not
+                guarantee actual charging expenses
+                or charging performance.
+            </p>
+
+            <p>
+                External charging station maps,
+                network directories, and company
+                websites are provided solely for
+                educational and informational purposes.
+            </p>
+
+            <p>
+                Their inclusion does not imply
+                sponsorship, endorsement, partnership,
+                affiliation, or a commercial
+                relationship with EV Road Guide.
+            </p>
+
+            <p>
+                External hyperlinks are not affiliate
+                or commission-based links.
+            </p>
+
+            <p>
+                Company names and trademarks belong
+                to their respective owners and are
+                referenced for identification and
+                educational purposes.
+            </p>
+
+            <p>
+                External websites may have their own
+                privacy policies, location permissions,
+                payment requirements, and terms of use.
+            </p>
+
+            <p>
+                Visitors should independently verify
+                charging station information and
+                follow the instructions provided
+                by vehicle manufacturers and
+                charging equipment providers.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Website Footer -->
+
+    <footer>
+
+        <p>EV Road Guide</p>
+
+        <p>Exploring the Future of Electric Transportation</p>
+
+        <p>
+            Created for educational and demonstration
+            purposes only.
+        </p>
+
+        <p>&copy; 2026 EV Road Guide</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Mobile Navigation Menu
+
+        function toggleMenu(button) {
+
+            const menu =
+                document.getElementById("site-menu");
+
+            const isOpen =
+                menu.classList.toggle("open");
+
+            button.setAttribute("aria-expanded", isOpen);
+        }
+
+    </script>
+
+</body>
+</html>
