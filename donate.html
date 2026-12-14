@@ -1,0 +1,1071 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate | EV Road Guide</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1118;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #101923;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .blue, h2 {
+            color: #009dff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        nav a:hover,
+        nav a[aria-current="page"] {
+            color: #009dff;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #102b40, #0b1118);
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        /* Educational Disclaimer */
+
+        .disclaimer {
+            background: #142431;
+            border: 1px solid #009dff;
+            border-left: 5px solid #009dff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 35px;
+        }
+
+        .disclaimer h2 {
+            margin-top: 0;
+        }
+
+        /* Donation Information Cards */
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .support-card {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .support-card h3 {
+            color: #009dff;
+            margin-top: 0;
+        }
+
+        .support-card p {
+            color: #b8c3cc;
+        }
+
+        /* Donation Form */
+
+        .donation-form {
+            max-width: 700px;
+            margin: auto;
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 30px;
+        }
+
+        fieldset {
+            border: none;
+            padding: 0;
+            margin: 0 0 25px;
+        }
+
+        legend {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .frequency-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .frequency-options label {
+            background: #0b1118;
+            border: 1px solid #243746;
+            border-radius: 5px;
+            padding: 12px 20px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        input[type="radio"] {
+            accent-color: #009dff;
+        }
+
+        /* Preset Donation Amounts */
+
+        .amount-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .amount-button {
+            background: #0b1118;
+            color: #f5f5f5;
+            border: 1px solid #243746;
+            border-radius: 6px;
+            padding: 18px 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .amount-button:hover {
+            border-color: #009dff;
+        }
+
+        .amount-button.selected {
+            background: #009dff;
+            color: #0b1118;
+            border-color: #009dff;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid #75caff;
+            outline-offset: 3px;
+        }
+
+        /* Custom Donation Amount */
+
+        #custom-amount-container {
+            margin-top: 20px;
+        }
+
+        #custom-amount-container label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        #custom-amount {
+            width: 100%;
+            padding: 12px;
+            background: #0b1118;
+            color: #f5f5f5;
+            border: 1px solid #243746;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        /* Donation Summary */
+
+        .donation-summary {
+            background: #0b1118;
+            border: 1px solid #243746;
+            border-radius: 8px;
+            text-align: center;
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .donation-summary p {
+            margin: 5px 0;
+        }
+
+        #donation-total {
+            font-size: 36px;
+            font-weight: bold;
+            color: #009dff;
+        }
+
+        #donation-frequency {
+            color: #b8c3cc;
+        }
+
+        /* Submit Button */
+
+        .donate-button {
+            width: 100%;
+            background: #009dff;
+            color: #0b1118;
+            border: none;
+            border-radius: 6px;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .donate-button:hover {
+            background: #43b4ff;
+        }
+
+        .payment-notice {
+            color: #b8c3cc;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        /* Confirmation Message */
+
+        #donation-status:not(:empty) {
+            background: #102b40;
+            border: 1px solid #009dff;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        /* Links */
+
+        main a {
+            color: #009dff;
+            text-decoration: underline;
+        }
+
+        main a:hover {
+            color: #75caff;
+        }
+
+        /* Mobile Navigation */
+
+        .menu-button {
+            display: none;
+            background: #009dff;
+            color: #0b1118;
+            border: 0;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            background: #101923;
+            color: #b8c3cc;
+            padding: 25px;
+        }
+
+        @media (max-width: 700px) {
+
+            .menu-button {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.open {
+                display: block;
+            }
+
+            nav a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .amount-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .donation-form {
+                padding: 20px;
+            }
+
+            .content-box {
+                padding: 20px;
+            }
+
+            .frequency-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Website Header -->
+
+    <header>
+
+        <div class="logo">
+            <span class="blue">EV</span> Road Guide
+        </div>
+
+        <button class="menu-button"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="site-menu"
+                onclick="toggleMenu(this)">
+            Menu
+        </button>
+
+        <nav id="site-menu" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="history.html">History</a>
+            <a href="contract.html">Contract</a>
+            <a href="faq.html">FAQ</a>
+            <a href="donate.html" aria-current="page">Donate</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Page Header -->
+
+    <div class="page-header">
+
+        <h1>Support EV Road Guide</h1>
+
+        <p>
+            Supporting Education and the Future
+            of Electric Transportation
+        </p>
+
+    </div>
+
+
+    <main>
+
+        <!-- Educational Disclaimer -->
+
+        <section class="disclaimer">
+
+            <h2>Educational Use Disclaimer</h2>
+
+            <p>
+                EV Road Guide was created as part of a
+                college web development project.
+                This donation page is provided for
+                educational and demonstration purposes only.
+            </p>
+
+            <p>
+                EV Road Guide is not a registered charitable
+                organization and does not accept or process
+                actual financial donations through this website.
+            </p>
+
+            <p>
+                All donation amounts and transactions displayed
+                on this page are simulated. No money will be
+                collected, no recurring payments will be
+                established, and no tax-deductible donation
+                receipts will be issued.
+            </p>
+
+            <p>
+                Visitors should not provide credit card
+                information, banking information, or other
+                sensitive financial information.
+            </p>
+
+        </section>
+
+
+        <!-- Introduction -->
+
+        <section>
+
+            <h2>Why Support EV Road Guide?</h2>
+
+            <div class="content-box">
+
+                <p>
+                    EV Road Guide is an educational website
+                    dedicated to helping visitors understand
+                    electric vehicles, battery technology,
+                    charging infrastructure, and the future
+                    of transportation.
+                </p>
+
+                <p>
+                    Access to educational information can help
+                    individuals better understand the advantages,
+                    disadvantages, and responsibilities associated
+                    with electric vehicle ownership.
+                </p>
+
+                <p>
+                    Websites require time and resources to
+                    develop, maintain, and improve.
+                    Financial support is one method that
+                    organizations may use to help fund
+                    educational projects and online resources.
+                </p>
+
+                <p>
+                    Although EV Road Guide does not collect
+                    actual donations, this page demonstrates
+                    how a donation feature could be designed
+                    and incorporated into a website.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Potential Uses of Donations -->
+
+        <section>
+
+            <h2>What Donations Could Support</h2>
+
+            <div class="support-grid">
+
+                <article class="support-card">
+
+                    <h3>Educational Content</h3>
+
+                    <p>
+                        Researching and developing informative
+                        articles about electric vehicles,
+                        automotive technology, battery systems,
+                        and sustainable transportation.
+                    </p>
+
+                </article>
+
+
+                <article class="support-card">
+
+                    <h3>Website Development</h3>
+
+                    <p>
+                        Supporting website development,
+                        domain registration, hosting services,
+                        technical improvements, and regular
+                        website maintenance.
+                    </p>
+
+                </article>
+
+
+                <article class="support-card">
+
+                    <h3>Charging Resources</h3>
+
+                    <p>
+                        Developing educational guides about
+                        residential charging equipment,
+                        public charging stations, and
+                        electric vehicle charging technology.
+                    </p>
+
+                </article>
+
+
+                <article class="support-card">
+
+                    <h3>Website Accessibility</h3>
+
+                    <p>
+                        Improving website navigation,
+                        mobile compatibility, readability,
+                        and accessibility for visitors
+                        using different devices.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Demonstration Donation Form -->
+
+        <section>
+
+            <h2>Make a Demonstration Donation</h2>
+
+            <div class="donation-form">
+
+                <p>
+                    Select a donation frequency and amount
+                    below to simulate the donation process.
+                </p>
+
+                <form onsubmit="submitDonation(event)">
+
+                    <!-- Donation Frequency -->
+
+                    <fieldset>
+
+                        <legend>Donation Frequency</legend>
+
+                        <div class="frequency-options">
+
+                            <label>
+                                <input type="radio"
+                                       name="frequency"
+                                       value="One-time"
+                                       checked
+                                       onchange="updateDonation()">
+
+                                One-time Donation
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       name="frequency"
+                                       value="Monthly"
+                                       onchange="updateDonation()">
+
+                                Monthly Donation
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+
+                    <!-- Preset Donation Amounts -->
+
+                    <fieldset>
+
+                        <legend>Select Donation Amount</legend>
+
+                        <div class="amount-grid">
+
+                            <button type="button"
+                                    class="amount-button"
+                                    aria-pressed="false"
+                                    onclick="selectAmount(5, this)">
+                                $5
+                            </button>
+
+                            <button type="button"
+                                    class="amount-button"
+                                    aria-pressed="false"
+                                    onclick="selectAmount(10, this)">
+                                $10
+                            </button>
+
+                            <button type="button"
+                                    class="amount-button selected"
+                                    aria-pressed="true"
+                                    onclick="selectAmount(25, this)">
+                                $25
+                            </button>
+
+                            <button type="button"
+                                    class="amount-button"
+                                    aria-pressed="false"
+                                    onclick="selectAmount(50, this)">
+                                $50
+                            </button>
+
+                            <button type="button"
+                                    class="amount-button"
+                                    aria-pressed="false"
+                                    onclick="selectAmount(100, this)">
+                                $100
+                            </button>
+
+                            <button type="button"
+                                    class="amount-button"
+                                    aria-pressed="false"
+                                    onclick="selectCustom(this)">
+                                Custom
+                            </button>
+
+                        </div>
+
+
+                        <!-- Custom Donation Amount -->
+
+                        <div id="custom-amount-container" hidden>
+
+                            <label for="custom-amount">
+                                Enter Custom Amount ($)
+                            </label>
+
+                            <input type="number"
+                                   id="custom-amount"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="Enter donation amount"
+                                   oninput="updateDonation()"
+                                   disabled>
+
+                        </div>
+
+                    </fieldset>
+
+
+                    <!-- Donation Summary -->
+
+                    <div class="donation-summary"
+                         aria-live="polite">
+
+                        <p>Your Selected Donation</p>
+
+                        <p id="donation-total">$25.00</p>
+
+                        <p id="donation-frequency">
+                            One-time Donation
+                        </p>
+
+                    </div>
+
+
+                    <!-- Simulate Donation Button -->
+
+                    <button type="submit"
+                            class="donate-button">
+                        Simulate Donation
+                    </button>
+
+                    <p class="payment-notice">
+                        Demonstration only.
+                        No payment information is required.
+                        No actual financial transaction will occur.
+                    </p>
+
+
+                    <!-- Confirmation Message -->
+
+                    <div id="donation-status"
+                         role="status"
+                         aria-live="polite"></div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Other Ways to Support -->
+
+        <section>
+
+            <h2>Other Ways to Support Education</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Supporting educational resources does not
+                    always require a financial contribution.
+                    Individuals can also support learning
+                    and awareness through other activities.
+                </p>
+
+                <ul>
+
+                    <li>
+                        Sharing educational resources with
+                        friends, family, and classmates.
+                    </li>
+
+                    <li>
+                        Learning about electric vehicle
+                        technology and transportation alternatives.
+                    </li>
+
+                    <li>
+                        Providing constructive feedback
+                        about website content and accessibility.
+                    </li>
+
+                    <li>
+                        Encouraging responsible research
+                        and the use of reliable information.
+                    </li>
+
+                    <li>
+                        Participating in educational discussions
+                        about transportation and technology.
+                    </li>
+
+                </ul>
+
+                <p>
+                    Visitors interested in learning more
+                    about this educational project can visit our
+                    <a href="about.html">About page</a>.
+                </p>
+
+                <p>
+                    Our <a href="contact.html">Contact page</a>
+                    also demonstrates how a website feedback
+                    form can be created.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Privacy and Financial Information -->
+
+        <section>
+
+            <h2>Privacy and Financial Information</h2>
+
+            <div class="content-box">
+
+                <p>
+                    This demonstration donation form does not
+                    request names, addresses, credit card numbers,
+                    banking details, or other personal
+                    financial information.
+                </p>
+
+                <p>
+                    The donation calculations are performed
+                    locally within the visitor's web browser
+                    using JavaScript.
+                </p>
+
+                <p>
+                    The donation form does not transmit or
+                    permanently store donation selections.
+                    It is not connected to a payment processor,
+                    financial institution, or fundraising service.
+                </p>
+
+                <p>
+                    Selecting a monthly donation option does
+                    not establish a subscription or authorize
+                    any recurring payments.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Thank You Section -->
+
+        <section>
+
+            <h2>Thank You for Visiting EV Road Guide</h2>
+
+            <div class="content-box">
+
+                <p>
+                    Thank you for taking the time to explore
+                    EV Road Guide and learn more about
+                    electric vehicles and the future
+                    of transportation.
+                </p>
+
+                <p>
+                    This website demonstrates the use of HTML,
+                    CSS, and JavaScript to create an informative,
+                    interactive, and user-friendly educational
+                    website.
+                </p>
+
+                <p>
+                    We encourage visitors to continue researching
+                    electric vehicle technology and to explore
+                    the other educational pages available
+                    throughout this website.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Website Footer -->
+
+    <footer>
+
+        <p>EV Road Guide</p>
+
+        <p>Exploring the Future of Electric Transportation</p>
+
+        <p>
+            Created for educational and demonstration
+            purposes only.
+        </p>
+
+        <p>&copy; 2026 EV Road Guide</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Default donation amount
+
+        let selectedAmount = 25;
+
+        let customSelected = false;
+
+
+        // Mobile navigation menu
+
+        function toggleMenu(button) {
+
+            const menu = document.getElementById("site-menu");
+
+            const isOpen = menu.classList.toggle("open");
+
+            button.setAttribute("aria-expanded", isOpen);
+        }
+
+
+        // Update the appearance of donation buttons
+
+        function highlightButton(button) {
+
+            const buttons =
+                document.querySelectorAll(".amount-button");
+
+            buttons.forEach(function(item) {
+
+                item.classList.remove("selected");
+
+                item.setAttribute("aria-pressed", "false");
+
+            });
+
+            button.classList.add("selected");
+
+            button.setAttribute("aria-pressed", "true");
+        }
+
+
+        // Select a preset donation amount
+
+        function selectAmount(amount, button) {
+
+            selectedAmount = amount;
+
+            customSelected = false;
+
+            highlightButton(button);
+
+            document.getElementById(
+                "custom-amount-container"
+            ).hidden = true;
+
+            const customInput =
+                document.getElementById("custom-amount");
+
+            customInput.disabled = true;
+
+            customInput.required = false;
+
+            updateDonation();
+        }
+
+
+        // Select a custom donation amount
+
+        function selectCustom(button) {
+
+            customSelected = true;
+
+            highlightButton(button);
+
+            document.getElementById(
+                "custom-amount-container"
+            ).hidden = false;
+
+            const customInput =
+                document.getElementById("custom-amount");
+
+            customInput.disabled = false;
+
+            customInput.required = true;
+
+            customInput.focus();
+
+            updateDonation();
+        }
+
+
+        // Retrieve the selected donation amount
+
+        function getDonationAmount() {
+
+            if (customSelected) {
+
+                return Number(
+                    document.getElementById("custom-amount").value
+                );
+
+            }
+
+            return selectedAmount;
+        }
+
+
+        // Retrieve the selected donation frequency
+
+        function getDonationFrequency() {
+
+            return document.querySelector(
+                'input[name="frequency"]:checked'
+            ).value;
+        }
+
+
+        // Format the donation amount as US currency
+
+        function formatCurrency(amount) {
+
+            return amount.toLocaleString("en-US", {
+
+                style: "currency",
+
+                currency: "USD"
+
+            });
+        }
+
+
+        // Update the donation summary
+
+        function updateDonation() {
+
+            const amount = getDonationAmount();
+
+            const frequency = getDonationFrequency();
+
+            const validAmount =
+                Number.isFinite(amount) && amount > 0;
+
+            document.getElementById(
+                "donation-total"
+            ).textContent = formatCurrency(
+                validAmount ? amount : 0
+            );
+
+            document.getElementById(
+                "donation-frequency"
+            ).textContent = frequency + " Donation";
+
+            document.getElementById(
+                "donation-status"
+            ).textContent = "";
+        }
+
+
+        // Simulate the donation process
+
+        function submitDonation(event) {
+
+            // Prevent an actual form submission
+
+            event.preventDefault();
+
+            const amount = getDonationAmount();
+
+            const frequency = getDonationFrequency();
+
+            const status =
+                document.getElementById("donation-status");
+
+
+            // Validate the donation amount
+
+            if (!Number.isFinite(amount) || amount <= 0) {
+
+                status.textContent =
+                    "Please enter a valid donation amount.";
+
+                return;
+            }
+
+
+            // Display the demonstration confirmation
+
+            status.textContent =
+                "Thank you for your demonstration " +
+                frequency.toLowerCase() +
+                " donation of " +
+                formatCurrency(amount) +
+                "! This transaction was simulated for " +
+                "educational purposes only. No money " +
+                "has been collected or charged.";
+        }
+
+    </script>
+
+</body>
+</html>
