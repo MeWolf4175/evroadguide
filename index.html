@@ -133,6 +133,76 @@
             color: #009dff;
         }
 
+        /* Pros and Cons Comparison */
+
+        .pros-cons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .pros-card,
+        .cons-card {
+            background: #142431;
+            border: 1px solid #243746;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .pros-card h3 {
+            color: #65cf96;
+            margin-top: 0;
+        }
+
+        .cons-card h3 {
+            color: #ff9696;
+            margin-top: 0;
+        }
+
+        .pros-card {
+            border-top: 4px solid #65cf96;
+        }
+
+        .cons-card {
+            border-top: 4px solid #ff9696;
+        }
+
+        .pros-card ul,
+        .cons-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pros-card li,
+        .cons-card li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .pros-card li::before {
+            content: "\2713";
+            color: #65cf96;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .cons-card li::before {
+            content: "\2717";
+            color: #ff9696;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .comparison-note {
+            color: #b8c3cc;
+            font-size: 14px;
+        }
+
+        /* Mobile Navigation */
+
         .menu-button {
             display: none;
             background: #009dff;
@@ -151,6 +221,7 @@
         }
 
         @media (max-width: 700px) {
+
             .menu-button {
                 display: block;
             }
@@ -168,13 +239,22 @@
                 display: block;
                 padding: 10px 0;
             }
+
+            .pros-cons-grid {
+                grid-template-columns: 1fr;
+            }
         }
+
     </style>
+
 </head>
 
 <body>
 
+    <!-- Website Header -->
+
     <header>
+
         <div class="logo">
             <span class="blue">EV</span> Road Guide
         </div>
@@ -188,47 +268,57 @@
             Menu
         </button>
 
+        <nav id="site-menu" aria-label="Main navigation">
 
-<nav id="site-menu" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="history.html">History</a>
+            <a href="contract.html">Contract</a>
+            <a href="faq.html">FAQ</a>
+            <a href="donate.html">Donate</a>
+            <a href="buy.html">Buy</a>
+            <a href="install.html">Install</a>
+            <a href="dealers.html">Where to Buy</a>
+            <a href="charging.html">Charging Stations</a>
+            <a href="famous.html">Famous EV Owners</a>
 
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="history.html">History</a>
-    <a href="contract.html">Contract</a>
-    <a href="faq.html">FAQ</a>
-    <a href="donate.html">Donate</a>
-    <a href="buy.html">Buy</a>
-    <a href="install.html">Install</a>
-    <a href="dealers.html">Where to Buy</a>
-    <a href="charging.html">Charging Stations</a>
-    <a href="famous.html">Famous EV Owners</a>
+        </nav>
 
-</nav>
     </header>
 
+
+    <!-- Hero Section -->
+
     <div class="hero">
+
         <h1>
             Discover the Future of
             <span class="blue">Electric Driving</span>
         </h1>
 
         <p>
-        Look at various aspects of electric vehicles, learning 
-        how they work and some of the benefits they offer.
+            Look at various aspects of electric vehicles, learning
+            how they work and some of the benefits they offer.
         </p>
 
         <a href="#about" class="button">
             Explore Electric Cars
         </a>
+
     </div>
+
 
     <main>
 
+        <!-- Welcome Section -->
+
         <section id="about">
+
             <h2>Welcome to EV Road Guide</h2>
 
             <div class="content-box">
+
                 <p>
                     Electric cars are becoming more
                     popular as alternatives to
@@ -241,113 +331,314 @@
                     charging options, and the different
                     manufacturers available today.
                 </p>
+
             </div>
+
         </section>
+
+
+        <!-- Pros and Cons of Electric Cars -->
 
         <section id="benefits">
-            <h2>Benefits of Electric Cars</h2>
 
-            <div class="content-box">
-                <ul>
-                    <li>
-                        Electric cars do not require gasoline.
-                    </li>
-                    <li>
-                        They produce no tailpipe emissions.
-                    </li>
-                    <li>
-                        Many electric vehicles can be charged
-                        at home.
-                    </li>
-                    <li>
-                        Public charging stations are available
-                        in many cities.
-                    </li>
-                    <li>
-                        Electric vehicles can have lower
-                        maintenance and operating costs.
-                    </li>
-                </ul>
+            <h2>Pros and Cons of Electric Cars</h2>
+
+            <div class="pros-cons-grid">
+
+
+                <!-- Pros -->
+
+                <div class="pros-card">
+
+                    <h3>Pros of Electric Cars</h3>
+
+                    <ul>
+
+                        <li>
+                            Electric vehicles don’t use gasoline.
+                        </li>
+
+                        <li>
+                            They emit no pollutants from the tailpipe.
+                        </li>
+
+                        <li>
+                            Cost to maintain an electric vehicle is
+                            lower since oil changes aren’t necessary.
+                        </li>
+
+                        <li>
+                            Some electric vehicles can be charged
+                            at the owner’s home.
+                        </li>
+
+                        <li>
+                            The cost to charge an electric vehicle
+                            may be less than the cost to fuel a
+                            gasoline powered vehicle.
+                        </li>
+
+                        <li>
+                            In general, it’s quieter to drive an
+                            electric vehicle.
+                        </li>
+
+                        <li>
+                            Electric motors deliver full torque
+                            instantly, for smooth acceleration.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Cons -->
+
+                <div class="cons-card">
+
+                    <h3>Cons of Electric Cars</h3>
+
+                    <ul>
+
+                        <li>
+                            Some electric vehicles cost more
+                            to buy initially.
+                        </li>
+
+                        <li>
+                            It takes longer to recharge an
+                            electric vehicle than to refuel a
+                            gas powered car.
+                        </li>
+
+                        <li>
+                            In some locations there may be few
+                            public charging stations.
+                        </li>
+
+                        <li>
+                            You may have to incur additional cost
+                            to install a charging station at your home.
+                        </li>
+
+                        <li>
+                            An electric vehicle’s battery may
+                            decrease in capacity with time.
+                        </li>
+
+                        <li>
+                            In cold weather an electric vehicle’s
+                            range will be reduced.
+                        </li>
+
+                        <li>
+                            Extra time would have to be allowed to
+                            stop and charge an electric vehicle
+                            when taking a long trip.
+                        </li>
+
+                    </ul>
+
+                </div>
+
             </div>
+
+            <p class="comparison-note">
+                This comparison refers to fully electric vehicles.
+                Actual maintenance costs, charging times, motor
+                performance, and driving range vary by vehicle
+                and operating conditions.
+            </p>
+
+            <p>
+                For more information about electric vehicle ownership,
+                visit our <a href="buy.html">Buying Guide</a>,
+                <a href="install.html">Home Charger Installation Guide</a>,
+                and <a href="faq.html">Frequently Asked Questions</a>.
+            </p>
+
+            <p class="comparison-note">
+
+                Additional educational resources:
+
+                <a href="https://afdc.energy.gov/fuels/electricity-benefits"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    U.S. Department of Energy - Electric Vehicle Benefits
+                </a>
+
+                |
+
+                <a href="https://www.fueleconomy.gov/feg/evtech.shtml"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    FuelEconomy.gov - Electric Vehicles
+                </a>
+
+            </p>
+
         </section>
 
+
+        <!-- What You'll Discover -->
+
         <section>
+
             <h2>What You'll Discover</h2>
 
             <div class="card-grid">
 
                 <div class="card">
+
                     <h3>History of Electric Cars</h3>
+
                     <p>
                         Discover the history of electric
                         vehicles and how they have evolved.
                     </p>
+
                 </div>
 
+
                 <div class="card">
+
                     <h3>Charging Your EV</h3>
+
                     <p>
                         Learn about public charging stations
                         and charging an electric car at home.
                     </p>
+
                 </div>
 
+
                 <div class="card">
+
                     <h3>Buying an Electric Car</h3>
+
                     <p>
                         Explore electric vehicle manufacturers
                         and learn where to purchase an EV.
                     </p>
+
                 </div>
 
+
                 <div class="card">
+
                     <h3>Frequently Asked Questions</h3>
+
                     <p>
                         Find answers to common questions
                         about electric vehicle ownership.
                     </p>
+
                 </div>
 
             </div>
+
         </section>
 
+
+        <!-- Electric Car Manufacturers -->
+
         <section id="manufacturers">
+
             <h2>Electric Car Manufacturers</h2>
 
             <div class="content-box">
+
                 <p>
                     Explore these major vehicle manufacturers
                     that offer electric vehicles.
                 </p>
 
                 <ol>
-                    <li><a href="https://www.tesla.com">Tesla</a></li>
-                    <li><a href="https://www.chevrolet.com/electric">Chevrolet</a></li>
-                    <li><a href="https://www.ford.com/electric/">Ford</a></li>
-                    <li><a href="https://www.hyundaiusa.com">Hyundai</a></li>
-                    <li><a href="https://www.kia.com/us/en">Kia</a></li>
-                    <li><a href="https://rivian.com">Rivian</a></li>
-                    <li><a href="https://www.bmwusa.com">BMW</a></li>
-                    <li><a href="https://www.vw.com">Volkswagen</a></li>
+
+                    <li>
+                        <a href="https://www.tesla.com">
+                            Tesla
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.chevrolet.com/electric">
+                            Chevrolet
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.ford.com/electric/">
+                            Ford
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.hyundaiusa.com">
+                            Hyundai
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.kia.com/us/en">
+                            Kia
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://rivian.com">
+                            Rivian
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.bmwusa.com">
+                            BMW
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.vw.com">
+                            Volkswagen
+                        </a>
+                    </li>
+
                 </ol>
+
             </div>
+
         </section>
 
     </main>
 
+
+    <!-- Website Footer -->
+
     <footer>
+
         <p>EV Road Guide</p>
+
         <p>Exploring the Future of Electric Transportation</p>
+
         <p>&copy; 2026 EV Road Guide</p>
+
     </footer>
 
+
+    <!-- JavaScript -->
+
     <script>
+
         function toggleMenu(button) {
+
             const menu = document.getElementById("site-menu");
+
             const isOpen = menu.classList.toggle("open");
 
             button.setAttribute("aria-expanded", isOpen);
         }
+
     </script>
 
 </body>
